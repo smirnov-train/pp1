@@ -6,8 +6,8 @@
 <title>Full Body · Smirnov Programs</title>
 <meta name="theme-color" content="#ff6f1e">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon-192.png?v=1">
-<link rel="apple-touch-icon" href="icon-192.png?v=1">
+<link rel="icon" href="icon-192.png?v=2">
+<link rel="apple-touch-icon" href="icon-192.png?v=2">
 <style>
 :root{--bg:#f6f3ef;--card:#fff;--text:#1d1b19;--muted:#7a736c;--line:#e8e2db;--o:#ff6f1e;--os:#fff0e6;--ok:#2f9e5b;--bad:#d9453b;--on:#fff;--wbg:#fde8e6;--r:18px;--rs:12px;--font:-apple-system,Roboto,"Segoe UI",Arial,sans-serif;--hf:inherit;--ht:none;--shadow:0 1px 0 var(--line)}
 @media (prefers-color-scheme:dark){:root:not([data-theme]),:root[data-theme="orange"]{--bg:#141210;--card:#1f1c19;--text:#f3eee9;--muted:#a39b93;--line:#2f2b27;--os:#3a2618;--wbg:#3a1c1a}}
@@ -168,16 +168,21 @@ h2{font-size:22px;margin:6px 0 12px;font-family:var(--hf);text-transform:var(--h
 .banner b{display:block;font-size:17px}
 .hist{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
 .hist:last-child{border-bottom:0}
-.grp{border-left:4px solid var(--o);padding-left:10px;margin:0 0 18px}
-.grph{font-size:15px;margin:2px 0 4px}
-.grpn{font-size:13px;color:var(--muted);margin:0 0 10px;line-height:1.35}
+.grp{border:4px solid var(--o);border-radius:calc(var(--r) + 4px);overflow:hidden;margin:0 0 22px;box-shadow:0 0 0 3px var(--os),0 6px 18px rgba(0,0,0,.12)}
+.grph{background:var(--o);color:var(--on);padding:11px 14px;font-weight:800;font-size:18px;text-transform:uppercase;letter-spacing:.8px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.grph span{white-space:nowrap}
+.grph small{white-space:nowrap;font-size:12px;font-weight:700;letter-spacing:.3px;opacity:.9;text-transform:none}
+.grpb{padding:12px 10px 4px}
+.grpn{font-size:13px;color:var(--muted);margin:0 2px 12px;line-height:1.4}
+.grpa{text-align:center;font-size:13px;font-weight:800;color:var(--o);margin:-4px 0 12px}
+.grp .card{margin:0 0 8px}
 .gb{display:inline-block;background:var(--o);color:var(--on);border-radius:8px;padding:2px 7px;font:800 12px/1.3 var(--font);margin-right:7px;vertical-align:2px}
 .prog{height:8px;border-radius:4px;background:var(--secbg,var(--line));overflow:hidden;margin-top:8px}
 .prog i{display:block;height:100%;background:var(--o)}
 </style>
 </head>
 <body>
-<header><img src="icon-192.png?v=1" alt="SP"><div><div class="brand">Smirnov Programs</div><h1>Full Body</h1><div class="sub" id="hsub"></div></div></header>
+<header><img src="icon-192.png?v=2" alt="SP"><div><div class="brand">Smirnov Programs</div><h1>Full Body</h1><div class="sub" id="hsub"></div></div></header>
 <main id="app"></main>
 <div class="timer" id="timer"><div><div id="tl" style="opacity:.7;font-size:12px">Отдых</div><div class="t" id="tt">0:00</div></div><div class="sp" style="flex:1"></div><button id="tminus">−30 с</button><button id="tplus">+30 с</button><button id="tstop">✕</button></div>
 <nav id="nav">
@@ -199,10 +204,10 @@ const DAYS=[{id:'d1',name:'Понедельник',d:'грудь, плечи, с
 // step — шаг округления (кг); z — доступные зоны; n — рабочих подходов на каждый вес; free — без 1ПМ; bw — вес тела
 const V={};
 const add=(id,name,step,o)=>{ V[id]=Object.assign({id,name,step,z:'yr',n:3},o||{}); };
-add('incdb','Жим гантелей на наклонной скамье',2);
-add('incbb','Жим штанги на наклонной скамье',5);
-add('incsm','Жим на наклонной скамье в Смите',5);
-add('inc45','Жим под углом 45° в тренажёре',5);
+add('incdb','Жим гантелей под углом 45°',2);
+add('incbb','Жим штанги под углом 45°',5);
+add('incsm','Жим в Смите под углом 45°',5);
+add('inc45','Жим в тренажёре (хаммер) под углом 45°',5);
 add('fly','Бабочка',5);
 add('lat','Махи в стороны',0,{free:4,z:''});
 add('rear','Задняя дельта',0,{free:4,z:''});
@@ -225,15 +230,17 @@ add('dl','Мёртвая тяга',5,{z:'gyr'});
 add('bci','Бицепс на наклонной скамье с гантелями',2);
 add('bcs','Бицепс в скотте',5);
 add('bch','Молотки',2);
+add('bcst','Бицепс стоя',2);
 add('tcu','Трицепс в верхнем блоке',5);
 add('tcl','Трицепс в нижнем блоке',5);
 add('tco','Трицепс из-за головы с гантелями',2);
+add('tcb','Трицепс лёжа с гантелями на горизонтальной скамье',2);
 // Программа по дням (как в таблице). Одинаковый номер связки = упражнения делаются подряд.
 // «главное|замена1,замена2» — замены переключаются кнопкой ⇄
 const PLAN={
- d1:[['incdb|incbb,incsm,inc45','lat','fly'],['vpw|puw','lp|hack,sq'],['lc|lcs','rear','hrn|hrd'],['bci|bcs,bch','tco|tcu,tcl']],
- d2:[['incdb|incbb,incsm,inc45','lat','fly'],['vpn|pun','le'],['rdl|dl','rear','pullo'],['bcs|bci,bch','tcl|tcu,tco']],
- d3:[['incdb|incbb,incsm,inc45','lat','fly'],['vpw|puw','lp|hack,sq'],['lc|lcs','rear','hrw'],['bch|bci,bcs','tcu|tcl,tco']]
+ d1:[['incdb|incbb,incsm,inc45','lat','fly'],['vpw|puw','lp|hack,sq'],['lc|lcs','rear','hrn|hrd'],['bci|bcst,bch','tco|tcl,tcb']],
+ d2:[['incdb|incbb,incsm,inc45','lat','fly'],['vpn|pun','le'],['rdl|dl','rear','pullo'],['bcst|bcs,bch,bci','tcl|tcb,tco']],
+ d3:[['incdb|incbb,incsm,inc45','lat','fly'],['vpw|puw','lp|hack,sq'],['lc|lcs','rear','hrw'],['bch|bci,bcst','tcu']]
 };
 const EX=[];
 for(const d of DAYS) PLAN[d.id].forEach((grp,gi)=>grp.forEach((t,k)=>{ const [m,al]=t.split('|');
@@ -319,7 +326,7 @@ function start(){
   const d=el('div'); d.append(el('h2','','Начало месяца'));
   d.append(el('div','card',`<div class="lbl">Как это работает</div>
    <div class="muted" style="color:var(--text)">1. Впиши 1ПМ у каждого упражнения — рабочие веса по зонам посчитаются и округлятся сами.<br>
-   2. Весь месяц тренируйся по кругу: <b>Понедельник → Среда → Пятница</b> (три фулбади-дня в неделю). Упражнения с одной цифрой — <b>связка</b>: делай их подряд, без долгого отдыха.<br>
+   2. Весь месяц тренируйся по кругу: <b>Понедельник → Среда → Пятница</b> (три фулбади-дня в неделю). Упражнения в одной оранжевой рамке (<b>трисет</b> / <b>суперсет</b>) делай подряд, без долгого отдыха.<br>
    3. В конце месяца — контрольный заход с весом жёлтой зоны на максимум, и приложение посчитает новый 1ПМ.</div>`));
   d.append(calcCard()); d.append(bwCard());
   d.append(rmEditor(S.draftRM||(S.draftRM={})));
@@ -380,7 +387,7 @@ function today(){
    <div class="prog"><i style="width:${Math.min(100,cycDay(c)/30*100)}%"></i></div><div class="muted" style="margin-top:6px">День ${cycDay(c)} из 30. Контрольный заход — в конце месяца.</div>`;
   const tb=el('button','btn sec','🏁 Контрольный заход'); tb.style.marginTop='12px'; tb.onclick=()=>go('test'); card.append(tb);
   d.append(card);
-  d.append(el('div','card',`<div class="lbl">🔗 Связки</div><div class="muted" style="color:var(--text)">Упражнения с одним номером связки делай <b>подряд</b>: подход первого → подход второго → (третьего) и только потом полный отдых. Между упражнениями связки — короткая пауза 30–60 с, приложение включит для неё таймер. Круг повторяется, пока не выполнишь все подходы.</div>`));
+  d.append(el('div','card',`<div class="lbl">🔗 Трисеты и суперсеты</div><div class="muted" style="color:var(--text)">Упражнения в одной <b>оранжевой рамке</b> делай подряд: <b>трисет</b> — 3 упражнения, <b>суперсет</b> — 2. Подход первого → подход второго → (третьего) и только потом полный отдых. Между ними пауза 30–60 с, приложение включит для неё короткий таймер. Круг повторяется, пока не выполнишь все подходы.</div>`));
   d.append(el('div','card',`<div class="lbl">Зоны</div><div class="muted" style="color:var(--text)">
    🟢 <b>Лёгкая</b> — 12–15 повторов · 🟡 <b>Средняя</b> — 8–10 · 🔴 <b>Тяжёлая</b> — 6–8.<br>Во всех зонах подход в околоотказ. Основная работа — в жёлтой или красной зоне.<br>
    Болят суставы — снижай до зелёной зоны (если её нет — работай строго в жёлтой).<br>Если в зонах вышел одинаковый вес — работай в диапазоне повторов своей зоны.</div>`));
@@ -393,10 +400,12 @@ function workout(s){
   const back=el('button','mini','← Назад'); back.onclick=()=>{ openSess=null; render(); }; d.append(back);
   d.append(el('h2','',`<span class="dic">${ICONS[dd.id]}</span>${dd.name} · ${dstr(s.date)}`));
   const slots=EX.filter(x=>x.day===s.day), ng=Math.max(...slots.map(x=>x.g));
-  for(let g=1;g<=ng;g++){ const gs=slots.filter(x=>x.g===g), box=el('div','grp');
-    box.append(el('div','grph',`<b>🔗 Связка ${g} из ${ng}</b> · ${gs.length} упражнения подряд`));
-    box.append(el('div','grpn',`Круг: по одному подходу каждого упражнения (${gs.map(x=>g+'.'+x.k).join(' → ')}). Между ними 30–60 с, после последнего — полный отдых. Потом следующий круг.`));
-    gs.forEach(x=>box.append(exCard(x,s))); d.append(box); }
+  for(let g=1;g<=ng;g++){ const gs=slots.filter(x=>x.g===g), box=el('div','grp'), nm=gs.length>=3?'Трисет':'Суперсет';
+    box.append(el('div','grph',`<span>${nm} ${g} из ${ng}</span><small>${gs.length} упр. подряд</small>`));
+    const body=el('div','grpb');
+    body.append(el('div','grpn',`Делай по кругу: по одному подходу каждого упражнения подряд (${gs.map(x=>g+'.'+x.k).join(' → ')}). Отдыхать между ними почти не надо: 30–60 с. Полный отдых — только после последнего. Потом следующий круг.`));
+    gs.forEach((x,i)=>{ body.append(exCard(x,s)); body.append(el('div','grpa', i<gs.length-1? '⬇ сразу следующее упражнение · пауза 30–60 с' : '⏱ теперь полный отдых → новый круг')); });
+    box.append(body); d.append(box); }
   const fin=el('button','btn',s.done?'Тренировка завершена ✓':'Завершить тренировку'); if(s.done) fin.classList.add('sec');
   fin.onclick=()=>{ s.done=true; s.end=Date.now(); save(); openSess=null; render(); window.scrollTo(0,0); toast(`${dd.name}: тренировка сохранена`); };
   d.append(fin);
