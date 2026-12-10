@@ -177,6 +177,8 @@ h2{font-size:22px;margin:6px 0 12px;font-family:var(--hf);text-transform:var(--h
 .grpa{text-align:center;font-size:13px;font-weight:800;color:var(--o);margin:-4px 0 12px}
 .grp .card{margin:0 0 8px}
 .gb{display:inline-block;background:var(--o);color:var(--on);border-radius:8px;padding:2px 7px;font:800 12px/1.3 var(--font);margin-right:7px;vertical-align:2px}
+.pv{display:block;font-size:12px;line-height:1.3;margin-top:5px}
+.pv em{font-style:normal;font-weight:800;color:var(--o);text-transform:uppercase;font-size:11px;letter-spacing:.4px}
 .prog{height:8px;border-radius:4px;background:var(--secbg,var(--line));overflow:hidden;margin-top:8px}
 .prog i{display:block;height:100%;background:var(--o)}
 </style>
@@ -234,7 +236,7 @@ add('bcst','Бицепс стоя',2);
 add('tcu','Трицепс в верхнем блоке',5);
 add('tcl','Трицепс в нижнем блоке',5);
 add('tco','Трицепс из-за головы с гантелями',2);
-add('tcb','Трицепс лёжа с гантелями на горизонтальной скамье',2);
+add('tcb','Трицепс в наклоне',2);
 // Программа по дням (как в таблице). Одинаковый номер связки = упражнения делаются подряд.
 // «главное|замена1,замена2» — замены переключаются кнопкой ⇄
 const PLAN={
@@ -248,6 +250,7 @@ for(const d of DAYS) PLAN[d.id].forEach((grp,gi)=>grp.forEach((t,k)=>{ const [m,
 const VAR=Object.values(V);
 const exById=id=>V[id];
 const dayVars=d=>EX.filter(x=>x.day===d).flatMap(sl=>sl.v.map((v,i)=>({v,alt:i>0,slot:sl})));
+const dayPreview=id=>{ const sl=EX.filter(x=>x.day===id), ng=Math.max(...sl.map(x=>x.g)); let h=''; for(let g=1;g<=ng;g++){ const gs=sl.filter(x=>x.g===g); h+=`<span class="pv"><em>${gs.length>=3?'Трисет':'Суперсет'}:</em> ${gs.map(x=>esc(x.v[0].name)).join(' + ')}</span>`; } return h; };
 const varOf=(e,ent)=>{ const id=(ent&&ent.vid)||(S.settings.choice&&S.settings.choice[e.id])||e.v[0].id; return e.v.find(v=>v.id===id)||e.v[0]; };
 const stepOf=e=>(S.settings.steps&&S.settings.steps[e.id])||e.step;
 const rnd=(v,st)=>Math.round(v/st)*st;                       // как ROUND(x/шаг)*шаг в Excel
@@ -379,7 +382,7 @@ function today(){
   if(inprog){ const b=el('div','banner',`<b>▶ Продолжить: ${dayOf(inprog.day).name}</b>начата ${dstr(inprog.date)}`); b.onclick=()=>{ openSess=inprog; render(); }; d.append(b); }
   d.append(el('h2','','Тренировка'));
   const nd=nextDay(c), g=el('div','days');
-  for(const dd of DAYS){ const b=el('button','dayb'+(dd.id===nd&&!inprog?' next':''),`<span class="ic">${ICONS[dd.id]}</span><span><b>${dd.name}</b><span class="muted">${dd.d}</span></span>${dd.id===nd&&!inprog?'<span class="tag">следующая</span>':''}`);
+  for(const dd of DAYS){ const b=el('button','dayb'+(dd.id===nd&&!inprog?' next':''),`<span class="ic">${ICONS[dd.id]}</span><span><b>${dd.name}</b><span class="muted">${dayPreview(dd.id)}</span></span>${dd.id===nd&&!inprog?'<span class="tag">следующая</span>':''}`);
     b.onclick=()=>{ const s={day:dd.id,date:Date.now(),ex:{}}; c.sessions.push(s); save(); openSess=s; render(); window.scrollTo(0,0); }; g.append(b); }
   d.append(g);
   const card=el('div','card'); card.style.marginTop='12px';
