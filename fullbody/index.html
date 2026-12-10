@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Full Body · Smirnov Programs</title>
+<meta name="theme-color" content="#ff6f1e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png?v=1">
+<link rel="apple-touch-icon" href="icon-192.png?v=1">
+<style>
+:root{--bg:#f6f3ef;--card:#fff;--text:#1d1b19;--muted:#7a736c;--line:#e8e2db;--o:#ff6f1e;--os:#fff0e6;--ok:#2f9e5b;--bad:#d9453b;--on:#fff;--wbg:#fde8e6;--r:18px;--rs:12px;--font:-apple-system,Roboto,"Segoe UI",Arial,sans-serif;--hf:inherit;--ht:none;--shadow:0 1px 0 var(--line)}
+@media (prefers-color-scheme:dark){:root:not([data-theme]),:root[data-theme="orange"]{--bg:#141210;--card:#1f1c19;--text:#f3eee9;--muted:#a39b93;--line:#2f2b27;--os:#3a2618;--wbg:#3a1c1a}}
+:root[data-theme="neon"]{--bg:#0d1117;--card:#161b22;--text:#e6edf3;--muted:#8b949e;--line:#2b323c;--o:#c6f432;--os:#26310f;--ok:#3fb950;--bad:#ff6b6b;--on:#0d1117;--wbg:#3a1a1a;--r:16px;--rs:10px;--shadow:0 0 0 1px #2b323c}
+:root[data-theme="steel"]{--bg:#e8e9eb;--card:#fff;--text:#121212;--muted:#5f6368;--line:#d2d4d8;--o:#d62828;--os:#fbe2e2;--ok:#1f7a4d;--bad:#d62828;--on:#fff;--wbg:#fbe2e2;--r:6px;--rs:4px;--font:"Roboto Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;--ht:uppercase;--shadow:0 2px 0 #c9cbd0}
+:root[data-theme="mint"]{--bg:#ecf6f2;--card:#fff;--text:#12312b;--muted:#5b7a73;--line:#d2e7df;--o:#0f9d82;--os:#d9f2ea;--ok:#0f9d82;--bad:#d9534f;--on:#fff;--wbg:#fbe5e4;--r:24px;--rs:16px;--shadow:0 6px 18px rgba(15,157,130,.08)}
+:root[data-theme="retro"]{--bg:#f2e8d5;--card:#fbf6ea;--text:#2b1d14;--muted:#7c6955;--line:#e0d1b6;--o:#9b2c2c;--os:#f0dccf;--ok:#4d7c3a;--bad:#9b2c2c;--on:#fbf6ea;--wbg:#f0dccf;--r:10px;--rs:8px;--font:Georgia,"Times New Roman",serif;--hf:Georgia,serif;--shadow:0 1px 0 #d9c6a5,0 0 0 1px #e8dcc4}
+:root[data-theme="ocean"]{--bg:#0a1c30;--card:#11304e;--text:#eaf4ff;--muted:#8fb1d1;--line:#1e4467;--o:#38bdf8;--os:#123f60;--ok:#34d399;--bad:#fb7185;--on:#04223a;--wbg:#3b1c2a;--r:20px;--rs:14px;--shadow:0 8px 24px rgba(0,0,0,.25)}
+:root[data-theme="neon"] header img{filter:hue-rotate(60deg) saturate(1.3) brightness(1.15)}
+:root[data-theme="steel"] header img{filter:hue-rotate(-22deg) saturate(1.2)}
+:root[data-theme="mint"] header img{filter:hue-rotate(140deg) saturate(.8)}
+:root[data-theme="retro"] header img{filter:hue-rotate(-25deg) brightness(.75) saturate(.9)}
+:root[data-theme="ocean"] header img{filter:hue-rotate(175deg) saturate(1.2)}
+:root[data-theme="cyber"]{--bg:#07000f;--card:#140726;--text:#f5f0ff;--muted:#b49ad6;--line:#3a1a5c;--o:#ff2bd6;--os:#3d0a3a;--ok:#00f0ff;--bad:#ff4d6d;--on:#07000f;--wbg:#3d0a1f;--r:4px;--rs:4px;--ht:uppercase;--shadow:0 0 0 1px #ff2bd6,0 0 18px rgba(255,43,214,.25)}
+:root[data-theme="cyber"] .big{color:#00f0ff;text-shadow:0 0 12px rgba(0,240,255,.5)}
+:root[data-theme="sun"]{--secbg:#ffe866;--bg:#ffd60a;--card:#fffbe6;--text:#111;--muted:#5c5000;--line:#111;--o:#111;--os:#ffe866;--ok:#111;--bad:#d00000;--on:#ffd60a;--wbg:#ffd0c4;--r:14px;--rs:10px;--shadow:4px 4px 0 #111}
+:root[data-theme="sun"] .card{border:2px solid #111}
+:root[data-theme="sun"] .btn.sec,:root[data-theme="volt"] .btn.sec{box-shadow:inset 0 0 0 2px #000}
+:root[data-theme="volt"]{--secbg:#e3e9ff;--bg:#ffffff;--card:#f2f5ff;--text:#000;--muted:#3a3f55;--line:#000;--o:#0038ff;--os:#dce4ff;--ok:#00b341;--bad:#ff1f1f;--on:#fff;--wbg:#ffe0e0;--r:0px;--rs:0px;--ht:uppercase;--shadow:0 0 0 2px #000}
+:root[data-theme="volt"] .big{color:#0038ff}
+:root[data-theme="cyber"] header img{filter:hue-rotate(290deg) saturate(1.6)}
+:root[data-theme="sun"] header img{filter:grayscale(1) brightness(.3)}
+:root[data-theme="volt"] header img{filter:hue-rotate(205deg) saturate(1.6)}
+.ob{display:block}
+@media (min-width:900px){body main{max-width:1080px}header{max-width:1080px;margin:0 auto}.ob{display:grid;grid-template-columns:400px 1fr;gap:16px;align-items:start}.obl{position:sticky;top:70px}}
+.quiz .qg{margin-top:12px}
+.quiz .qq{font-weight:700;font-size:14px;margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:2px solid var(--line);background:transparent;color:var(--text);border-radius:999px;padding:7px 11px;font:600 13px/1.1 var(--font);cursor:pointer}
+.seg button.on{background:var(--o);border-color:var(--o);color:var(--on)}
+.qres{margin-top:16px;padding:12px;border-radius:var(--rs);background:var(--os)}
+.tiername{font-size:22px;font-weight:800;font-family:var(--hf)}
+.tierbar{display:flex;gap:4px;margin:8px 0}
+.tierbar i{flex:1;height:8px;border-radius:4px;background:var(--secbg,var(--line))}
+.tierbar i.on{background:var(--o)}
+.prevh{margin-top:10px;padding:9px 12px;border-radius:var(--rs);border:2px dashed var(--line);font-size:14px}
+.tblwrap{overflow-x:auto;padding:8px}
+.atbl{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.atbl th{font-size:11px;text-transform:uppercase;letter-spacing:.3px;color:var(--muted);text-align:left;padding:8px 6px;border-bottom:2px solid var(--line);white-space:nowrap}
+.atbl td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.atbl tbody tr[data-i]{cursor:pointer}
+.atbl tbody tr[data-i]:hover td{background:var(--os)}
+.atbl tr.cur td:first-child{box-shadow:inset 3px 0 0 var(--o)}
+.atbl.dtl td:not(.dn){color:var(--muted)}
+.nowrap{white-space:nowrap;font-size:12px}
+@media (max-width:480px){.atbl{font-size:13px}.atbl th{font-size:10px;padding:6px 4px}.atbl td{padding:8px 4px}}
+.gain{font-weight:800;white-space:nowrap}.gain.up{color:var(--ok)}.gain.down{color:var(--bad)}
+.sumgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sumgrid .v{font-size:22px;font-weight:800}
+.timer button+button{margin-left:6px}
+.danger{margin-top:16px;padding-top:12px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:8px}
+.card.danger{border-top:0;margin-top:12px}
+.btn.del{background:transparent;color:var(--bad);border:2px solid var(--bad)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.mbox{background:var(--card);color:var(--text);border-radius:var(--r);padding:20px;max-width:420px;width:100%;font-size:16px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.mbox .btn{flex:1}
+.toast{position:fixed;left:16px;right:16px;bottom:84px;max-width:528px;margin:0 auto;background:var(--text);color:var(--bg);border-radius:var(--rs);padding:12px 14px;display:flex;align-items:center;gap:12px;z-index:40;font-size:14px}
+.toast span{flex:1}.toast button{border:0;background:var(--o);color:var(--on);border-radius:8px;padding:8px 12px;font-weight:700;cursor:pointer}
+select option{background:var(--card);color:var(--text)}
+:root{color-scheme:light}
+:root[data-theme="neon"],:root[data-theme="ocean"],:root[data-theme="cyber"]{color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme]),:root[data-theme="orange"]{color-scheme:dark}}
+.thm{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+.thm button{border:2px solid var(--line);border-radius:var(--rs);padding:8px 6px 7px;cursor:pointer;font:600 13px/1.2 var(--font);text-align:center}
+.thm button.on{border-color:var(--o);box-shadow:0 0 0 2px var(--o)}
+.thm .sw{display:flex;height:22px;border-radius:6px;overflow:hidden;margin-bottom:6px}
+.thm .sw i{flex:1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 var(--font);padding-bottom:84px;transition:background .2s}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 16px 8px;display:flex;align-items:center;gap:10px}
+header img{width:34px;height:34px;border-radius:9px}
+header .brand{font-size:10px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--o);line-height:1.2;margin-bottom:1px}
+header h1{font-size:19px;margin:0;font-weight:800;font-family:var(--hf);text-transform:var(--ht);letter-spacing:.2px}
+header .sub{color:var(--muted);font-size:13px}
+main{padding:4px 16px;max-width:560px;margin:0 auto}
+.card{background:var(--card);border-radius:var(--r);padding:16px;margin:0 0 12px;box-shadow:var(--shadow)}
+.lbl{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.4px;font-weight:600;margin-bottom:6px}
+.big{font-size:34px;font-weight:800;line-height:1.1}
+.big small{font-size:15px;color:var(--muted);font-weight:600;margin-left:4px}
+.row{display:flex;gap:10px;align-items:center}
+.sp{flex:1}
+.btn{border:0;border-radius:var(--rs);background:var(--o);color:var(--on);text-transform:var(--ht);font:700 16px/1 inherit;padding:15px;width:100%;cursor:pointer}
+.btn.sec{background:var(--secbg,var(--line));color:var(--text)}
+.btn:disabled{opacity:.4}
+.mini{border:0;border-radius:var(--rs);background:var(--os);color:var(--o);font:700 14px/1 inherit;padding:9px 12px;cursor:pointer}
+input,select{width:100%;border:2px solid var(--line);border-radius:var(--rs);padding:12px;font:600 17px/1 inherit;background:transparent;color:var(--text)}
+input:focus{outline:none;border-color:var(--o)}
+.set{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.set:first-of-type{border-top:0}
+.set .w{font-weight:800;font-size:20px;min-width:92px}
+.set .r{color:var(--muted)}
+.set.warm .w{font-size:16px;font-weight:600;color:var(--muted)}
+.chk{margin-left:auto;width:34px;height:34px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;color:transparent;cursor:pointer;flex:none}
+.chk.on{background:var(--ok);border-color:var(--ok);color:var(--card)}
+.plates{font-size:12px;color:var(--muted)}
+.warn{background:var(--wbg);color:var(--bad);border-radius:12px;padding:10px 12px;font-weight:800;margin-top:10px}
+.tip{background:var(--os);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:10px}
+.weeks .wk{display:grid;grid-template-columns:64px 1fr 1fr;gap:8px;align-items:stretch;margin-bottom:8px}
+.weeks .wn{font-weight:800;color:var(--muted);font-size:13px;display:flex;align-items:center}
+.sess{background:var(--card);border-radius:var(--rs);padding:9px 10px;font-size:14px;border:2px solid transparent;cursor:pointer}
+.sess b{display:block;font-size:15px}
+.sess.done{opacity:.55}
+.sess.cur{border-color:var(--o)}
+.sess.test b{color:var(--bad)}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);display:flex;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;background:none;padding:10px 0 12px;font:600 12px/1.2 inherit;color:var(--muted);cursor:pointer}
+nav button span{display:block;font-size:20px}
+nav button.on{color:var(--o)}
+nav i{font-style:normal}
+.timer{position:fixed;left:16px;right:16px;bottom:78px;max-width:528px;margin:0 auto;background:var(--text);color:var(--bg);border-radius:16px;padding:12px 16px;display:none;align-items:center;gap:12px;z-index:9}
+.timer .t{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums}
+.timer button{border:0;background:var(--o);color:var(--on);border-radius:10px;padding:8px 12px;font-weight:700}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.muted{color:var(--muted);font-size:14px}
+svg text{fill:var(--muted);font-size:11px}
+h2{font-size:22px;margin:6px 0 12px;font-family:var(--hf);text-transform:var(--ht)}
+.hb{margin-left:auto;border:0;background:var(--card);color:var(--text);width:42px;height:42px;border-radius:var(--rs);font-size:20px;cursor:pointer;box-shadow:var(--shadow)}
+.txt p{margin:0 0 10px}
+.trow{display:grid;grid-template-columns:1fr 84px;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.trow:first-of-type{border-top:0}
+.trow input{padding:9px;text-align:center}
+.nw{font-size:13px;color:var(--muted);margin-top:4px}
+/* ===== PPL ===== */
+.days{display:grid;grid-template-columns:1fr;gap:10px}
+.dayb{display:flex;align-items:center;gap:14px;text-align:left;border:2px solid transparent;background:var(--card);color:var(--text);border-radius:var(--r);padding:16px;cursor:pointer;box-shadow:var(--shadow);font:inherit}
+.dayb .ic{width:58px;height:58px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:14px;background:var(--os);color:var(--o)}
+.dayb .ic svg{width:46px;height:46px}
+.dic{display:inline-flex;width:30px;height:30px;vertical-align:-6px;color:var(--o);margin-right:4px}.dic svg{width:100%;height:100%}
+.dayb b{display:block;font-size:19px;font-family:var(--hf);text-transform:var(--ht)}
+.dayb.next{border-color:var(--o)}
+.dayb .tag{margin-left:auto;font-size:12px;font-weight:800;color:var(--o);text-transform:uppercase}
+.ex h3{margin:0 0 4px;font-size:17px;font-family:var(--hf);flex:1}
+.exh{display:flex;align-items:flex-start;gap:10px}
+.swap{flex:none;border:2px solid var(--o);background:var(--os);color:var(--o);border-radius:var(--rs);width:44px;height:38px;font:800 20px/1 var(--font);cursor:pointer}
+.swap:active{transform:scale(.94)}
+.ex .rm{font-size:13px;color:var(--muted)}
+.zseg{display:flex;gap:6px;margin:10px 0 6px}
+.zseg button{flex:1;border:2px solid var(--line);background:transparent;color:var(--text);border-radius:var(--rs);padding:8px 4px;font:700 13px/1.15 var(--font);cursor:pointer}
+.zseg button small{display:block;font-weight:600;opacity:.75;font-size:11px}
+.zseg button.on.g{background:#3aa860;border-color:#3aa860;color:#fff}
+.zseg button.on.y{background:#f2b705;border-color:#f2b705;color:#1d1b19}
+.zseg button.on.r{background:#e0453a;border-color:#e0453a;color:#fff}
+.zrow{display:grid;grid-template-columns:86px 1fr;gap:10px;align-items:center;padding:10px;border-radius:var(--rs);margin-top:8px}
+.zrow.g{background:rgba(58,168,96,.14)}.zrow.y{background:rgba(242,183,5,.18)}.zrow.r{background:rgba(224,69,58,.13)}
+.zrow .w{font-size:24px;font-weight:800;line-height:1}
+.zrow .w small{font-size:12px;color:var(--muted);font-weight:700;display:block;margin-top:3px}
+.cells{display:flex;gap:6px;flex-wrap:wrap}
+.cells input{width:52px;padding:10px 4px;text-align:center;font-size:18px}
+.cells input.hit{border-color:var(--ok)}
+.cells input.miss{border-color:var(--bad)}
+.free{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.rmgrid{display:grid;grid-template-columns:1fr 110px;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.rmgrid:last-child{border-bottom:0}
+.rmgrid .nm{font-weight:700;font-size:15px}
+.rmgrid .zz{font-size:12px;color:var(--muted);margin-top:3px}
+.zz i{font-style:normal;font-weight:800}
+.zz .g{color:#2f9e5b}.zz .y{color:#c79500}.zz .r{color:#d9453b}
+.banner{background:var(--o);color:var(--on);border-radius:var(--r);padding:14px 16px;margin-bottom:12px;cursor:pointer}
+.banner b{display:block;font-size:17px}
+.hist{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.hist:last-child{border-bottom:0}
+.grp{border-left:4px solid var(--o);padding-left:10px;margin:0 0 18px}
+.grph{font-size:15px;margin:2px 0 4px}
+.grpn{font-size:13px;color:var(--muted);margin:0 0 10px;line-height:1.35}
+.gb{display:inline-block;background:var(--o);color:var(--on);border-radius:8px;padding:2px 7px;font:800 12px/1.3 var(--font);margin-right:7px;vertical-align:2px}
+.prog{height:8px;border-radius:4px;background:var(--secbg,var(--line));overflow:hidden;margin-top:8px}
+.prog i{display:block;height:100%;background:var(--o)}
+</style>
+</head>
+<body>
+<header><img src="icon-192.png?v=1" alt="SP"><div><div class="brand">Smirnov Programs</div><h1>Full Body</h1><div class="sub" id="hsub"></div></div></header>
+<main id="app"></main>
+<div class="timer" id="timer"><div><div id="tl" style="opacity:.7;font-size:12px">Отдых</div><div class="t" id="tt">0:00</div></div><div class="sp" style="flex:1"></div><button id="tminus">−30 с</button><button id="tplus">+30 с</button><button id="tstop">✕</button></div>
+<nav id="nav">
+  <button data-v="today"><span>🏋️</span><i>Тренировка</i></button>
+  <button data-v="rm"><span>🎯</span><i>1ПМ</i></button>
+  <button data-v="hist"><span>🗂️</span><i>История</i></button>
+  <button data-v="settings"><span>⚙️</span><i>Настройки</i></button>
+</nav>
+<script>
+// ======================= ПРОГРАММА (по таблице «Фулбади.xlsx») =======================
+const ZONES={
+  g:{name:'Лёгкая',  short:'зелёная', pct:[.65,.70], reps:[12,15]},
+  y:{name:'Средняя', short:'жёлтая',  pct:[.75],     reps:[8,10]},
+  r:{name:'Тяжёлая', short:'красная', pct:[.80,.85], reps:[6,8]},
+};
+const numIcon=n=>`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="19"/><text x="24" y="32" text-anchor="middle" style="font:800 24px -apple-system,Roboto,Arial,sans-serif;fill:currentColor;stroke:none">${n}</text></svg>`;
+const ICONS={d1:numIcon(1),d2:numIcon(2),d3:numIcon(3)};
+const DAYS=[{id:'d1',name:'Понедельник',d:'грудь, плечи, спина, ноги, руки'},{id:'d2',name:'Среда',d:'грудь, плечи, спина, ноги, руки'},{id:'d3',name:'Пятница',d:'грудь, плечи, спина, ноги, руки'}];
+// step — шаг округления (кг); z — доступные зоны; n — рабочих подходов на каждый вес; free — без 1ПМ; bw — вес тела
+const V={};
+const add=(id,name,step,o)=>{ V[id]=Object.assign({id,name,step,z:'yr',n:3},o||{}); };
+add('incdb','Жим гантелей на наклонной скамье',2);
+add('incbb','Жим штанги на наклонной скамье',5);
+add('incsm','Жим на наклонной скамье в Смите',5);
+add('inc45','Жим под углом 45° в тренажёре',5);
+add('fly','Бабочка',5);
+add('lat','Махи в стороны',0,{free:4,z:''});
+add('rear','Задняя дельта',0,{free:4,z:''});
+add('vpw','Вертикальная тяга широким хватом',5,{z:'gyr'});
+add('puw','Подтягивания широким хватом',5,{z:'gyr',bw:true});
+add('vpn','Вертикальная тяга узким хватом',5,{z:'gyr'});
+add('pun','Подтягивания узким хватом',5,{z:'gyr',bw:true});
+add('hrn','Горизонтальная тяга узким хватом',5,{z:'gyr'});
+add('hrd','Тяга гантели одной рукой',2,{z:'gyr'});
+add('hrw','Горизонтальная тяга широким хватом',5,{z:'gyr'});
+add('pullo','Пуловер',5,{z:'gyr'});
+add('lp','Жим ногами',5,{z:'gyr'});
+add('hack','Гакк-присед',5,{z:'gyr'});
+add('sq','Приседания со штангой',5,{z:'gyr'});
+add('lc','Сгибание голени лёжа',5,{z:'gyr'});
+add('lcs','Сгибание голени сидя',5,{z:'gyr'});
+add('le','Разгибание голени сидя',5,{z:'gyr'});
+add('rdl','Румынская тяга',5,{z:'gyr'});
+add('dl','Мёртвая тяга',5,{z:'gyr'});
+add('bci','Бицепс на наклонной скамье с гантелями',2);
+add('bcs','Бицепс в скотте',5);
+add('bch','Молотки',2);
+add('tcu','Трицепс в верхнем блоке',5);
+add('tcl','Трицепс в нижнем блоке',5);
+add('tco','Трицепс из-за головы с гантелями',2);
+// Программа по дням (как в таблице). Одинаковый номер связки = упражнения делаются подряд.
+// «главное|замена1,замена2» — замены переключаются кнопкой ⇄
+const PLAN={
+ d1:[['incdb|incbb,incsm,inc45','lat','fly'],['vpw|puw','lp|hack,sq'],['lc|lcs','rear','hrn|hrd'],['bci|bcs,bch','tco|tcu,tcl']],
+ d2:[['incdb|incbb,incsm,inc45','lat','fly'],['vpn|pun','le'],['rdl|dl','rear','pullo'],['bcs|bci,bch','tcl|tcu,tco']],
+ d3:[['incdb|incbb,incsm,inc45','lat','fly'],['vpw|puw','lp|hack,sq'],['lc|lcs','rear','hrw'],['bch|bci,bcs','tcu|tcl,tco']]
+};
+const EX=[];
+for(const d of DAYS) PLAN[d.id].forEach((grp,gi)=>grp.forEach((t,k)=>{ const [m,al]=t.split('|');
+  EX.push({id:d.id+'.'+(gi+1)+'.'+(k+1),day:d.id,g:gi+1,k:k+1,gn:grp.length,v:[m].concat(al?al.split(','):[]).map(i=>V[i])}); }));
+const VAR=Object.values(V);
+const exById=id=>V[id];
+const dayVars=d=>EX.filter(x=>x.day===d).flatMap(sl=>sl.v.map((v,i)=>({v,alt:i>0,slot:sl})));
+const varOf=(e,ent)=>{ const id=(ent&&ent.vid)||(S.settings.choice&&S.settings.choice[e.id])||e.v[0].id; return e.v.find(v=>v.id===id)||e.v[0]; };
+const stepOf=e=>(S.settings.steps&&S.settings.steps[e.id])||e.step;
+const rnd=(v,st)=>Math.round(v/st)*st;                       // как ROUND(x/шаг)*шаг в Excel
+const epley=(w,r)=>Math.round((0.033*r+1)*w*10)/10;          // 1ПМ = (0,033 × повторы + 1) × вес
+const zw=(e,zone,i,rm)=>{ rm=rm??curRM(e.id); if(!rm) return null; const t=ZONES[zone].pct[i]*rm;
+  if(e.bw&&S.settings.bw>0) return S.settings.bw+rnd(t-S.settings.bw,2.5); return rnd(t, stepOf(e)); };
+const bwNote=(e,w)=>{ if(!e.bw) return ''; const b=S.settings.bw; if(!(b>0)) return 'вес тела + отягощение';
+  const x=Math.round((w-b)*10)/10; return x>0? `доп. вес +${fmt(x)} кг` : x<0? `помощь ${fmt(-x)} кг (резина / гравитрон)` : 'без веса'; };
+const fmt=v=>v==null?'—':(Math.round(v*10)/10).toString().replace('.',',');
+
+// ======================= ХРАНЕНИЕ (как в Bench Force) =======================
+const KEY='fb_v1';
+let S; try{ S=JSON.parse(localStorage.getItem(KEY)); }catch(e){}
+if(!S||!S.cycles) S={v:1,settings:{theme:'orange',rest:120},cycles:[],cur:-1};
+const IDB={db:null,
+  open(){ return this.db||(this.db=new Promise((ok,no)=>{ try{ const r=indexedDB.open('fb',1); r.onupgradeneeded=()=>r.result.createObjectStore('kv'); r.onsuccess=()=>ok(r.result); r.onerror=()=>no(r.error);}catch(e){no(e);} })); },
+  async get(k){ const db=await this.open(); return new Promise(ok=>{ const q=db.transaction('kv').objectStore('kv').get(k); q.onsuccess=()=>ok(q.result); q.onerror=()=>ok(null); }); },
+  async set(k,v){ const db=await this.open(); return new Promise(ok=>{ const tx=db.transaction('kv','readwrite'); tx.objectStore('kv').put(v,k); tx.oncomplete=()=>ok(true); tx.onerror=()=>ok(false); }); }};
+let PERSIST=null, IDB_READY=false;
+async function askPersist(){ try{ if(navigator.storage&&navigator.storage.persist){ PERSIST=await navigator.storage.persisted(); if(!PERSIST) PERSIST=await navigator.storage.persist(); } }catch(e){} }
+function save(){ S.savedAt=Date.now(); const j=JSON.stringify(S); try{ localStorage.setItem(KEY,j);}catch(e){} if(IDB_READY) IDB.set(KEY,j).catch(()=>{}); if(PERSIST!==true) askPersist(); }
+(async()=>{ try{ const j=await IDB.get(KEY); const v=j?JSON.parse(j):null;
+  if(v&&v.cycles&&v.cycles.length&&(v.cycles.length>S.cycles.length||(v.savedAt||0)>(S.savedAt||0))){ S=v; try{localStorage.setItem(KEY,j);}catch(e){} IDB_READY=true; applyTheme(); render(); return; } }catch(e){}
+  IDB_READY=true; if(S.cycles.length) IDB.set(KEY,JSON.stringify(S)).catch(()=>{}); })();
+askPersist();
+
+// ======================= ОБЩЕЕ =======================
+const $=s=>document.querySelector(s);
+const el=(t,c,h)=>{ const e=document.createElement(t); if(c) e.className=c; if(h!=null) e.innerHTML=h; return e; };
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dstr=ts=>ts? new Date(ts).toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric'}) : '…';
+const cyc=()=>S.cycles[S.cur];
+const curRM=id=>{ const c=cyc(); return c&&c.rm[id]? c.rm[id] : null; };
+const dayOf=id=>DAYS.find(d=>d.id===id);
+let view='today', openSess=null, histCycle=null;
+function go(v){ view=v; openSess=null; histCycle=null; render(); window.scrollTo(0,0); }
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+
+const THEMES={orange:['Оранжевый','#f6f3ef','#ff6f1e','#1d1b19'],neon:['Неон','#0d1117','#c6f432','#161b22'],steel:['Сталь','#e8e9eb','#d62828','#121212'],
+  mint:['Мята','#ecf6f2','#0f9d82','#12312b'],retro:['Ретро','#f2e8d5','#9b2c2c','#2b1d14'],ocean:['Океан','#0a1c30','#38bdf8','#11304e'],
+  cyber:['Кибер','#07000f','#ff2bd6','#00f0ff'],sun:['Солнце','#ffd60a','#111111','#ffffff'],volt:['Вольт','#ffffff','#0038ff','#000000']};
+function applyTheme(){ document.documentElement.setAttribute('data-theme',S.settings.theme||'orange');
+  const m=document.querySelector('meta[name=theme-color]'); if(m) m.content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()||'#ff6f1e'; }
+function ask(text,ok,danger){ return new Promise(res=>{ const ov=el('div','modal'), bx=el('div','mbox'); bx.append(el('div','',text));
+  const row=el('div','row'); row.style.marginTop='16px'; const no=el('button','btn sec','Отмена'), yes=el('button','btn'+(danger?' del':''),ok);
+  no.onclick=()=>{ov.remove();res(false);}; yes.onclick=()=>{ov.remove();res(true);}; row.append(no,yes); bx.append(row); ov.append(bx); document.body.append(ov); }); }
+function toast(text,undo){ document.querySelectorAll('.toast').forEach(x=>x.remove()); const tb=el('div','toast',`<span>${text}</span>`);
+  if(undo){ const u=el('button','','Вернуть'); u.onclick=()=>{undo();tb.remove();}; tb.append(u); } document.body.append(tb); setTimeout(()=>tb.remove(),8000); }
+
+// ======================= ЦИКЛ = МЕСЯЦ =======================
+const DAYMS=864e5;
+function cycDay(c){ return Math.floor((Date.now()-c.start)/DAYMS)+1; }
+function nextDay(c){ const s=(c.sessions||[]).filter(x=>x.done); if(!s.length) return DAYS[0].id;
+  const last=s[s.length-1].day; return DAYS[(DAYS.findIndex(d=>d.id===last)+1)%DAYS.length].id; }
+function lastEntry(exId,beforeSess){ for(let j=S.cycles.length-1;j>=0;j--){ const ss=S.cycles[j].sessions||[];
+    for(let k=ss.length-1;k>=0;k--){ const s=ss[k]; if(s===beforeSess) continue;
+      for(const slot of EX){ if(slot.day!==s.day) continue; const e=s.ex&&s.ex[slot.id]; if(e&&((e.vid||slot.v[0].id)===exId)&&(e.cells||[]).some(v=>v!=null&&v!=='')) return {e,s,cycle:j}; } } } return null; }
+function newCycle(rm){ S.cycles.push({start:Date.now(),rm:{...rm},sessions:[],test:{}}); S.cur=S.cycles.length-1; save(); }
+
+// ======================= ЭКРАНЫ =======================
+function render(){
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
+  const c=cyc(); $('#hsub').textContent= c? `Месяц ${S.cur+1} · день ${cycDay(c)} из 30` : 'программа на месяц';
+  const app=$('#app'); app.innerHTML='';
+  if(view==='settings') return app.append(settings());
+  if(view==='hist') return app.append(histCycle!=null? histDetail(histCycle) : history());
+  if(!c) return app.append(start());
+  if(view==='rm') return app.append(rmView());
+  if(view==='test') return app.append(testView());
+  if(openSess) return app.append(workout(openSess));
+  app.append(today());
+}
+
+// ---------- старт: вписать 1ПМ ----------
+function start(){
+  const d=el('div'); d.append(el('h2','','Начало месяца'));
+  d.append(el('div','card',`<div class="lbl">Как это работает</div>
+   <div class="muted" style="color:var(--text)">1. Впиши 1ПМ у каждого упражнения — рабочие веса по зонам посчитаются и округлятся сами.<br>
+   2. Весь месяц тренируйся по кругу: <b>Понедельник → Среда → Пятница</b> (три фулбади-дня в неделю). Упражнения с одной цифрой — <b>связка</b>: делай их подряд, без долгого отдыха.<br>
+   3. В конце месяца — контрольный заход с весом жёлтой зоны на максимум, и приложение посчитает новый 1ПМ.</div>`));
+  d.append(calcCard()); d.append(bwCard());
+  d.append(rmEditor(S.draftRM||(S.draftRM={})));
+  const b=el('button','btn','Начать месяц');
+  b.onclick=()=>{ const rm=S.draftRM||{}; if(!Object.keys(rm).length){ toast('Впиши 1ПМ хотя бы для одного упражнения'); return; }
+    newCycle(rm); delete S.draftRM; save(); go('today'); };
+  d.append(b); d.append(el('div','muted','<br>1ПМ можно вписать не сразу для всех — потом добавишь на вкладке «1ПМ».'));
+  return d;
+}
+// ---------- калькулятор 1ПМ ----------
+function calcCard(onApply){
+  const c=el('div','card'); c.append(el('div','lbl','🧮 Калькулятор 1ПМ'));
+  c.append(el('div','muted','Вес и сколько раз ты можешь его сделать до отказа. 1ПМ = (0,033 × повторы + 1) × вес. Точнее всего до ~10 повторов.'));
+  const r=el('div','row'); r.style.marginTop='10px'; const w=el('input'), n=el('input'); w.placeholder='вес, кг'; n.placeholder='повторы'; w.inputMode=n.inputMode='decimal'; r.append(w,n); c.append(r);
+  const out=el('div','big','—'); out.style.marginTop='10px'; c.append(out);
+  const up=()=>{ const a=parseFloat(w.value.replace(',','.')), b=parseInt(n.value); out.innerHTML= a>0&&b>0? `${fmt(epley(a,b))}<small>кг — твой 1ПМ</small>` : '—'; };
+  w.oninput=n.oninput=up; return c;
+}
+function bwCard(){ const c=el('div','card'); c.append(el('div','lbl','⚖️ Собственный вес'));
+  c.append(el('div','muted','Нужен для подтягиваний: их 1ПМ = вес тела + отягощение, а в тренировке приложение покажет, сколько довесить (или сколько помощи резиной).'));
+  const i=el('input'); i.inputMode='decimal'; i.placeholder='вес тела, кг'; i.value=S.settings.bw||''; i.style.marginTop='8px';
+  i.onchange=()=>{ const v=parseFloat(i.value.replace(',','.')); S.settings.bw= v>0? v : null; save(); render(); }; c.append(i); return c; }
+// ---------- редактор 1ПМ по дням ----------
+function rmEditor(rm,onch){
+  const w=el('div');
+  for(const dd of DAYS){ const c=el('div','card'); c.append(el('div','lbl',`<span class="dic" style="width:20px;height:20px;vertical-align:-4px">${ICONS[dd.id]}</span>${dd.name}`));
+    for(const {v:e,alt:isAlt} of dayVars(dd.id)){
+      const g=el('div','rmgrid'); if(isAlt){ g.style.paddingLeft='14px'; g.style.borderLeft='3px solid var(--os)'; } const L=el('div'); L.append(el('div','nm',(isAlt?'<span style="color:var(--o)">⇄</span> ':'')+esc(e.name)));
+      const zz=el('div','zz'); L.append(zz);
+      if(e.free){ zz.textContent=`${e.free} подхода, без 1ПМ — вес подбираешь сам`; g.append(L,el('div')); c.append(g); continue; }
+      const inp=el('input'); inp.inputMode='decimal'; inp.placeholder= e.bw?'тело+доп.':'1ПМ, кг'; inp.value=rm[e.id]??'';
+      const showZ=()=>{ const v=rm[e.id]; zz.innerHTML= v? [...e.z].map(z=>`<i class="${z}">${ZONES[z].pct.map((p,i)=>fmt(zw(e,z,i,v))).join(' / ')}</i>`).join(' · ')+` кг · шаг ${stepOf(e)} кг`+(e.bw?`<br>1ПМ = вес тела + отягощение${S.settings.bw>0?'':' · впиши свой вес выше'}`:'') : `${isAlt?'альтернатива · ':''}зоны: ${[...e.z].map(z=>ZONES[z].short).join(', ')} · шаг ${stepOf(e)} кг`; };
+      inp.oninput=()=>{ const v=parseFloat(inp.value.replace(',','.')); if(v>0) rm[e.id]=v; else delete rm[e.id]; save(); showZ(); onch&&onch(); };
+      showZ(); g.append(L,inp); c.append(g); }
+    w.append(c); }
+  return w;
+}
+function rmView(){
+  const c=cyc(), d=el('div'); d.append(el('h2','',`1ПМ · месяц ${S.cur+1}`));
+  d.append(el('div','muted','Зелёный / жёлтый / красный — рабочие веса по зонам. Изменения сразу применяются к тренировкам этого месяца.<br><br>'));
+  d.append(calcCard()); d.append(bwCard()); d.append(rmEditor(c.rm)); return d;
+}
+
+// ---------- сегодня ----------
+function today(){
+  const c=cyc(), d=el('div');
+  const doneN=(c.sessions||[]).filter(s=>s.done).length;
+  if(cycDay(c)>=28 && !c.tested){ const b=el('div','banner',`<b>🏁 Конец месяца — контрольный заход</b>Вес жёлтой зоны на максимум повторов → новый 1ПМ`); b.onclick=()=>go('test'); d.append(b); }
+  const inprog=(c.sessions||[]).find(s=>!s.done);
+  if(inprog){ const b=el('div','banner',`<b>▶ Продолжить: ${dayOf(inprog.day).name}</b>начата ${dstr(inprog.date)}`); b.onclick=()=>{ openSess=inprog; render(); }; d.append(b); }
+  d.append(el('h2','','Тренировка'));
+  const nd=nextDay(c), g=el('div','days');
+  for(const dd of DAYS){ const b=el('button','dayb'+(dd.id===nd&&!inprog?' next':''),`<span class="ic">${ICONS[dd.id]}</span><span><b>${dd.name}</b><span class="muted">${dd.d}</span></span>${dd.id===nd&&!inprog?'<span class="tag">следующая</span>':''}`);
+    b.onclick=()=>{ const s={day:dd.id,date:Date.now(),ex:{}}; c.sessions.push(s); save(); openSess=s; render(); window.scrollTo(0,0); }; g.append(b); }
+  d.append(g);
+  const card=el('div','card'); card.style.marginTop='12px';
+  card.innerHTML=`<div class="lbl">Месяц ${S.cur+1} · с ${dstr(c.start)}</div><div class="row"><div class="big">${doneN}<small>тренировок</small></div></div>
+   <div class="prog"><i style="width:${Math.min(100,cycDay(c)/30*100)}%"></i></div><div class="muted" style="margin-top:6px">День ${cycDay(c)} из 30. Контрольный заход — в конце месяца.</div>`;
+  const tb=el('button','btn sec','🏁 Контрольный заход'); tb.style.marginTop='12px'; tb.onclick=()=>go('test'); card.append(tb);
+  d.append(card);
+  d.append(el('div','card',`<div class="lbl">🔗 Связки</div><div class="muted" style="color:var(--text)">Упражнения с одним номером связки делай <b>подряд</b>: подход первого → подход второго → (третьего) и только потом полный отдых. Между упражнениями связки — короткая пауза 30–60 с, приложение включит для неё таймер. Круг повторяется, пока не выполнишь все подходы.</div>`));
+  d.append(el('div','card',`<div class="lbl">Зоны</div><div class="muted" style="color:var(--text)">
+   🟢 <b>Лёгкая</b> — 12–15 повторов · 🟡 <b>Средняя</b> — 8–10 · 🔴 <b>Тяжёлая</b> — 6–8.<br>Во всех зонах подход в околоотказ. Основная работа — в жёлтой или красной зоне.<br>
+   Болят суставы — снижай до зелёной зоны (если её нет — работай строго в жёлтой).<br>Если в зонах вышел одинаковый вес — работай в диапазоне повторов своей зоны.</div>`));
+  return d;
+}
+
+// ---------- тренировка ----------
+function workout(s){
+  const c=cyc(), dd=dayOf(s.day), d=el('div');
+  const back=el('button','mini','← Назад'); back.onclick=()=>{ openSess=null; render(); }; d.append(back);
+  d.append(el('h2','',`<span class="dic">${ICONS[dd.id]}</span>${dd.name} · ${dstr(s.date)}`));
+  const slots=EX.filter(x=>x.day===s.day), ng=Math.max(...slots.map(x=>x.g));
+  for(let g=1;g<=ng;g++){ const gs=slots.filter(x=>x.g===g), box=el('div','grp');
+    box.append(el('div','grph',`<b>🔗 Связка ${g} из ${ng}</b> · ${gs.length} упражнения подряд`));
+    box.append(el('div','grpn',`Круг: по одному подходу каждого упражнения (${gs.map(x=>g+'.'+x.k).join(' → ')}). Между ними 30–60 с, после последнего — полный отдых. Потом следующий круг.`));
+    gs.forEach(x=>box.append(exCard(x,s))); d.append(box); }
+  const fin=el('button','btn',s.done?'Тренировка завершена ✓':'Завершить тренировку'); if(s.done) fin.classList.add('sec');
+  fin.onclick=()=>{ s.done=true; s.end=Date.now(); save(); openSess=null; render(); window.scrollTo(0,0); toast(`${dd.name}: тренировка сохранена`); };
+  d.append(fin);
+  const del=el('button','btn del','🗑 Удалить эту тренировку'); del.style.marginTop='10px';
+  del.onclick=async()=>{ if(!await ask('Удалить эту тренировку?','Удалить',true)) return; const i=c.sessions.indexOf(s), sn=JSON.stringify(c.sessions); c.sessions.splice(i,1); save(); openSess=null; render(); toast('Тренировка удалена',()=>{ c.sessions=JSON.parse(sn); save(); render(); }); };
+  d.append(del);
+  return d;
+}
+function cellInput(val,last,onset,range,link){
+  const i=el('input'); i.inputMode='numeric'; i.value=val??''; if(last!=null&&last!=='') i.placeholder=last;
+  const mark=()=>{ i.classList.remove('hit','miss'); const v=parseInt(i.value); if(range&&v>0){ if(v>=range[0]) i.classList.add('hit'); else i.classList.add('miss'); } };
+  i.onchange=()=>{ const v=parseInt(i.value); onset(v>0?v:null); mark(); if(v>0) startTimer(link?linkSec():restSec(),link); }; mark(); return i;
+}
+function confirmSwap(c){ return window.confirm('В этом упражнении уже записаны подходы. Сменить упражнение? Записи этого упражнения очистятся.'); }
+function exCard(slot,s){
+  const ent=s.ex[slot.id]||(s.ex[slot.id]={}); const e=varOf(slot,ent); ent.vid=e.id;
+  const link=slot.k<slot.gn;
+  const c=el('div','card ex'); const hd=el('div','exh'); hd.append(el('h3','',`<span class="gb">${slot.g}.${slot.k}</span>${esc(e.name)}`));
+  if(slot.v.length>1){ const sw=el('button','swap','⇄'); sw.title='Сменить упражнение'; sw.setAttribute('aria-label','Сменить упражнение');
+    const nx=slot.v[(slot.v.indexOf(e)+1)%slot.v.length];
+    sw.onclick=()=>{ const has=(ent.cells||[]).flat().some(v=>v!=null); if(has && !confirmSwap(c)) return;
+      ent.vid=nx.id; ent.cells=[]; delete ent.zone; S.settings.choice=S.settings.choice||{}; S.settings.choice[slot.id]=nx.id; save(); c.replaceWith(exCard(slot,s)); toast(`Заменено: ${nx.name}`); };
+    hd.append(sw); }
+  c.append(hd);
+  if(slot.v.length>1) c.append(el('div','rm',`⇄ ${slot.v.filter(v=>v!==e).map(v=>esc(v.name)).join(' · ')}`));
+  const last=lastEntry(e.id,s);
+  if(e.free){
+    c.append(el('div','rm',`${e.free} подхода · вес подбираешь сам`));
+    const f=el('div','free'); const w=el('input'); w.placeholder= last&&last.e.w? `вес (было ${last.e.w})` : 'вес, кг'; w.inputMode='decimal'; w.value=ent.w??'';
+    w.oninput=()=>{ ent.w=w.value; save(); }; f.append(w); c.append(f);
+    const cells=el('div','cells'); cells.style.marginTop='8px'; ent.cells=ent.cells||[];
+    for(let k=0;k<e.free;k++) cells.append(cellInput(ent.cells[k],last&&last.e.cells?last.e.cells[k]:null,v=>{ent.cells[k]=v;save();},null,link));
+    c.append(cells); return c; }
+  const rm=curRM(e.id);
+  if(!rm){ c.append(el('div','warn','Нет 1ПМ — впиши его, чтобы посчитать веса')); const inp=el('input'); inp.placeholder='1ПМ, кг'; inp.inputMode='decimal'; inp.style.marginTop='8px';
+    if(e.bw) inp.placeholder='1ПМ: вес тела + отягощение';
+    inp.onchange=()=>{ const v=parseFloat(inp.value.replace(',','.')); if(v>0){ cyc().rm[e.id]=v; save(); render(); } }; c.append(inp); return c; }
+  c.append(el('div','rm',`1ПМ ${fmt(rm)} кг · шаг ${stepOf(e)} кг${e.bw&&!(S.settings.bw>0)?' · впиши вес тела на вкладке 1ПМ':''}`));
+  const zones=[...e.z];
+  ent.zone= ent.zone || (last&&zones.includes(last.e.zone)? last.e.zone : 'y');
+  const seg=el('div','zseg');
+  for(const z of zones){ const b=el('button',z+(ent.zone===z?' on':''),`${ZONES[z].name}<small>${ZONES[z].reps.join('–')}</small>`); b.onclick=()=>{ ent.zone=z; save(); c.replaceWith(exCard(slot,s)); }; seg.append(b); }
+  c.append(seg);
+  const Z=ZONES[ent.zone]; ent.cells=ent.cells||[];
+  Z.pct.forEach((p,i)=>{ const row=el('div','zrow '+ent.zone); const w=zw(e,ent.zone,i);
+    row.append(el('div','w',`${fmt(w)}<small>кг · ${Math.round(p*100)}%${e.bw?'<br>'+bwNote(e,w):''}</small>`));
+    const cells=el('div','cells'); ent.cells[i]=ent.cells[i]||[];
+    const lastCells= last&&last.e.zone===ent.zone&&last.e.cells? last.e.cells[i] : null;
+    for(let k=0;k<e.n;k++) cells.append(cellInput(ent.cells[i][k], lastCells?lastCells[k]:null, v=>{ ent.cells[i][k]=v; save(); }, Z.reps, link));
+    row.append(cells); c.append(row); });
+  c.append(el('div','muted',`<div style="margin-top:8px">Повторы: <b>${Z.reps.join('–')}</b> в околоотказ · одна ячейка — один подход${last?` · серым — прошлый раз (${dstr(last.s.date)})`:''}</div>`));
+  if(ent.zone==='r') c.append(el('div','muted',`<div style="margin-top:4px">Не получается ${Z.reps[0]} раз с тяжёлым весом — работай с первым весом красной зоны.</div>`));
+  return c;
+}
+
+// ---------- контрольный заход ----------
+function testView(){
+  const c=cyc(), d=el('div'), seen=new Set(); c.test=c.test||{};
+  const back=el('button','mini','← Назад'); back.onclick=()=>go('today'); d.append(back);
+  d.append(el('h2','','🏁 Контрольный заход'));
+  d.append(el('div','card',`<div class="muted" style="color:var(--text)">Возьми вес жёлтой зоны и выполни его на максимум повторов — с идеальной, технически чистой амплитудой, близко к техническому отказу. Впиши повторы — новый 1ПМ посчитается по формуле. Упражнения без теста сохранят старый 1ПМ.</div>`));
+  for(const dd of DAYS){ const card=el('div','card'); card.append(el('div','lbl',`<span class="dic" style="width:20px;height:20px;vertical-align:-4px">${ICONS[dd.id]}</span>${dd.name}`));
+    for(const {v:e,alt} of dayVars(dd.id).filter(o=>!o.v.free&&o.v.z.includes('y'))){
+      const rm=c.rm[e.id]; if(!rm&&alt) continue; if(seen.has(e.id)) continue; seen.add(e.id); const g=el('div','rmgrid'); const L=el('div'); L.append(el('div','nm',(alt?'<span style="color:var(--o)">⇄</span> ':'')+esc(e.name)));
+      const info=el('div','zz'); L.append(info);
+      if(!rm){ info.textContent='нет 1ПМ'; g.append(L,el('div')); card.append(g); continue; }
+      const w=zw(e,'y',0);
+      const inp=el('input'); inp.inputMode='numeric'; inp.placeholder='повторы'; inp.value=c.test[e.id]??'';
+      const show=()=>{ const r=c.test[e.id]; if(r){ const n=epley(w,r), gn=n-rm; info.innerHTML=`<i class="y">${fmt(w)} кг × ${r}</i> → новый 1ПМ <b>${fmt(n)}</b> <span class="gain ${gn>0?'up':gn<0?'down':''}">${gn>0?'+':''}${fmt(gn)}</span>`; }
+        else info.innerHTML=`<i class="y">${fmt(w)} кг</i> на максимум${e.bw?' ('+bwNote(e,w)+')':''} · сейчас 1ПМ ${fmt(rm)}`; };
+      inp.oninput=()=>{ const v=parseInt(inp.value); if(v>0) c.test[e.id]=v; else delete c.test[e.id]; save(); show(); };
+      show(); g.append(L,inp); card.append(g); }
+    d.append(card); }
+  const b=el('button','btn','Начать новый месяц с новыми 1ПМ');
+  b.onclick=async()=>{ const n=Object.keys(c.test).length; if(!await ask(`Записать результаты (${n} упр.) и начать месяц ${S.cycles.length+1}? Текущий месяц уйдёт в историю.`,'Начать')) return;
+    const rm={...c.rm}; for(const id in c.test){ const e=exById(id); rm[id]=epley(zw(e,'y',0),c.test[id]); }
+    c.tested=true; c.end=Date.now(); c.newRM=rm; newCycle(rm); go('today'); toast(`Месяц ${S.cur+1} начат с новыми 1ПМ`); };
+  d.append(b); return d;
+}
+
+// ---------- история ----------
+function history(){
+  const d=el('div'); d.append(el('h2','','История'));
+  if(!S.cycles.length){ d.append(el('div','card','Пока пусто.')); return d; }
+  const card=el('div','card tblwrap');
+  let h=`<table class="atbl"><thead><tr><th>№</th><th>Даты</th><th>Трен.</th><th>Тестов</th><th>Средняя прибавка</th></tr></thead><tbody>`;
+  S.cycles.forEach((c,i)=>{ const done=(c.sessions||[]).filter(s=>s.done).length; const g=gains(c);
+    const avg=g.length? g.reduce((a,x)=>a+x.pct,0)/g.length : null;
+    h+=`<tr data-i="${i}" class="${i===S.cur?'cur':''}"><td><b>${i+1}</b></td><td class="nowrap">${dstr(c.start)} –<br>${c.end?dstr(c.end):'идёт'}</td><td>${done}</td><td>${g.length||'—'}</td><td>${avg!=null?`<span class="gain ${avg>0?'up':avg<0?'down':''}">${avg>0?'+':''}${fmt(avg)}%</span>`:'—'}</td></tr>`; });
+  h+='</tbody></table>'; card.innerHTML=h;
+  card.querySelectorAll('tr[data-i]').forEach(tr=>tr.onclick=()=>{ histCycle=+tr.dataset.i; render(); window.scrollTo(0,0); });
+  d.append(card); return d;
+}
+function gains(c){ const out=[]; if(!c.newRM) return out; for(const id in c.test){ const o=c.rm[id], n=c.newRM[id]; if(o&&n) out.push({id,o,n,d:n-o,pct:(n-o)/o*100}); } return out; }
+function histDetail(i){
+  const c=S.cycles[i], d=el('div');
+  const back=el('button','mini','← История'); back.onclick=()=>{ histCycle=null; render(); }; d.append(back);
+  d.append(el('h2','',`Месяц ${i+1} · ${dstr(c.start)} – ${c.end?dstr(c.end):'идёт'}`));
+  const t=el('div','card tblwrap');
+  let h=`<table class="atbl"><thead><tr><th>Упражнение</th><th>1ПМ</th><th>Тест</th><th>Новый</th><th>Прибавка</th></tr></thead><tbody>`;
+  for(const e of VAR.filter(x=>!x.free)){ const o=c.rm[e.id]; if(!o) continue; const r=(c.test||{})[e.id], n=c.newRM&&r? c.newRM[e.id] : null;
+    h+=`<tr><td>${esc(e.name)}</td><td>${fmt(o)}</td><td>${r?`${fmt(zw(e,'y',0,o))}×${r}`:'—'}</td><td>${n?'<b>'+fmt(n)+'</b>':'—'}</td><td>${n?`<span class="gain ${n>o?'up':n<o?'down':''}">${n>o?'+':''}${fmt(n-o)} кг</span>`:'—'}</td></tr>`; }
+  h+='</tbody></table>'; t.innerHTML=h; d.append(t);
+  const ss=(c.sessions||[]).filter(s=>s.done); const sc=el('div','card'); sc.append(el('div','lbl',`Тренировки (${ss.length})`));
+  ss.slice().reverse().forEach(s=>{ const it=el('div','hist',`<span><span class="dic" style="width:20px;height:20px;vertical-align:-4px">${ICONS[s.day]}</span><b>${dayOf(s.day).name}</b></span><span class="muted">${dstr(s.date)}</span>`);
+    it.onclick=()=>{ if(i===S.cur){ view='today'; openSess=s; render(); } else toast('Это тренировка прошлого месяца — открывается только просмотр в таблице выше'); }; sc.append(it); });
+  if(!ss.length) sc.append(el('div','muted','Нет завершённых тренировок'));
+  d.append(sc);
+  const dz=el('div','card'); const xb=el('button','btn del','🗑 Удалить этот месяц'); xb.onclick=async()=>{ if(!await ask(`Удалить месяц ${i+1} навсегда?`,'Удалить',true)) return;
+    const sn=JSON.stringify({c:S.cycles,u:S.cur}); S.cycles.splice(i,1); if(S.cur===i) S.cur=S.cycles.length-1; else if(S.cur>i) S.cur--; save(); go('hist'); toast('Месяц удалён',()=>{ const v=JSON.parse(sn); S.cycles=v.c; S.cur=v.u; save(); render(); }); };
+  dz.append(xb); d.append(dz); return d;
+}
+
+// ---------- настройки ----------
+function settings(){
+  const d=el('div'); d.append(el('h2','','Настройки'));
+  const tc=el('div','card'); tc.append(el('div','lbl','🎨 Оформление')); const g=el('div','thm');
+  for(const k in THEMES){ const [name,bg,acc,tx]=THEMES[k]; const b=el('button',(S.settings.theme||'orange')===k?'on':''); b.style.background=bg; b.style.color=['neon','ocean','cyber'].includes(k)?'#eaf0f6':(['sun','volt'].includes(k)?'#000':tx);
+    b.innerHTML=`<div class="sw"><i style="background:${acc}"></i><i style="background:${tx}"></i><i style="background:${bg}"></i></div>${name}`; b.onclick=()=>{ S.settings.theme=k; save(); applyTheme(); render(); }; g.append(b); }
+  tc.append(g); d.append(tc);
+  const rc=el('div','card'); rc.append(el('div','lbl','⏱ Таймер отдыха'));
+  const rv=el('div','big',''); const upd=()=>rv.innerHTML=`${Math.floor(restSec()/60)}:${String(restSec()%60).padStart(2,'0')}<small>после каждого подхода</small>`; upd();
+  const r=el('div','row'); r.style.marginTop='8px'; const m=el('button','btn sec','−30 с'), p=el('button','btn sec','+30 с'); m.onclick=()=>{ setRest(restSec()-30); upd(); }; p.onclick=()=>{ setRest(restSec()+30); upd(); };
+  r.append(m,p); rc.append(rv,r); d.append(rc);
+  const lc=el('div','card'); lc.append(el('div','lbl','🔗 Пауза внутри связки'));
+  const lv=el('div','big',''); const updL=()=>lv.innerHTML=`${linkSec()}<small>секунд между упражнениями связки</small>`; updL();
+  const lr=el('div','row'); lr.style.marginTop='8px'; const lm=el('button','btn sec','−15 с'), lpl=el('button','btn sec','+15 с'); lm.onclick=()=>{ setLink(linkSec()-15); updL(); }; lpl.onclick=()=>{ setLink(linkSec()+15); updL(); };
+  lr.append(lm,lpl); lc.append(lv,lr); d.append(lc);
+  const sc=el('div','card'); sc.append(el('div','lbl','⚖️ Шаг весов в твоём зале'));
+  sc.append(el('div','muted','Как в таблице: штанга, блоки и тренажёры — 5 кг, гантели — 2 кг. Поменяй под свой зал.'));
+  S.settings.steps=S.settings.steps||{};
+  for(const e of VAR.filter(x=>!x.free&&!x.bw)){ const gg=el('div','rmgrid'); gg.append(el('div','nm',esc(e.name))); const sel=el('select'); [1,1.25,2,2.5,5].forEach(v=>{ const o=el('option','',v+' кг'); o.value=v; if(v===stepOf(e)) o.selected=true; sel.append(o); });
+    sel.onchange=()=>{ S.settings.steps[e.id]=parseFloat(sel.value); save(); }; gg.append(sel); sc.append(gg); }
+  d.append(sc);
+  const bk=el('div','card'); bk.append(el('div','lbl','💾 Резервная копия'));
+  const ex=el('button','btn sec','Сохранить копию в файл'); ex.onclick=()=>{ const a=el('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'})); a.download=`fb-${new Date().toISOString().slice(0,10)}.json`; a.click(); };
+  const im=el('button','btn sec','Загрузить копию'); im.style.marginTop='8px'; const f=el('input'); f.type='file'; f.accept='.json,application/json'; f.style.display='none';
+  im.onclick=()=>f.click(); f.onchange=async()=>{ try{ const v=JSON.parse(await f.files[0].text()); if(!v.cycles) throw 0; if(!await ask('Заменить все данные данными из файла?','Загрузить',true)) return; S=v; save(); applyTheme(); go('today'); }catch(e){ toast('Не получилось прочитать файл'); } };
+  bk.append(ex,im,f,el('div','muted','<br>'+(PERSIST===true?'✅ Данные сохранены на этом устройстве и защищены от автоочистки.':'ℹ️ Данные хранятся на этом устройстве. Добавь приложение на главный экран, чтобы браузер их не удалил, и иногда сохраняй копию.')));
+  d.append(bk);
+  d.append(el('div','muted','<br>Smirnov Programs · Full Body · пробная версия 0.1<br>Это общие рекомендации, а не медицинская консультация. При острой боли в суставах или травме сначала обратись к врачу.<br><br>'));
+  return d;
+}
+
+// ======================= ТАЙМЕР =======================
+let tEnd=0,tInt=null,tLink=false;
+const restSec=()=>Math.max(60,S.settings.rest||120);
+const linkSec=()=>Math.max(15,S.settings.link||45);
+function setLink(v){ S.settings.link=Math.max(15,Math.min(180,v)); save(); }
+function setRest(v){ S.settings.rest=Math.max(60,Math.min(900,v)); save(); }
+function startTimer(sec,link){ tLink=!!link; $('#tl').textContent=link?'До следующего упражнения':'Полный отдых'; $('#tminus').textContent=link?'−15 с':'−30 с'; $('#tplus').textContent=link?'+15 с':'+30 с'; tEnd=Date.now()+sec*1000; $('#timer').style.display='flex'; clearInterval(tInt); tick(); tInt=setInterval(tick,250); }
+function tick(){ const left=Math.max(0,Math.round((tEnd-Date.now())/1000)); $('#tt').textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;
+  if(left<=0){ clearInterval(tInt); try{ navigator.vibrate&&navigator.vibrate([300,150,300]); }catch(e){} try{ const a=new (window.AudioContext||window.webkitAudioContext)(), o=a.createOscillator(); o.frequency.value=880; o.connect(a.destination); o.start(); setTimeout(()=>{o.stop();a.close();},500);}catch(e){} setTimeout(()=>$('#timer').style.display='none',3000); } }
+$('#tplus').onclick=()=>{ if(tLink){ tEnd+=15000; setLink(linkSec()+15); } else { tEnd+=30000; setRest(restSec()+30); } tick(); };
+$('#tminus').onclick=()=>{ if(tLink){ if(linkSec()>15){ setLink(linkSec()-15); tEnd-=15000; } } else if(restSec()>60){ setRest(restSec()-30); tEnd-=30000; } tick(); };
+$('#tstop').onclick=()=>{ clearInterval(tInt); $('#timer').style.display='none'; };
+applyTheme(); render();
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
