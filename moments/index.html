@@ -110,7 +110,7 @@ chars:'{n} / {m}',
 mom:{one:'момент',few:'моменти',many:'моментів',other:'моментів'},
 dayN:{one:'день',few:'дні',many:'днів',other:'днів'},
 dayOf:'День {d} з {t}',left:'До розбиття банки: {n}',leftToday:'Сьогодні день розбиття банки! 🎉',
-hush:'Записки заховані в банці до дня розбиття 🤫',
+hush:'Записки заховані в банці до розбиття 🤫',
 empty:'Банка поки порожня. Запиши перший хороший момент! 💗',
 breakReady:'Розбити банку 🔨',breakEarly:'Розбити раніше…',
 breakEarlyQ:'Розбити банку раніше за планований день? Усі записки відкриються одразу, і повернути їх назад буде неможливо.',
@@ -118,7 +118,7 @@ breakQ:'Розбити банку і прочитати всі записки?',
 added:['Чудово! Ще один гарний момент у банці 💖','Ура, у банці стало світліше ✨','Збережено! Ти молодець 🌸','Ще одна зірочка в колекції 🌟','Так тримати, сонечко ☀️'],
 undo:'Скасувати',removed:'Записку прибрано з банки',
 sendEmpty:'Спершу напиши щось на папірці',
-fr1:'Як це працює',fr:['Коли трапляється щось хороше — запиши це на папірці й відправ у банку.','На банці рахується, скільки там папірців. Що в них написано — таємниця до кінця.','Наприкінці року розбий банку й прочитай усі записки. Це буде як подарунок від себе самої 🎁'],ok:'Зрозуміло ✨',
+fr1:'Як це працює',fr:['Коли трапляється щось хороше — запиши це на папірці й відправ у банку.','На банці рахується, скільки там папірців. Що в них написано — таємниця.','Коли захочеш — розбий банку й прочитай усі записки. Це буде як подарунок від себе самої 🎁'],ok:'Зрозуміло ✨',
 set:'Налаштування',lang:'Мова / Язык / Language',
 brkDate:'День розбиття банки',brkNote:'За замовчуванням — рівно через рік після початку.',
 stats:'Про банку',started:'Банку розпочато',cnt:'Папірців у банці',days:'Днів з початку',
@@ -135,7 +135,7 @@ chars:'{n} / {m}',
 mom:{one:'момент',few:'момента',many:'моментов',other:'моментов'},
 dayN:{one:'день',few:'дня',many:'дней',other:'дней'},
 dayOf:'День {d} из {t}',left:'До разбития банки: {n}',leftToday:'Сегодня день разбития банки! 🎉',
-hush:'Записки спрятаны в банке до дня разбития 🤫',
+hush:'Записки спрятаны в банке до разбития 🤫',
 empty:'Банка пока пустая. Запиши первый хороший момент! 💗',
 breakReady:'Разбить банку 🔨',breakEarly:'Разбить раньше…',
 breakEarlyQ:'Разбить банку раньше запланированного дня? Все записки откроются сразу, и вернуть их обратно будет нельзя.',
@@ -143,7 +143,7 @@ breakQ:'Разбить банку и прочитать все записки?',
 added:['Чудесно! Ещё один хороший момент в банке 💖','Ура, в банке стало светлее ✨','Сохранено! Ты молодец 🌸','Ещё одна звёздочка в коллекции 🌟','Так держать, солнышко ☀️'],
 undo:'Отменить',removed:'Записка убрана из банки',
 sendEmpty:'Сначала напиши что-нибудь на бумажке',
-fr1:'Как это работает',fr:['Когда случается что-то хорошее — запиши это на бумажке и отправь в банку.','На банке считается, сколько там бумажек. Что в них написано — тайна до конца.','В конце года разбей банку и прочитай все записки. Это будет как подарок от самой себя 🎁'],ok:'Понятно ✨',
+fr1:'Как это работает',fr:['Когда случается что-то хорошее — запиши это на бумажке и отправь в банку.','На банке считается, сколько там бумажек. Что в них написано — тайна.','Когда захочешь — разбей банку и прочитай все записки. Это будет как подарок от самой себя 🎁'],ok:'Понятно ✨',
 set:'Настройки',lang:'Мова / Язык / Language',
 brkDate:'День разбития банки',brkNote:'По умолчанию — ровно через год после начала.',
 stats:'О банке',started:'Банка начата',cnt:'Бумажек в банке',days:'Дней с начала',
@@ -168,7 +168,7 @@ breakQ:'Break the jar and read all the notes?',
 added:['Lovely! One more good moment in the jar 💖','Yay, the jar just got brighter ✨','Saved! You’re wonderful 🌸','Another little star in the collection 🌟','Keep it up, sunshine ☀️'],
 undo:'Undo',removed:'Note taken out of the jar',
 sendEmpty:'Write something on the paper first',
-fr1:'How it works',fr:['When something good happens, write it on a paper slip and send it to the jar.','The jar counts how many slips are inside. What they say stays a secret until the end.','At the end of the year, break the jar and read every note. It’s like a gift from yourself 🎁'],ok:'Got it ✨',
+fr1:'How it works',fr:['When something good happens, write it on a paper slip and send it to the jar.','The jar counts how many slips are inside. What they say stays a secret.','Whenever you feel like it, break the jar and read every note. It’s like a gift from yourself 🎁'],ok:'Got it ✨',
 set:'Settings',lang:'Мова / Язык / Language',
 brkDate:'Jar-breaking day',brkNote:'By default, exactly one year after the start.',
 stats:'About the jar',started:'Jar started',cnt:'Slips in the jar',days:'Days since start',
@@ -232,9 +232,9 @@ function decor(){
 /* ---------- jar svg ---------- */
 function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const PAL=['#ffd1e6','#ffe9a8','#d8c6ff','#c7f0e4','#ffc9c9','#cfe3ff','#fff'];
-function jarSVG(n,total){
+function jarSVG(n){
   const hs=[...S.jar.id].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7),r=rng(hs);
-  const shown=Math.min(n,170),fill=n?Math.min(176,16+160*Math.min(1,n/Math.max(60,total*.9))):0;
+  const shown=Math.min(n,170),fill=n?Math.min(176,16+160*Math.min(1,n/150)):0;
   let slips='';
   for(let i=0;i<shown;i++){
     const tt=Math.pow(r(),.8),x=44+r()*112,rot=(r()-.5)*110,c=PAL[Math.floor(r()*PAL.length)];
@@ -261,7 +261,6 @@ function jarSVG(n,total){
 }
 
 /* ---------- views ---------- */
-function totalDays(){return Math.max(1,diff(S.jar.start,S.jar.breakAt))}
 function renderNav(){
   const n=$('#nav');
   if(view==='read'){n.style.display='none';return}
@@ -278,15 +277,12 @@ function render(){
   renderNav();window.scrollTo(0,0);
 }
 function vJar(){
-  const j=S.jar,n=j.notes.length,tot=totalDays(),td=today(),dn=Math.min(tot,Math.max(1,diff(j.start,td)+1)),ready=td>=j.breakAt,pct=Math.min(100,Math.round(dn/tot*100));
-  const leftD=Math.max(0,diff(td,j.breakAt));
+  const j=S.jar,n=j.notes.length,td=today();
   const stale=n>0&&(!S.lastBackup||Date.now()-S.lastBackup>30*864e5);
   if(!draft.d)draft.d=td;
   $('#app').innerHTML=`
 <h1>${esc(t('title'))}</h1><p class="sub">${esc(t('tag'))}</p>
-<div class="jarwrap" id="jar">${jarSVG(n,tot)}</div>
-<div class="prog">${esc(t('dayOf',{d:dn,t:tot}))} · ${ready?esc(t('leftToday')):esc(t('left',{n:pl('dayN',leftD)}))}</div>
-<div class="bar"><i style="width:${pct}%"></i></div>
+<div class="jarwrap" id="jar">${jarSVG(n)}</div>
 <div class="hush">${esc(t('hush'))}</div>
 ${stale?`<div class="warn">${esc(t('nudge'))}</div>`:''}
 ${n===0?`<div class="hush" style="margin-top:4px">${esc(t('empty'))}</div>`:''}
@@ -299,18 +295,18 @@ ${n===0?`<div class="hush" style="margin-top:4px">${esc(t('empty'))}</div>`:''}
   <input type="date" id="dt" value="${draft.d}" max="${td}">
   <button class="btn" id="send">${esc(t('send'))}</button>
 </div>
-${ready?`<button class="btn glow" id="brk">${esc(t('breakReady'))}</button>`:(n>0?`<button class="lnk" id="brk">${esc(t('breakEarly'))}</button>`:'')}`;
+${n>0?`<button class="btn alt" id="brk">${esc(t('breakReady'))}</button>`:''}`;
   const tx=$('#tx');
   tx.oninput=()=>{draft.text=tx.value;$('#cc').textContent=t('chars',{n:tx.value.length,m:600})};
   $('#dt').onchange=e=>{draft.d=e.target.value||today()};
   $('#stk').querySelectorAll('button').forEach(b=>b.onclick=()=>{draft.e=b.dataset.e;$('#stk').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
   $('#send').onclick=send;
   const jw=$('#jar');jw.onclick=()=>{jw.classList.remove('bump');void jw.offsetWidth;jw.classList.add('bump')};
-  const b=$('#brk');if(b)b.onclick=()=>doBreak(!ready);
+  const b=$('#brk');if(b)b.onclick=doBreak;
   if(!S.seen)firstRun();
 }
 function refreshJar(){
-  const j=S.jar;$('#jar').innerHTML=jarSVG(j.notes.length,totalDays());
+  const j=S.jar;$('#jar').innerHTML=jarSVG(j.notes.length);
 }
 function firstRun(){
   const o=document.createElement('div');o.className='ov';
@@ -369,9 +365,8 @@ function confetti(k){
     document.body.appendChild(c);setTimeout(()=>c.remove(),7000);
   }
 }
-function doBreak(early){
-  if(!confirm(early?t('breakEarlyQ'):t('breakQ')))return;
-  if(early&&!confirm(t('breakQ')))return;
+function doBreak(){
+  if(!confirm(t('breakQ')))return;
   const jw=$('#jar');jw.classList.add('shake');
   setTimeout(()=>{
     const fl=document.createElement('div');fl.className='flash';document.body.appendChild(fl);setTimeout(()=>fl.remove(),800);
@@ -423,17 +418,15 @@ function vSet(){
   const L3=[['uk','Українська'],['ru','Русский'],['en','English']];
   $('#app').innerHTML=`<h1>${esc(t('set'))}</h1>
 <div class="card"><div class="h2">🌍 ${esc(t('lang'))}</div><div class="seg" id="lg">${L3.map(([k,v])=>`<button data-k="${k}" class="${S.lang===k?'on':''}">${v}</button>`).join('')}</div></div>
-<div class="card"><div class="h2">🔨 ${esc(t('brkDate'))}</div><input type="date" id="bd" value="${j.breakAt}" min="${j.start}"><div class="mini" style="text-align:left;margin-top:6px">${esc(t('brkNote'))}</div></div>
 <div class="card"><div class="h2">💗 ${esc(t('stats'))}</div>
 <div class="st"><span>${esc(t('started'))}</span><b>${esc(fmt(j.start))}</b></div>
 <div class="st"><span>${esc(t('cnt'))}</span><b>${n}</b></div>
-<div class="st"><span>${esc(t('days'))}</span><b>${Math.max(1,diff(j.start,today())+1)}</b></div></div>
+</div>
 <div class="card"><div class="h2">💾 ${esc(t('backup'))}</div><p style="margin:4px 0 8px;font-size:14px;color:var(--soft)">${esc(t('backupTxt'))}</p>
 <div class="mini" style="text-align:left">${S.lastBackup?esc(t('lastBk',{d:new Date(S.lastBackup).toLocaleDateString(LOC[L()])})):esc(t('noBk'))}</div>
 <button class="btn" id="ex" style="margin-top:10px">${esc(t('exp'))}</button><button class="btn alt" id="im" style="margin-top:10px">${esc(t('imp'))}</button><input type="file" id="fi" accept=".json,application/json" hidden></div>
 ${S.past.length?`<div class="card"><div class="h2">🫙 ${esc(t('past'))}</div>${S.past.map((p,i)=>`<div class="row st"><span>${esc(t('jarOf',{d:fmt(p.start,{month:'long',year:'numeric'})}))} · ${esc(pl('mom',p.notes.length))}</span><button class="lnk" style="margin:0" data-p="${i}">${esc(t('read'))}</button></div>`).join('')}</div>`:''}`;
   $('#lg').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.lang=b.dataset.k;save();render()});
-  $('#bd').onchange=e=>{if(e.target.value&&e.target.value>=j.start){j.breakAt=e.target.value;save()}else e.target.value=j.breakAt};
   $('#ex').onclick=exportJson;$('#im').onclick=()=>$('#fi').click();$('#fi').onchange=importJson;
   document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{readJar=S.past[+b.dataset.p];readMode='order';readIdx=0;readOrder=order(readJar);view='read';render()});
 }
