@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffd1e6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Хороші моменти">
+<title>Хороші моменти</title>
+<link rel="manifest" href="manifest.json?v=1">
+<link rel="icon" type="image/png" href="icon-192.png?v=1">
+<link rel="apple-touch-icon" href="icon-192.png?v=1">
+<style>
+:root{--pk:#ff6fa8;--pk2:#ff9ec7;--pk3:#ffd1e6;--lil:#c9a7ff;--ink:#5b2a4a;--soft:#9a6a89;--card:rgba(255,255,255,.78);--gold:#ffc861}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:linear-gradient(160deg,#ffe3f0 0%,#ffd1e6 40%,#e6d4ff 100%);background-attachment:fixed;min-height:100vh;overflow-x:hidden}
+#sparks{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.sp{position:absolute;color:#fff;text-shadow:0 0 6px #fff,0 0 12px var(--pk2);animation:tw 3s ease-in-out infinite;opacity:.0}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:.95;transform:scale(1) rotate(25deg)}}
+.hf{position:absolute;bottom:-30px;animation:fl linear infinite;opacity:.5}
+@keyframes fl{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+#app{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:18px 16px calc(96px + env(safe-area-inset-bottom))}
+h1{font-family:"Segoe Script","Bradley Hand","Comic Sans MS",cursive;font-size:30px;margin:6px 0 2px;text-align:center;color:var(--pk);text-shadow:0 2px 0 #fff,0 0 14px #fff8}
+.sub{text-align:center;color:var(--soft);font-size:14px;margin:0 0 6px}
+.card{background:var(--card);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1.5px solid #fff;border-radius:22px;padding:16px;margin:14px 0;box-shadow:0 8px 24px rgba(255,111,168,.18)}
+.jarwrap{position:relative;width:250px;margin:6px auto 0;cursor:pointer;user-select:none}
+.jarwrap svg{width:100%;display:block;filter:drop-shadow(0 10px 14px rgba(255,111,168,.3))}
+.jarwrap.bump{animation:bump .5s}
+@keyframes bump{30%{transform:scale(1.07) rotate(-2deg)}60%{transform:scale(.97) rotate(1deg)}}
+.jarwrap.shake{animation:shake .9s}
+@keyframes shake{10%,50%,90%{transform:translateX(-8px) rotate(-3deg)}30%,70%{transform:translateX(8px) rotate(3deg)}100%{transform:none}}
+#lid{transition:transform .5s;transform-origin:100px 40px}
+.jarwrap.open #lid{transform:translate(-8px,-20px) rotate(-14deg)}
+.cnt{font-weight:800}
+.prog{text-align:center;font-size:14px;color:var(--soft);margin-top:4px}
+.bar{height:10px;background:#fff;border-radius:6px;margin:8px 8px 0;overflow:hidden;border:1px solid var(--pk3)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pk2),var(--pk),var(--lil));border-radius:6px;transition:width .6s}
+.hush{text-align:center;font-size:13px;color:var(--soft);margin-top:10px}
+label.l{display:block;font-size:13px;color:var(--soft);margin:12px 0 6px;font-weight:600}
+textarea{width:100%;min-height:104px;border:2px dashed var(--pk2);border-radius:16px;padding:12px 14px;font:inherit;font-family:"Segoe Print","Bradley Hand","Comic Sans MS",cursive;font-size:17px;line-height:1.45;color:var(--ink);background:#fffdf5 repeating-linear-gradient(transparent 0 25px,#ffe3ef 25px 26px);resize:none;outline:none}
+textarea:focus{border-color:var(--pk);box-shadow:0 0 0 3px #ff6fa833}
+input[type=date]{font:inherit;padding:9px 12px;border:1.5px solid var(--pk2);border-radius:12px;background:#fff;color:var(--ink);max-width:100%}
+.stk{display:flex;gap:6px;flex-wrap:wrap}
+.stk button{font-size:24px;width:46px;height:46px;border-radius:14px;border:2px solid transparent;background:#fff;cursor:pointer}
+.stk button.on{border-color:var(--pk);background:#fff0f7;transform:scale(1.08)}
+.mini{font-size:12px;color:var(--soft);text-align:right;margin-top:3px}
+.btn{display:block;width:100%;border:0;border-radius:18px;padding:15px 18px;font:inherit;font-weight:800;font-size:17px;color:#fff;background:linear-gradient(135deg,var(--pk2),var(--pk) 55%,#c57bff);box-shadow:0 6px 16px rgba(255,111,168,.45);cursor:pointer;margin-top:14px}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.5;box-shadow:none}
+.btn.glow{animation:glow 1.6s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 8px #ff6fa840,0 6px 20px rgba(255,111,168,.6)}}
+.btn.alt{background:#fff;color:var(--pk);box-shadow:0 0 0 2px var(--pk2) inset}
+.lnk{background:none;border:0;color:var(--soft);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;display:block;margin:10px auto 0}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;gap:10px;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1.5px solid #fff}
+nav button{flex:1;max-width:200px;border:0;background:none;font:inherit;font-size:12px;color:var(--soft);padding:6px;border-radius:14px;cursor:pointer}
+nav button b{display:block;font-size:22px}
+nav button.on{background:var(--pk3);color:var(--pk);font-weight:700}
+.fly{position:fixed;z-index:50;width:64px;height:44px;border-radius:4px;pointer-events:none;box-shadow:0 4px 10px #0003;display:flex;align-items:center;justify-content:center;font-size:20px}
+.hb{position:fixed;z-index:50;pointer-events:none;font-size:20px}
+#toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);z-index:60;width:max-content;background:#5b2a4a;color:#fff;border-radius:16px;padding:12px 16px;display:none;align-items:center;gap:12px;max-width:92vw;box-shadow:0 8px 22px #0004;font-size:15px}
+#toast.on{display:flex;animation:pop .35s}
+@keyframes pop{from{transform:translateX(-50%) translateY(-20px);opacity:0}}
+#toast button{background:#ffffff30;border:0;color:#fff;border-radius:10px;padding:6px 10px;font:inherit;font-weight:700;cursor:pointer}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;padding:11px 6px;border-radius:14px;border:2px solid var(--pk3);background:#fff;font:inherit;font-weight:600;color:var(--ink);cursor:pointer}
+.seg button.on{border-color:var(--pk);background:#fff0f7;color:var(--pk)}
+.h2{font-weight:800;font-size:17px;margin:0 0 6px;color:var(--pk)}
+.st{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--pk3);font-size:15px}
+.st:last-child{border:0}
+.note{background:#fffdf5;border-radius:6px;padding:22px 20px 18px;box-shadow:0 8px 22px #ff6fa83a;position:relative;transform:rotate(-1deg);min-height:220px;display:flex;flex-direction:column;justify-content:center;border:1px solid #ffe3ef}
+.note:before{content:"";position:absolute;top:-10px;left:50%;width:70px;height:20px;margin-left:-35px;background:#ffd1e6cc;transform:rotate(-3deg);border-radius:3px}
+.note .em{font-size:42px;text-align:center}
+.note .dt{font-size:13px;color:var(--soft);text-align:center;margin:4px 0 12px}
+.note .tx{font-family:"Segoe Print","Bradley Hand","Comic Sans MS",cursive;font-size:20px;line-height:1.5;white-space:pre-wrap;word-wrap:break-word;text-align:center}
+.pg{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px}
+.pg button{width:54px;height:54px;border-radius:50%;border:0;background:#fff;font-size:22px;color:var(--pk);box-shadow:0 4px 12px #ff6fa840;cursor:pointer}
+.pg button:disabled{opacity:.35}
+.pg span{font-weight:700;color:var(--soft)}
+.li{background:#fffdf5;border-radius:12px;padding:10px 12px;margin:8px 0;border-left:5px solid var(--pk2)}
+.li small{color:var(--soft);display:block;margin-bottom:3px}
+.li div{font-family:"Segoe Print","Bradley Hand","Comic Sans MS",cursive;white-space:pre-wrap;word-wrap:break-word}
+.mo{font-weight:800;color:var(--pk);margin:16px 0 4px;text-transform:capitalize}
+.big{font-size:56px;text-align:center;line-height:1}
+.conf{position:fixed;top:-30px;z-index:40;pointer-events:none;animation:cf linear forwards}
+@keyframes cf{to{transform:translateY(112vh) rotate(540deg)}}
+.flash{position:fixed;inset:0;background:#fff;z-index:70;pointer-events:none;animation:fh .7s forwards}
+@keyframes fh{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
+.ov{position:fixed;inset:0;background:#5b2a4a88;z-index:80;display:flex;align-items:center;justify-content:center;padding:18px}
+.ov .card{background:#fff;max-width:400px;margin:0}
+.ov ol{padding-left:20px;line-height:1.6;margin:8px 0}
+.warn{background:#fff6dd;border:1.5px solid var(--gold);border-radius:14px;padding:10px 12px;font-size:14px;margin-top:12px}
+@media (prefers-reduced-motion:reduce){.sp,.hf,.btn.glow,.conf{animation:none}.sp{opacity:.7}.jarwrap.shake,.jarwrap.bump{animation:none}}
+</style>
+</head>
+<body>
+<div id="sparks"></div>
+<div id="app"></div>
+<nav id="nav"></nav>
+<div id="toast"></div>
+<script>
+'use strict';
+/* ---------- i18n ---------- */
+const T={
+uk:{title:'Хороші моменти',tag:'Банка гарних миттєвостей ✨',tabJar:'Банка',tabSet:'Налаштування',
+ph:'Що хорошого сталося? Напиши на папірці… 💭',send:'Відправити в банку 💌',when:'Коли це було',mood:'Настрій папірця',
+chars:'{n} / {m}',
+mom:{one:'момент',few:'моменти',many:'моментів',other:'моментів'},
+dayN:{one:'день',few:'дні',many:'днів',other:'днів'},
+dayOf:'День {d} з {t}',left:'До розбиття банки: {n}',leftToday:'Сьогодні день розбиття банки! 🎉',
+hush:'Записки заховані в банці до дня розбиття 🤫',
+empty:'Банка поки порожня. Запиши перший хороший момент! 💗',
+breakReady:'Розбити банку 🔨',breakEarly:'Розбити раніше…',
+breakEarlyQ:'Розбити банку раніше за планований день? Усі записки відкриються одразу, і повернути їх назад буде неможливо.',
+breakQ:'Розбити банку і прочитати всі записки?',
+added:['Чудово! Ще один гарний момент у банці 💖','Ура, у банці стало світліше ✨','Збережено! Ти молодець 🌸','Ще одна зірочка в колекції 🌟','Так тримати, сонечко ☀️'],
+undo:'Скасувати',removed:'Записку прибрано з банки',
+sendEmpty:'Спершу напиши щось на папірці',
+fr1:'Як це працює',fr:['Коли трапляється щось хороше — запиши це на папірці й відправ у банку.','На банці рахується, скільки там папірців. Що в них написано — таємниця до кінця.','Наприкінці року розбий банку й прочитай усі записки. Це буде як подарунок від себе самої 🎁'],ok:'Зрозуміло ✨',
+set:'Налаштування',lang:'Мова / Язык / Language',
+brkDate:'День розбиття банки',brkNote:'За замовчуванням — рівно через рік після початку.',
+stats:'Про банку',started:'Банку розпочато',cnt:'Папірців у банці',days:'Днів з початку',
+backup:'Резервна копія',backupTxt:'Записки зберігаються лише на цьому пристрої. Зроби копію, щоб нічого не загубилось, якщо очистити дані браузера чи змінити телефон.',
+exp:'Зберегти копію у файл',imp:'Завантажити з файлу',impOk:'Готово! Банку відновлено 💗',impBad:'Не вдалося прочитати файл',impQ:'Замінити поточну банку даними з файлу?',
+lastBk:'Остання копія: {d}',noBk:'Копії ще не було',nudge:'Давно не було резервної копії. Зроби її в Налаштуваннях 💾',
+past:'Минулі банки',pastN:'{n} · {c}',read:'Читати',
+broke:'Банку розбито! 🎉',inside:'Усередині було {n}',byOrder:'По порядку',rand:'Випадкова',all:'Усі',
+noteOf:'{i} з {n}',another:'Ще одну',newJar:'Почати нову банку',newQ:'Почати нову порожню банку? Ця залишиться в «Минулих банках», і її можна буде перечитати.',back:'Назад',
+jarOf:'Банка від {d}',none:'Порожньо'},
+ru:{title:'Хорошие моменты',tag:'Банка хороших мгновений ✨',tabJar:'Банка',tabSet:'Настройки',
+ph:'Что хорошего случилось? Напиши на бумажке… 💭',send:'Отправить в банку 💌',when:'Когда это было',mood:'Настроение бумажки',
+chars:'{n} / {m}',
+mom:{one:'момент',few:'момента',many:'моментов',other:'моментов'},
+dayN:{one:'день',few:'дня',many:'дней',other:'дней'},
+dayOf:'День {d} из {t}',left:'До разбития банки: {n}',leftToday:'Сегодня день разбития банки! 🎉',
+hush:'Записки спрятаны в банке до дня разбития 🤫',
+empty:'Банка пока пустая. Запиши первый хороший момент! 💗',
+breakReady:'Разбить банку 🔨',breakEarly:'Разбить раньше…',
+breakEarlyQ:'Разбить банку раньше запланированного дня? Все записки откроются сразу, и вернуть их обратно будет нельзя.',
+breakQ:'Разбить банку и прочитать все записки?',
+added:['Чудесно! Ещё один хороший момент в банке 💖','Ура, в банке стало светлее ✨','Сохранено! Ты молодец 🌸','Ещё одна звёздочка в коллекции 🌟','Так держать, солнышко ☀️'],
+undo:'Отменить',removed:'Записка убрана из банки',
+sendEmpty:'Сначала напиши что-нибудь на бумажке',
+fr1:'Как это работает',fr:['Когда случается что-то хорошее — запиши это на бумажке и отправь в банку.','На банке считается, сколько там бумажек. Что в них написано — тайна до конца.','В конце года разбей банку и прочитай все записки. Это будет как подарок от самой себя 🎁'],ok:'Понятно ✨',
+set:'Настройки',lang:'Мова / Язык / Language',
+brkDate:'День разбития банки',brkNote:'По умолчанию — ровно через год после начала.',
+stats:'О банке',started:'Банка начата',cnt:'Бумажек в банке',days:'Дней с начала',
+backup:'Резервная копия',backupTxt:'Записки хранятся только на этом устройстве. Сделай копию, чтобы ничего не потерялось, если очистить данные браузера или сменить телефон.',
+exp:'Сохранить копию в файл',imp:'Загрузить из файла',impOk:'Готово! Банка восстановлена 💗',impBad:'Не удалось прочитать файл',impQ:'Заменить текущую банку данными из файла?',
+lastBk:'Последняя копия: {d}',noBk:'Копий ещё не было',nudge:'Давно не было резервной копии. Сделай её в Настройках 💾',
+past:'Прошлые банки',pastN:'{n} · {c}',read:'Читать',
+broke:'Банка разбита! 🎉',inside:'Внутри было {n}',byOrder:'По порядку',rand:'Случайная',all:'Все',
+noteOf:'{i} из {n}',another:'Ещё одну',newJar:'Начать новую банку',newQ:'Начать новую пустую банку? Эта останется в «Прошлых банках», её можно будет перечитать.',back:'Назад',
+jarOf:'Банка от {d}',none:'Пусто'},
+en:{title:'Good Moments',tag:'A jar of lovely little moments ✨',tabJar:'Jar',tabSet:'Settings',
+ph:'What good thing happened? Write it on the paper… 💭',send:'Send to the jar 💌',when:'When it happened',mood:'Paper mood',
+chars:'{n} / {m}',
+mom:{one:'moment',other:'moments'},
+dayN:{one:'day',other:'days'},
+dayOf:'Day {d} of {t}',left:'Until the jar breaks: {n}',leftToday:'Today is jar-breaking day! 🎉',
+hush:'The notes stay hidden in the jar until it breaks 🤫',
+empty:'The jar is empty for now. Write your first good moment! 💗',
+breakReady:'Break the jar 🔨',breakEarly:'Break it early…',
+breakEarlyQ:'Break the jar before the planned day? All notes will open right away and can’t be put back.',
+breakQ:'Break the jar and read all the notes?',
+added:['Lovely! One more good moment in the jar 💖','Yay, the jar just got brighter ✨','Saved! You’re wonderful 🌸','Another little star in the collection 🌟','Keep it up, sunshine ☀️'],
+undo:'Undo',removed:'Note taken out of the jar',
+sendEmpty:'Write something on the paper first',
+fr1:'How it works',fr:['When something good happens, write it on a paper slip and send it to the jar.','The jar counts how many slips are inside. What they say stays a secret until the end.','At the end of the year, break the jar and read every note. It’s like a gift from yourself 🎁'],ok:'Got it ✨',
+set:'Settings',lang:'Мова / Язык / Language',
+brkDate:'Jar-breaking day',brkNote:'By default, exactly one year after the start.',
+stats:'About the jar',started:'Jar started',cnt:'Slips in the jar',days:'Days since start',
+backup:'Backup',backupTxt:'Notes are stored only on this device. Make a backup so nothing is lost if you clear browser data or change phones.',
+exp:'Save a backup file',imp:'Load from file',impOk:'Done! The jar is restored 💗',impBad:'Couldn’t read the file',impQ:'Replace the current jar with the file’s data?',
+lastBk:'Last backup: {d}',noBk:'No backup yet',nudge:'It’s been a while since your last backup. Make one in Settings 💾',
+past:'Past jars',pastN:'{n} · {c}',read:'Read',
+broke:'The jar is broken! 🎉',inside:'Inside there were {n}',byOrder:'In order',rand:'Random',all:'All',
+noteOf:'{i} of {n}',another:'Another one',newJar:'Start a new jar',newQ:'Start a new empty jar? This one stays in “Past jars” and can be re-read.',back:'Back',
+jarOf:'Jar from {d}',none:'Empty'}
+};
+const LOC={uk:'uk-UA',ru:'ru-RU',en:'en-GB'};
+const STK=['💖','✨','🌸','🌈','☀️','🎀','🦋','🍓'];
+let S={lang:'uk',jar:null,past:[],lastBackup:0,seen:false};
+let view='jar',readJar=null,readMode='order',readIdx=0,readOrder=[],draft={text:'',d:'',e:STK[0]};
+const L=()=>S.lang;
+const t=(k,v)=>{let s=(T[L()][k]!==undefined?T[L()][k]:T.uk[k]);if(typeof s!=='string')return s;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s};
+const pl=(k,n)=>{const f=T[L()][k],c=new Intl.PluralRules(L()).select(n);return n+' '+(f[c]||f.many||f.other)};
+const p2=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const today=()=>ymd(new Date());
+const D=s=>new Date(s+'T12:00:00');
+const fmt=(s,o)=>D(s).toLocaleDateString(LOC[L()],o||{day:'numeric',month:'long',year:'numeric'});
+const diff=(a,b)=>Math.round((D(b)-D(a))/864e5);
+const addYear=s=>{const d=D(s);d.setFullYear(d.getFullYear()+1);return ymd(d)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const $=s=>document.querySelector(s);
+const newJar=()=>{const s=today();return{id:uid(),start:s,breakAt:addYear(s),notes:[],brokenAt:0}};
+
+/* ---------- storage ---------- */
+const KEY='moments_v1';
+let idb=null;
+function idbOpen(){return new Promise(res=>{try{const r=indexedDB.open('moments',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}})}
+function idbGet(){return new Promise(res=>{if(!idb)return res(null);try{const q=idb.transaction('kv').objectStore('kv').get(KEY);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)}catch(e){res(null)}})}
+function idbPut(v){try{if(idb)idb.transaction('kv','readwrite').objectStore('kv').put(v,KEY)}catch(e){}}
+function save(){const j=JSON.stringify(S);try{localStorage.setItem(KEY,j)}catch(e){}idbPut(j)}
+async function load(){
+  idb=await idbOpen();let raw=null;
+  try{raw=localStorage.getItem(KEY)}catch(e){}
+  const rawI=await idbGet();
+  const pick=[raw,rawI].filter(Boolean).map(x=>{try{return JSON.parse(x)}catch(e){return null}}).filter(Boolean);
+  // choose the copy with more notes
+  const cnt=o=>(o.jar?o.jar.notes.length:0)+(o.past||[]).reduce((a,j)=>a+j.notes.length,0);
+  pick.sort((a,b)=>cnt(b)-cnt(a));
+  if(pick[0])S=Object.assign(S,pick[0]);
+  if(!S.jar)S.jar=newJar();
+  if(!T[S.lang])S.lang='uk';
+  save();
+  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+}
+
+/* ---------- decor ---------- */
+function decor(){
+  const el=$('#sparks');let h='';
+  for(let i=0;i<22;i++){h+=`<span class="sp" style="left:${Math.random()*100}%;top:${Math.random()*100}%;font-size:${10+Math.random()*14}px;animation-delay:${Math.random()*3}s;animation-duration:${2.4+Math.random()*2.5}s">${i%3?'✦':'✧'}</span>`}
+  for(let i=0;i<7;i++){h+=`<span class="hf" style="left:${Math.random()*100}%;font-size:${14+Math.random()*16}px;animation-duration:${14+Math.random()*14}s;animation-delay:${-Math.random()*20}s">${['💗','💖','🩷','💕'][i%4]}</span>`}
+  el.innerHTML=h;
+}
+
+/* ---------- jar svg ---------- */
+function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const PAL=['#ffd1e6','#ffe9a8','#d8c6ff','#c7f0e4','#ffc9c9','#cfe3ff','#fff'];
+function jarSVG(n,total){
+  const hs=[...S.jar.id].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7),r=rng(hs);
+  const shown=Math.min(n,170),fill=n?Math.min(176,16+160*Math.min(1,n/Math.max(60,total*.9))):0;
+  let slips='';
+  for(let i=0;i<shown;i++){
+    const tt=Math.pow(r(),.8),x=44+r()*112,rot=(r()-.5)*110,c=PAL[Math.floor(r()*PAL.length)];
+    const y=244-8-tt*fill;
+    slips+=`<rect x="${x-11}" y="${y-7}" width="22" height="14" rx="2" fill="${c}" stroke="#ff9ec7" stroke-width=".8" transform="rotate(${rot.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;
+  }
+  return `<svg viewBox="0 0 200 262" aria-label="jar">
+<defs><linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".5" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity=".6"/></linearGradient>
+<linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9ec7"/><stop offset="1" stop-color="#ff5c9a"/></linearGradient>
+<linearGradient id="ld" x1="0" x2="1"><stop offset="0" stop-color="#ff9ec7"/><stop offset=".5" stop-color="#ffc2dc"/><stop offset="1" stop-color="#ff7fb3"/></linearGradient>
+<clipPath id="cb"><path id="bp" d="M44 62 Q30 66 30 92 L30 212 Q30 246 64 246 L136 246 Q170 246 170 212 L170 92 Q170 66 156 62 Z"/></clipPath></defs>
+<path d="M44 62 Q30 66 30 92 L30 212 Q30 246 64 246 L136 246 Q170 246 170 212 L170 92 Q170 66 156 62 Z" fill="url(#gl)" stroke="#fff" stroke-width="3"/>
+<g clip-path="url(#cb)">${slips}</g>
+<path d="M44 62 Q30 66 30 92 L30 212 Q30 246 64 246 L136 246 Q170 246 170 212 L170 92 Q170 66 156 62 Z" fill="none" stroke="#ffb3d3" stroke-width="2"/>
+<path d="M42 90 L42 200" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/><path d="M42 212 L44 222" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+<rect x="52" y="44" width="96" height="20" rx="5" fill="#fff" fill-opacity=".55" stroke="#ffb3d3" stroke-width="2"/>
+<g id="lid"><rect x="44" y="20" width="112" height="26" rx="9" fill="url(#ld)" stroke="#ff7fb3" stroke-width="2"/><path d="M52 28 H148" stroke="#fff" stroke-width="3" opacity=".7" stroke-linecap="round"/>
+<path d="M100 20 C90 6 78 6 80 14 C82 22 100 20 100 20 C100 20 118 22 120 14 C122 6 110 6 100 20Z" fill="#ff5c9a" stroke="#fff" stroke-width="1.5"/></g>
+<g transform="translate(100 150)"><path d="M0 52 C-62 8 -40 -42 0 -18 C40 -42 62 8 0 52Z" fill="url(#hg)" stroke="#fff" stroke-width="3" opacity=".96"/>
+<text id="jn" y="10" text-anchor="middle" font-size="${n>=100?30:36}" font-weight="900" fill="#fff" font-family="system-ui,sans-serif" stroke="#e8337a" stroke-width=".6">${n}</text>
+<text y="28" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">${esc(T[L()].mom[new Intl.PluralRules(L()).select(n)]||T[L()].mom.other||T[L()].mom.many)}</text></g>
+<text x="34" y="80" font-size="12" fill="#fff">✦</text><text x="158" y="130" font-size="10" fill="#fff">✧</text><text x="150" y="208" font-size="12" fill="#fff">✦</text>
+</svg>`;
+}
+
+/* ---------- views ---------- */
+function totalDays(){return Math.max(1,diff(S.jar.start,S.jar.breakAt))}
+function renderNav(){
+  const n=$('#nav');
+  if(view==='read'){n.style.display='none';return}
+  n.style.display='flex';
+  n.innerHTML=`<button data-v="jar" class="${view==='jar'?'on':''}"><b>🫙</b>${esc(t('tabJar'))}</button><button data-v="set" class="${view==='set'||view==='past'?'on':''}"><b>⚙️</b>${esc(t('tabSet'))}</button>`;
+  n.querySelectorAll('button').forEach(b=>b.onclick=()=>{view=b.dataset.v;render()});
+}
+function render(){
+  document.documentElement.lang=L();document.title=t('title');
+  const m=document.querySelector('meta[name=apple-mobile-web-app-title]');if(m)m.content=t('title');
+  if(S.jar.brokenAt&&view==='jar'){view='read';readJar=S.jar;readIdx=0;readOrder=order(readJar)}
+  if(view!=='jar')$('#toast').classList.remove('on');
+  if(view==='jar')vJar();else if(view==='set')vSet();else vRead();
+  renderNav();window.scrollTo(0,0);
+}
+function vJar(){
+  const j=S.jar,n=j.notes.length,tot=totalDays(),td=today(),dn=Math.min(tot,Math.max(1,diff(j.start,td)+1)),ready=td>=j.breakAt,pct=Math.min(100,Math.round(dn/tot*100));
+  const leftD=Math.max(0,diff(td,j.breakAt));
+  const stale=n>0&&(!S.lastBackup||Date.now()-S.lastBackup>30*864e5);
+  if(!draft.d)draft.d=td;
+  $('#app').innerHTML=`
+<h1>${esc(t('title'))}</h1><p class="sub">${esc(t('tag'))}</p>
+<div class="jarwrap" id="jar">${jarSVG(n,tot)}</div>
+<div class="prog">${esc(t('dayOf',{d:dn,t:tot}))} · ${ready?esc(t('leftToday')):esc(t('left',{n:pl('dayN',leftD)}))}</div>
+<div class="bar"><i style="width:${pct}%"></i></div>
+<div class="hush">${esc(t('hush'))}</div>
+${stale?`<div class="warn">${esc(t('nudge'))}</div>`:''}
+${n===0?`<div class="hush" style="margin-top:4px">${esc(t('empty'))}</div>`:''}
+<div class="card" id="comp">
+  <textarea id="tx" maxlength="600" placeholder="${esc(t('ph'))}">${esc(draft.text)}</textarea>
+  <div class="mini" id="cc">${esc(t('chars',{n:draft.text.length,m:600}))}</div>
+  <label class="l">${esc(t('mood'))}</label>
+  <div class="stk" id="stk">${STK.map(e=>`<button type="button" data-e="${e}" class="${e===draft.e?'on':''}">${e}</button>`).join('')}</div>
+  <label class="l">${esc(t('when'))}</label>
+  <input type="date" id="dt" value="${draft.d}" max="${td}">
+  <button class="btn" id="send">${esc(t('send'))}</button>
+</div>
+${ready?`<button class="btn glow" id="brk">${esc(t('breakReady'))}</button>`:(n>0?`<button class="lnk" id="brk">${esc(t('breakEarly'))}</button>`:'')}`;
+  const tx=$('#tx');
+  tx.oninput=()=>{draft.text=tx.value;$('#cc').textContent=t('chars',{n:tx.value.length,m:600})};
+  $('#dt').onchange=e=>{draft.d=e.target.value||today()};
+  $('#stk').querySelectorAll('button').forEach(b=>b.onclick=()=>{draft.e=b.dataset.e;$('#stk').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
+  $('#send').onclick=send;
+  const jw=$('#jar');jw.onclick=()=>{jw.classList.remove('bump');void jw.offsetWidth;jw.classList.add('bump')};
+  const b=$('#brk');if(b)b.onclick=()=>doBreak(!ready);
+  if(!S.seen)firstRun();
+}
+function refreshJar(){
+  const j=S.jar;$('#jar').innerHTML=jarSVG(j.notes.length,totalDays());
+}
+function firstRun(){
+  const o=document.createElement('div');o.className='ov';
+  o.innerHTML=`<div class="card"><div class="big">🫙💗</div><h2 class="h2" style="text-align:center;margin-top:8px">${esc(t('fr1'))}</h2><ol>${t('fr').map(x=>`<li>${esc(x)}</li>`).join('')}</ol><button class="btn">${esc(t('ok'))}</button></div>`;
+  o.querySelector('button').onclick=()=>{S.seen=true;save();o.remove()};
+  document.body.appendChild(o);
+}
+let toastT=0;
+function toast(msg,act,fn){
+  const el=$('#toast');el.innerHTML=`<span>${esc(msg)}</span>`+(act?`<button>${esc(act)}</button>`:'');el.classList.add('on');
+  if(act)el.querySelector('button').onclick=()=>{fn();el.classList.remove('on')};
+  clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),act?8000:3500);
+}
+function send(){
+  const text=draft.text.trim();
+  if(!text){toast(t('sendEmpty'));$('#tx').focus();return}
+  const btn=$('#send');btn.disabled=true;
+  const jw=$('#jar'),from=$('#tx').getBoundingClientRect(),to=jw.getBoundingClientRect();
+  const color=PAL[Math.floor(Math.random()*5)];
+  const f=document.createElement('div');f.className='fly';f.textContent=draft.e;f.style.background=color;
+  f.style.left=(from.left+from.width/2-32)+'px';f.style.top=(from.top+from.height/2-22)+'px';document.body.appendChild(f);
+  jw.classList.add('open');
+  const dx=(to.left+to.width/2)-(from.left+from.width/2),dy=(to.top+to.height*.12)-(from.top+from.height/2);
+  const done=()=>{
+    f.remove();
+    const note={id:uid(),text,d:draft.d||today(),ts:Date.now(),e:draft.e};
+    S.jar.notes.push(note);save();
+    draft.text='';draft.e=STK[Math.floor(Math.random()*STK.length)];
+    refreshJar();jw.classList.remove('open');jw.classList.remove('bump');void jw.offsetWidth;jw.classList.add('bump');
+    hearts(to);
+    const tx=$('#tx');tx.value='';$('#cc').textContent=t('chars',{n:0,m:600});btn.disabled=false;
+    $('#stk').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.e===draft.e));
+    const em=$('.hush[style]');if(em)em.remove();
+    const m=t('added');toast(m[Math.floor(Math.random()*m.length)],t('undo'),()=>{
+      S.jar.notes=S.jar.notes.filter(x=>x.id!==note.id);save();draft.text=note.text;
+      if(view==='jar'){render()}toast(t('removed'));
+    });
+  };
+  if(f.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    const a=f.animate([{transform:'translate(0,0) rotate(0) scale(1)',opacity:1},{transform:`translate(${dx*.5}px,${dy*.5-60}px) rotate(-18deg) scale(.9)`,opacity:1,offset:.45},{transform:`translate(${dx}px,${dy}px) rotate(25deg) scale(.35)`,opacity:.9}],{duration:850,easing:'cubic-bezier(.5,0,.4,1)',fill:'forwards'});
+    a.onfinish=done;
+  }else done();
+}
+function hearts(r){
+  for(let i=0;i<10;i++){
+    const h=document.createElement('span');h.className='hb';h.textContent=['💖','✨','💗','🌸'][i%4];
+    h.style.left=(r.left+r.width/2)+'px';h.style.top=(r.top+r.height*.3)+'px';document.body.appendChild(h);
+    const x=(Math.random()-.5)*220,y=-60-Math.random()*120;
+    if(h.animate)h.animate([{transform:'translate(0,0) scale(.5)',opacity:1},{transform:`translate(${x}px,${y}px) scale(1.2)`,opacity:0}],{duration:900+Math.random()*400,easing:'ease-out'}).onfinish=()=>h.remove();else h.remove();
+  }
+}
+function confetti(k){
+  for(let i=0;i<(k||50);i++){
+    const c=document.createElement('span');c.className='conf';c.textContent=['💖','✨','🌸','🎀','💗','⭐','📜'][i%7];
+    c.style.left=Math.random()*100+'vw';c.style.fontSize=(14+Math.random()*18)+'px';c.style.animationDuration=(2.5+Math.random()*2.5)+'s';c.style.animationDelay=Math.random()*1.2+'s';
+    document.body.appendChild(c);setTimeout(()=>c.remove(),7000);
+  }
+}
+function doBreak(early){
+  if(!confirm(early?t('breakEarlyQ'):t('breakQ')))return;
+  if(early&&!confirm(t('breakQ')))return;
+  const jw=$('#jar');jw.classList.add('shake');
+  setTimeout(()=>{
+    const fl=document.createElement('div');fl.className='flash';document.body.appendChild(fl);setTimeout(()=>fl.remove(),800);
+    S.jar.brokenAt=Date.now();save();readJar=S.jar;readIdx=0;readMode='order';readOrder=order(readJar);view='read';render();confetti(60);
+  },matchMedia('(prefers-reduced-motion:reduce)').matches?0:900);
+}
+function order(j,rand){
+  const a=[...j.notes].sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:x.ts-y.ts);
+  if(rand){for(let i=a.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[a[i],a[k]]=[a[k],a[i]]}}
+  return a;
+}
+function vRead(){
+  const j=readJar,n=j.notes.length,cur=S.jar&&j===S.jar;
+  let body='';
+  if(!n)body=`<div class="card"><div class="big">🫙</div><p class="sub">${esc(t('none'))}</p></div>`;
+  else if(readMode==='all'){
+    let last='';
+    body=order(j).map(x=>{const m=fmt(x.d,{month:'long',year:'numeric'});let h='';if(m!==last){h=`<div class="mo">${esc(m)}</div>`;last=m}
+      return h+`<div class="li"><small>${x.e||'💖'} ${esc(fmt(x.d))}</small><div>${esc(x.text)}</div></div>`}).join('');
+  }else{
+    const x=readOrder[readIdx];
+    body=`<div class="note" id="nt"><div class="em">${x.e||'💖'}</div><div class="dt">${esc(fmt(x.d))}</div><div class="tx">${esc(x.text)}</div></div>
+<div class="pg"><button id="pv" ${readIdx===0||readMode==='rand'?'disabled':''}>‹</button><span>${readMode==='rand'?esc(t('another')):esc(t('noteOf',{i:readIdx+1,n:n}))}</span><button id="nx" ${readMode==='order'&&readIdx>=n-1?'disabled':''}>${readMode==='rand'?'🎲':'›'}</button></div>`;
+  }
+  $('#app').innerHTML=`<h1>${esc(t('broke'))}</h1><p class="sub">${esc(t('inside',{n:pl('mom',n)}))}</p>
+<div class="seg" style="margin:12px 0"><button data-m="order" class="${readMode==='order'?'on':''}">${esc(t('byOrder'))}</button><button data-m="rand" class="${readMode==='rand'?'on':''}">${esc(t('rand'))}</button><button data-m="all" class="${readMode==='all'?'on':''}">${esc(t('all'))}</button></div>
+${body}
+<div style="margin-top:22px">${cur?`<button class="btn" id="nj">${esc(t('newJar'))} 🫙</button>`:`<button class="btn alt" id="bk">${esc(t('back'))}</button>`}</div>`;
+  document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{readMode=b.dataset.m;readIdx=0;readOrder=order(readJar,readMode==='rand');vRead();window.scrollTo(0,0)});
+  const go=d=>{
+    if(readMode==='rand'){readIdx=Math.floor(Math.random()*n)}else{readIdx=Math.max(0,Math.min(n-1,readIdx+d))}
+    vRead();
+  };
+  if($('#pv')){
+    if(readMode==='rand')readOrder=order(readJar,true);
+    $('#pv').onclick=()=>go(-1);$('#nx').onclick=()=>go(1);
+    let sx=null;const nt=$('#nt');
+    nt.ontouchstart=e=>{sx=e.touches[0].clientX};
+    nt.ontouchend=e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>50)go(dx<0?1:-1)};
+  }
+  if($('#nj'))$('#nj').onclick=()=>{
+    if(!confirm(t('newQ')))return;
+    S.past.unshift(S.jar);S.jar=newJar();save();draft={text:'',d:'',e:STK[0]};view='jar';render();
+  };
+  if($('#bk'))$('#bk').onclick=()=>{view='set';render()};
+}
+function vSet(){
+  const j=S.jar,n=j.notes.length;
+  const L3=[['uk','Українська'],['ru','Русский'],['en','English']];
+  $('#app').innerHTML=`<h1>${esc(t('set'))}</h1>
+<div class="card"><div class="h2">🌍 ${esc(t('lang'))}</div><div class="seg" id="lg">${L3.map(([k,v])=>`<button data-k="${k}" class="${S.lang===k?'on':''}">${v}</button>`).join('')}</div></div>
+<div class="card"><div class="h2">🔨 ${esc(t('brkDate'))}</div><input type="date" id="bd" value="${j.breakAt}" min="${j.start}"><div class="mini" style="text-align:left;margin-top:6px">${esc(t('brkNote'))}</div></div>
+<div class="card"><div class="h2">💗 ${esc(t('stats'))}</div>
+<div class="st"><span>${esc(t('started'))}</span><b>${esc(fmt(j.start))}</b></div>
+<div class="st"><span>${esc(t('cnt'))}</span><b>${n}</b></div>
+<div class="st"><span>${esc(t('days'))}</span><b>${Math.max(1,diff(j.start,today())+1)}</b></div></div>
+<div class="card"><div class="h2">💾 ${esc(t('backup'))}</div><p style="margin:4px 0 8px;font-size:14px;color:var(--soft)">${esc(t('backupTxt'))}</p>
+<div class="mini" style="text-align:left">${S.lastBackup?esc(t('lastBk',{d:new Date(S.lastBackup).toLocaleDateString(LOC[L()])})):esc(t('noBk'))}</div>
+<button class="btn" id="ex" style="margin-top:10px">${esc(t('exp'))}</button><button class="btn alt" id="im" style="margin-top:10px">${esc(t('imp'))}</button><input type="file" id="fi" accept=".json,application/json" hidden></div>
+${S.past.length?`<div class="card"><div class="h2">🫙 ${esc(t('past'))}</div>${S.past.map((p,i)=>`<div class="row st"><span>${esc(t('jarOf',{d:fmt(p.start,{month:'long',year:'numeric'})}))} · ${esc(pl('mom',p.notes.length))}</span><button class="lnk" style="margin:0" data-p="${i}">${esc(t('read'))}</button></div>`).join('')}</div>`:''}`;
+  $('#lg').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.lang=b.dataset.k;save();render()});
+  $('#bd').onchange=e=>{if(e.target.value&&e.target.value>=j.start){j.breakAt=e.target.value;save()}else e.target.value=j.breakAt};
+  $('#ex').onclick=exportJson;$('#im').onclick=()=>$('#fi').click();$('#fi').onchange=importJson;
+  document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{readJar=S.past[+b.dataset.p];readMode='order';readIdx=0;readOrder=order(readJar);view='read';render()});
+}
+function exportJson(){
+  const blob=new Blob([JSON.stringify({app:'moments',v:1,data:S},null,1)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='good-moments-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  S.lastBackup=Date.now();save();vSet();
+}
+function importJson(e){
+  const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const o=JSON.parse(r.result),d=o&&o.data;
+      if(!d||!d.jar||!Array.isArray(d.jar.notes))throw 0;
+      if(!confirm(t('impQ')))return;
+      S=Object.assign({lang:S.lang,past:[],lastBackup:Date.now(),seen:true},d);save();view='jar';render();toast(t('impOk'));
+    }catch(x){toast(t('impBad'))}
+  };r.readAsText(f);e.target.value='';
+}
+
+/* ---------- boot ---------- */
+decor();
+load().then(()=>{render();
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+});
+</script>
+</body>
+</html>
