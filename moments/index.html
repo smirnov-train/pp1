@@ -105,7 +105,7 @@ nav button.on{background:var(--pk3);color:var(--pk);font-weight:700}
 /* ---------- i18n ---------- */
 const T={
 uk:{title:'Хороші моменти',tag:'Банка гарних миттєвостей ✨',tabJar:'Банка',tabSet:'Налаштування',
-ph:'Що хорошого сталося? Напиши на папірці… 💭',send:'Відправити в банку 💌',when:'Коли це було',mood:'Настрій папірця',
+ph:'Що хорошого сталося? Напиши на папірці… 💭',send:'Відправити в банку 💌',when:'Коли це було',mood:'Настрій папірця (від нього залежить колір листочка в банці)',
 chars:'{n} / {m}',
 mom:{one:'момент',few:'моменти',many:'моментів',other:'моментів'},
 dayN:{one:'день',few:'дні',many:'днів',other:'днів'},
@@ -130,7 +130,7 @@ broke:'Банку розбито! 🎉',inside:'Усередині було {n}'
 noteOf:'{i} з {n}',another:'Ще одну',newJar:'Почати нову банку',newQ:'Почати нову порожню банку? Ця залишиться в «Минулих банках», і її можна буде перечитати.',back:'Назад',
 jarOf:'Банка від {d}',none:'Порожньо'},
 ru:{title:'Хорошие моменты',tag:'Банка хороших мгновений ✨',tabJar:'Банка',tabSet:'Настройки',
-ph:'Что хорошего случилось? Напиши на бумажке… 💭',send:'Отправить в банку 💌',when:'Когда это было',mood:'Настроение бумажки',
+ph:'Что хорошего случилось? Напиши на бумажке… 💭',send:'Отправить в банку 💌',when:'Когда это было',mood:'Настроение бумажки (от него зависит цвет листочка в банке)',
 chars:'{n} / {m}',
 mom:{one:'момент',few:'момента',many:'моментов',other:'моментов'},
 dayN:{one:'день',few:'дня',many:'дней',other:'дней'},
@@ -155,7 +155,7 @@ broke:'Банка разбита! 🎉',inside:'Внутри было {n}',byOrd
 noteOf:'{i} из {n}',another:'Ещё одну',newJar:'Начать новую банку',newQ:'Начать новую пустую банку? Эта останется в «Прошлых банках», её можно будет перечитать.',back:'Назад',
 jarOf:'Банка от {d}',none:'Пусто'},
 en:{title:'Good Moments',tag:'A jar of lovely little moments ✨',tabJar:'Jar',tabSet:'Settings',
-ph:'What good thing happened? Write it on the paper… 💭',send:'Send to the jar 💌',when:'When it happened',mood:'Paper mood',
+ph:'What good thing happened? Write it on the paper… 💭',send:'Send to the jar 💌',when:'When it happened',mood:'Paper mood (sets the slip’s colour in the jar)',
 chars:'{n} / {m}',
 mom:{one:'moment',other:'moments'},
 dayN:{one:'day',other:'days'},
@@ -231,13 +231,14 @@ function decor(){
 
 /* ---------- jar svg ---------- */
 function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const EC={'💖':'#ff9ec7','✨':'#ffe28a','🌸':'#ffc9dd','🌈':'#c9a7ff','☀️':'#ffd27a','🎀':'#ff8fb8','🦋':'#a9d4ff','🍓':'#ff8a8a'};
 const PAL=['#ffd1e6','#ffe9a8','#d8c6ff','#c7f0e4','#ffc9c9','#cfe3ff','#fff'];
 function jarSVG(n){
   const hs=[...S.jar.id].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7),r=rng(hs);
   const shown=Math.min(n,170),fill=n?Math.min(176,16+160*Math.min(1,n/150)):0;
   let slips='';
   for(let i=0;i<shown;i++){
-    const tt=Math.pow(r(),.8),x=44+r()*112,rot=(r()-.5)*110,c=PAL[Math.floor(r()*PAL.length)];
+    const tt=Math.pow(r(),.8),x=44+r()*112,rot=(r()-.5)*110,c0=PAL[Math.floor(r()*PAL.length)],nt=S.jar.notes[i],c=(nt&&EC[nt.e])||c0;
     const y=244-8-tt*fill;
     slips+=`<rect x="${x-11}" y="${y-7}" width="22" height="14" rx="2" fill="${c}" stroke="#ff9ec7" stroke-width=".8" transform="rotate(${rot.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;
   }
@@ -295,7 +296,7 @@ ${n===0?`<div class="hush" style="margin-top:4px">${esc(t('empty'))}</div>`:''}
   <input type="date" id="dt" value="${draft.d}" max="${td}">
   <button class="btn" id="send">${esc(t('send'))}</button>
 </div>
-${n>0?`<button class="btn alt" id="brk">${esc(t('breakReady'))}</button>`:''}`;
+<button class="btn alt" id="brk" style="${n>0?'':'display:none'}">${esc(t('breakReady'))}</button>`;
   const tx=$('#tx');
   tx.oninput=()=>{draft.text=tx.value;$('#cc').textContent=t('chars',{n:tx.value.length,m:600})};
   $('#dt').onchange=e=>{draft.d=e.target.value||today()};
@@ -325,7 +326,7 @@ function send(){
   if(!text){toast(t('sendEmpty'));$('#tx').focus();return}
   const btn=$('#send');btn.disabled=true;
   const jw=$('#jar'),from=$('#tx').getBoundingClientRect(),to=jw.getBoundingClientRect();
-  const color=PAL[Math.floor(Math.random()*5)];
+  const color=EC[draft.e]||'#ffd1e6';
   const f=document.createElement('div');f.className='fly';f.textContent=draft.e;f.style.background=color;
   f.style.left=(from.left+from.width/2-32)+'px';f.style.top=(from.top+from.height/2-22)+'px';document.body.appendChild(f);
   jw.classList.add('open');
@@ -339,7 +340,7 @@ function send(){
     hearts(to);
     const tx=$('#tx');tx.value='';$('#cc').textContent=t('chars',{n:0,m:600});btn.disabled=false;
     $('#stk').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.e===draft.e));
-    const em=$('.hush[style]');if(em)em.remove();
+    const em=$('.hush[style]');if(em)em.remove();$('#brk').style.display='';
     const m=t('added');toast(m[Math.floor(Math.random()*m.length)],t('undo'),()=>{
       S.jar.notes=S.jar.notes.filter(x=>x.id!==note.id);save();draft.text=note.text;
       if(view==='jar'){render()}toast(t('removed'));
