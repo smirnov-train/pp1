@@ -476,12 +476,12 @@ function bindMedia(){
   $('#mcam').onclick=()=>{pm.classList.remove('on');$('#fcam').click()};
   $('#mvc').onclick=()=>{pm.classList.remove('on');$('#fvc').click()};
   $('#mvd').onclick=()=>{pm.classList.remove('on');$('#fvd').click()};
-  const onVideo=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>50*1048576){toast(nm('Відео завелике (до 50 МБ)|Видео слишком большое (до 50 МБ)|Video is too big (up to 50 MB)'));return}addPending({k:'vid',t:f.type||'video/mp4',b:f})};
+  const onVideo=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>50*1048576){toast(nm('Відео завелике (до 50 МБ)|Видео слишком большое (до 50 МБ)|Video is too big (up to 50 MB)'));return}try{addPending({k:'vid',t:f.type||'video/mp4',b:new Blob([await f.arrayBuffer()],{type:f.type||'video/mp4'})})}catch(x){toast(nm('Не вдалося відкрити відео|Не удалось открыть видео|Couldn’t open the video'))}};
   $('#fvd').onchange=onVideo;$('#fvc').onchange=onVideo;
   $('#mrec').onclick=()=>{pm.classList.remove('on');if(!rec)startRec()};
   const onPhoto=async e=>{for(const f of [...e.target.files]){try{const b=await shrink(f);if(!addPending({k:'img',t:'image/jpeg',b}))break}catch(x){toast(nm('Не вдалося відкрити фото|Не удалось открыть фото|Couldn’t open the photo'))}}e.target.value=''};
   $('#fph').onchange=onPhoto;$('#fcam').onchange=onPhoto;
-  $('#fau').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>12*1048576){toast(nm('Файл завеликий (до 12 МБ)|Файл слишком большой (до 12 МБ)|File is too big (up to 12 MB)'));return}addPending({k:'aud',t:f.type||'audio/mpeg',b:f,name:f.name})};
+  $('#fau').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>12*1048576){toast(nm('Файл завеликий (до 12 МБ)|Файл слишком большой (до 12 МБ)|File is too big (up to 12 MB)'));return}try{addPending({k:'aud',t:f.type||'audio/mpeg',b:new Blob([await f.arrayBuffer()],{type:f.type||'audio/mpeg'}),name:f.name})}catch(x){toast(nm('Не вдалося відкрити файл|Не удалось открыть файл|Couldn’t open the file'))}};
 }
 const mediaHTML=x=>[...(x.m||[])].sort((p,q)=>({img:0,vid:1,aud:2}[p.k])-({img:0,vid:1,aud:2}[q.k])).map(m=>m.k==='img'?`<img class="ph" data-mid="${m.id}" alt="">`:m.k==='vid'?`<video class="ph vd" controls playsinline preload="metadata" data-mid="${m.id}"></video>`:`<audio controls preload="none" data-mid="${m.id}"></audio>`).join('');
 function hydrate(){document.querySelectorAll('[data-mid]').forEach(async el=>{
