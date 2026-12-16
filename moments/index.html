@@ -31,6 +31,21 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(
 .cap{font-size:13px;color:var(--soft);margin:2px 0 4px}
 .pvj{width:120px;margin:0 auto 6px}.pvj svg{width:100%;display:block}
 input[type=text]{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--pk2);border-radius:12px;background:#fff;color:var(--ink)}
+
+.paper{position:relative}.paper textarea{padding-bottom:50px}
+.plus{position:absolute;right:10px;bottom:10px;width:38px;height:38px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--pk2),var(--pk));color:#fff;font-size:24px;line-height:1;box-shadow:0 3px 8px #0003;cursor:pointer}
+.pm{display:none;position:absolute;right:10px;bottom:54px;background:#fff;border-radius:16px;box-shadow:0 8px 24px #0004;padding:6px;z-index:5;min-width:200px}
+.pm.on{display:block}.pm button{display:block;width:100%;text-align:left;border:0;background:none;font:inherit;padding:11px 12px;border-radius:10px;color:var(--ink);cursor:pointer}
+.pm button:active{background:var(--pk3)}
+.att{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ac{position:relative;height:64px;border-radius:12px;background:#fff;border:1.5px solid var(--pk2);display:flex;align-items:center;padding:0 30px 0 10px;font-size:14px;overflow:hidden}
+.ac img{height:64px;margin:0 -30px 0 -10px;width:auto;display:block}
+.ac.im{padding:0;width:64px}.ac.im img{margin:0;width:64px;object-fit:cover}
+.ac .x{position:absolute;top:2px;right:2px;width:22px;height:22px;border-radius:50%;border:0;background:#5b2a4acc;color:#fff;font-size:12px;cursor:pointer;line-height:1}
+.ac.rc{border-color:#e53;color:#c22;font-weight:700}.ac.rc i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#e33;margin-right:8px;animation:tw 1s infinite}
+.ph{display:block;max-width:100%;max-height:300px;margin:12px auto 0;border:7px solid #fff;border-radius:4px;box-shadow:0 4px 12px #0003;transform:rotate(1deg);cursor:zoom-in}
+.note audio,.li audio{display:block;width:100%;margin-top:12px}
+.lb{position:fixed;inset:0;background:#000d;z-index:90;display:flex;align-items:center;justify-content:center;padding:12px}.lb img{max-width:100%;max-height:100%;border-radius:6px}
 @keyframes jb{50%{transform:translateY(-9px)}}
 @keyframes jsw{25%{transform:rotate(-2.5deg)}75%{transform:rotate(2.5deg)}}
 body[data-idle=bob] .jarwrap svg{animation:jb 3.6s ease-in-out infinite}
@@ -219,7 +234,7 @@ const locked=()=>today()<(S.jar.openAt||OPEN);
 /* ---------- storage ---------- */
 const KEY='moments_v1';
 let idb=null;
-function idbOpen(){return new Promise(res=>{try{const r=indexedDB.open('moments',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}})}
+function idbOpen(){return new Promise(res=>{try{const r=indexedDB.open('moments',2);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('kv'))d.createObjectStore('kv');if(!d.objectStoreNames.contains('media'))d.createObjectStore('media')};r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}})}
 function idbGet(){return new Promise(res=>{if(!idb)return res(null);try{const q=idb.transaction('kv').objectStore('kv').get(KEY);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)}catch(e){res(null)}})}
 function idbPut(v){try{if(idb)idb.transaction('kv','readwrite').objectStore('kv').put(v,KEY)}catch(e){}}
 function save(){const j=JSON.stringify(S);try{localStorage.setItem(KEY,j)}catch(e){}idbPut(j)}
@@ -368,7 +383,8 @@ ${evening?`<div class="warn" style="background:#fff0f7;border-color:var(--pk2)">
 ${stale?`<div class="warn">${esc(t('nudge'))}</div>`:''}
 ${n===0?`<div class="hush" style="margin-top:4px">${esc(t('empty'))}</div>`:''}
 <div class="card" id="comp">
-  <textarea id="tx" maxlength="600" placeholder="${esc(t('ph'))}">${esc(draft.text)}</textarea>
+  <div class="paper"><textarea id="tx" maxlength="600" placeholder="${esc(t('ph'))}">${esc(draft.text)}</textarea>${hasMedia()?`<button type="button" class="plus" id="plus" aria-label="+">＋</button><div class="pm" id="pm"><button type="button" id="mph">${esc(nm('📷 Додати фото|📷 Добавить фото|📷 Add a photo'))}</button><button type="button" id="mrec">${esc(nm('🎤 Записати голос|🎤 Записать голос|🎤 Record voice'))}</button><button type="button" id="mau">${esc(nm('🎵 Додати аудіофайл|🎵 Добавить аудиофайл|🎵 Add an audio file'))}</button></div><input type="file" id="fph" accept="image/*" multiple hidden><input type="file" id="fau" accept="audio/*" hidden>`:''}</div>
+  <div class="att" id="att"></div>
   <div class="mini" id="cc">${esc(t('chars',{n:draft.text.length,m:600}))}</div>
   <label class="l">${esc(t('mood'))}</label>
   <div class="stk" id="stk">${STK.map(e=>`<button type="button" data-e="${e}" class="${e===draft.e?'on':''}">${e}</button>`).join('')}</div>
@@ -377,6 +393,7 @@ ${n===0?`<div class="hush" style="margin-top:4px">${esc(t('empty'))}</div>`:''}
   <button class="btn" id="send">${esc(t('send'))}</button>
 </div>
 ${locked()?`<div class="card" style="text-align:center"><div class="big" style="font-size:38px">🔒</div><p style="margin:8px 0 0;font-weight:700">${esc(t('lockT',{d:fmt(j.openAt||OPEN)}))}</p></div>`:`<button class="btn glow" id="brk" style="${n>0?'':'display:none'}">${esc(t('breakBday'))}</button>`}`;
+  bindMedia();
   const tx=$('#tx');
   tx.oninput=()=>{draft.text=tx.value;$('#cc').textContent=t('chars',{n:tx.value.length,m:600})};
   $('#dt').onchange=e=>{draft.d=e.target.value||today()};
@@ -401,9 +418,67 @@ function toast(msg,act,fn){
   if(act)el.querySelector('button').onclick=()=>{fn();el.classList.remove('on')};
   clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),act?8000:3500);
 }
+/* ---------- attachments ---------- */
+const MAXATT=4;let pending=[],rec=null,recTick=0;
+const hasMedia=()=>!!idb&&idb.objectStoreNames.contains('media');
+function mput(id,v){return new Promise(res=>{if(!hasMedia())return res(false);try{const tx=idb.transaction('media','readwrite');tx.objectStore('media').put(v,id);tx.oncomplete=()=>res(true);tx.onerror=tx.onabort=()=>res(false)}catch(e){res(false)}})}
+function mget(id){return new Promise(res=>{if(!hasMedia())return res(null);try{const q=idb.transaction('media').objectStore('media').get(id);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)}catch(e){res(null)}})}
+function mdel(id){try{if(hasMedia())idb.transaction('media','readwrite').objectStore('media').delete(id)}catch(e){}}
+const mmss=s=>Math.floor(s/60)+':'+p2(s%60);
+function addPending(a){
+  if(pending.length>=MAXATT){toast(nm('Максимум 4 вкладення до однієї записки|Максимум 4 вложения к одной записке|Up to 4 attachments per note'));return false}
+  a.id=uid();a.url=URL.createObjectURL(a.b);pending.push(a);renderAtt();return true;
+}
+function renderAtt(){
+  const el=$('#att');if(!el)return;
+  let h=pending.map(a=>a.k==='img'?`<div class="ac im"><img src="${a.url}" alt=""><button class="x" data-rm="${a.id}">✕</button></div>`:`<div class="ac">🎵 ${a.d?mmss(a.d):esc((a.name||'audio').slice(0,14))}<button class="x" data-rm="${a.id}">✕</button></div>`).join('');
+  if(rec)h+=`<div class="ac rc"><i></i><span id="rtm">0:00</span>&nbsp;<button type="button" class="lnk" style="margin:0 0 0 8px;color:#c22" id="rstop">${esc(nm('Зупинити|Остановить|Stop'))}</button></div>`;
+  el.innerHTML=h;
+  el.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const i=pending.findIndex(a=>a.id===b.dataset.rm);if(i>=0){URL.revokeObjectURL(pending[i].url);pending.splice(i,1);renderAtt()}});
+  const st=$('#rstop');if(st)st.onclick=()=>rec&&rec.mr.stop();
+}
+function shrink(file){return new Promise((res,rej)=>{
+  const u=URL.createObjectURL(file),im=new Image();
+  im.onload=()=>{const M=1280,k=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);
+    c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(),'image/jpeg',.82)};
+  im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u})}
+async function startRec(){
+  if(!navigator.mediaDevices||!window.MediaRecorder){toast(nm('Запис голосу тут не підтримується|Запись голоса здесь не поддерживается|Voice recording isn’t supported here'));return}
+  if(pending.length>=MAXATT){toast(nm('Максимум 4 вкладення до однієї записки|Максимум 4 вложения к одной записке|Up to 4 attachments per note'));return}
+  try{
+    const st=await navigator.mediaDevices.getUserMedia({audio:true});
+    const mt=['audio/webm;codecs=opus','audio/mp4','audio/webm'].find(x=>MediaRecorder.isTypeSupported(x))||'';
+    const mr=new MediaRecorder(st,mt?{mimeType:mt}:{}),chunks=[],t0=Date.now();
+    mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+    mr.onstop=()=>{st.getTracks().forEach(x=>x.stop());clearInterval(recTick);const type=mr.mimeType||mt||'audio/webm',d=Math.max(1,Math.round((Date.now()-t0)/1000));rec=null;
+      if(chunks.length)addPending({k:'aud',t:type,b:new Blob(chunks,{type}),d});else renderAtt()};
+    mr.start();rec={mr};renderAtt();
+    recTick=setInterval(()=>{const s=Math.round((Date.now()-t0)/1000),el=$('#rtm');if(el)el.textContent=mmss(s);if(s>=180)mr.stop()},300);
+  }catch(e){toast(nm('Немає доступу до мікрофона|Нет доступа к микрофону|No microphone access'))}
+}
+function bindMedia(){
+  renderAtt();
+  const pl_=$('#plus');if(!pl_)return;const pm=$('#pm');
+  pl_.onclick=e=>{e.stopPropagation();pm.classList.toggle('on')};
+  pm.onclick=e=>e.stopPropagation();
+  document.onclick=()=>{const m=$('#pm');if(m)m.classList.remove('on')};
+  $('#mph').onclick=()=>{pm.classList.remove('on');$('#fph').click()};
+  $('#mau').onclick=()=>{pm.classList.remove('on');$('#fau').click()};
+  $('#mrec').onclick=()=>{pm.classList.remove('on');if(!rec)startRec()};
+  $('#fph').onchange=async e=>{for(const f of [...e.target.files]){try{const b=await shrink(f);if(!addPending({k:'img',t:'image/jpeg',b}))break}catch(x){toast(nm('Не вдалося відкрити фото|Не удалось открыть фото|Couldn’t open the photo'))}}e.target.value=''};
+  $('#fau').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>12*1048576){toast(nm('Файл завеликий (до 12 МБ)|Файл слишком большой (до 12 МБ)|File is too big (up to 12 MB)'));return}addPending({k:'aud',t:f.type||'audio/mpeg',b:f,name:f.name})};
+}
+const mediaHTML=x=>[...(x.m||[])].sort((p,q)=>(p.k==='img'?0:1)-(q.k==='img'?0:1)).map(m=>m.k==='img'?`<img class="ph" data-mid="${m.id}" alt="">`:`<audio controls preload="none" data-mid="${m.id}"></audio>`).join('');
+function hydrate(){document.querySelectorAll('[data-mid]').forEach(async el=>{
+  const r=await mget(el.dataset.mid);
+  if(!r){el.remove();return}
+  el.src=URL.createObjectURL(r.b);
+  if(el.tagName==='IMG')el.onclick=()=>{const o=document.createElement('div');o.className='lb';o.innerHTML='<img src="'+el.src+'" alt="">';o.onclick=()=>o.remove();document.body.appendChild(o)};
+})}
 function send(){
   const text=draft.text.trim();
-  if(!text){toast(t('sendEmpty'));$('#tx').focus();return}
+  if(rec){toast(nm('Спершу зупини запис|Сначала останови запись|Stop the recording first'));return}
+  if(!text&&!pending.length){toast(t('sendEmpty'));$('#tx').focus();return}
   const btn=$('#send');btn.disabled=true;
   const jw=$('#jar'),from=$('#tx').getBoundingClientRect(),to=jw.getBoundingClientRect();
   const color=EC[draft.e]||'#ffd1e6';
@@ -411,10 +486,13 @@ function send(){
   f.style.left=(from.left+from.width/2-32)+'px';f.style.top=(from.top+from.height/2-22)+'px';document.body.appendChild(f);
   jw.classList.add('open');
   const dx=(to.left+to.width/2)-(from.left+from.width/2),dy=(to.top+to.height*.12)-(from.top+from.height/2);
-  const done=()=>{
+  const done=async()=>{
     f.remove();
-    const note={id:uid(),text,d:draft.d||today(),ts:Date.now(),e:draft.e};
-    S.jar.notes.push(note);save();
+    const note={id:uid(),text,d:draft.d||today(),ts:Date.now(),e:draft.e,m:[]};
+    const att=pending.splice(0);
+    for(const a of att){if(await mput(a.id,{k:a.k,t:a.t,b:a.b}))note.m.push({id:a.id,k:a.k,t:a.t,d:a.d||0});else toast(nm('Не вдалося зберегти вкладення|Не удалось сохранить вложение|Couldn’t save an attachment'))}
+    if(!note.m.length)delete note.m;
+    S.jar.notes.push(note);save();renderAtt();
     draft.text='';draft.e=STK[Math.floor(Math.random()*STK.length)];
     refreshJar();jw.classList.remove('open');jw.classList.remove('bump');void jw.offsetWidth;jw.classList.add('bump');
     hearts(to);
@@ -423,7 +501,8 @@ function send(){
     const em=$('.hush[style]');if(em)em.remove();{const bb=$('#brk');if(bb)bb.style.display=''}
     const m=t('added');toast(m[Math.floor(Math.random()*m.length)],t('undo'),()=>{
       S.jar.notes=S.jar.notes.filter(x=>x.id!==note.id);save();draft.text=note.text;
-      if(view==='jar'){render()}toast(t('removed'));
+      (async()=>{for(const m of note.m||[]){const r=await mget(m.id);if(r)pending.push({id:m.id,k:m.k,t:m.t,b:r.b,d:m.d,url:URL.createObjectURL(r.b)})}
+      if(view==='jar'){render()}toast(t('removed'))})();
     });
   };
   if(f.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
@@ -467,10 +546,10 @@ function vRead(){
   else if(readMode==='all'){
     let last='';
     body=order(j).map(x=>{const m=fmt(x.d,{month:'long',year:'numeric'});let h='';if(m!==last){h=`<div class="mo">${esc(m)}</div>`;last=m}
-      return h+`<div class="li"><small>${x.e||'💖'} ${esc(fmt(x.d))}</small><div>${esc(x.text)}</div></div>`}).join('');
+      return h+`<div class="li"><small>${x.e||'💖'} ${esc(fmt(x.d))}</small><div>${esc(x.text)}</div>${mediaHTML(x)}</div>`}).join('');
   }else{
     const x=readOrder[readIdx];
-    body=`<div class="note" id="nt"><div class="em">${x.e||'💖'}</div><div class="dt">${esc(fmt(x.d))}</div><div class="tx">${esc(x.text)}</div></div>
+    body=`<div class="note" id="nt"><div class="em">${x.e||'💖'}</div><div class="dt">${esc(fmt(x.d))}</div><div class="tx">${esc(x.text)}</div>${mediaHTML(x)}</div>
 <div class="pg"><button id="pv" ${readIdx===0||readMode==='rand'?'disabled':''}>‹</button><span>${readMode==='rand'?esc(t('another')):esc(t('noteOf',{i:readIdx+1,n:n}))}</span><button id="nx" ${readMode==='order'&&readIdx>=n-1?'disabled':''}>${readMode==='rand'?'🎲':'›'}</button></div>`;
   }
   $('#app').innerHTML=`<h1>${esc(t('broke'))}</h1><p class="sub">${esc(t('inside',{n:pl('mom',n)}))}</p>
@@ -486,9 +565,10 @@ ${body}
     if(readMode==='rand')readOrder=order(readJar,true);
     $('#pv').onclick=()=>go(-1);$('#nx').onclick=()=>go(1);
     let sx=null;const nt=$('#nt');
-    nt.ontouchstart=e=>{sx=e.touches[0].clientX};
+    nt.ontouchstart=e=>{sx=e.target.closest('audio')?null:e.touches[0].clientX};
     nt.ontouchend=e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>50)go(dx<0?1:-1)};
   }
+  hydrate();
   if($('#nj'))$('#nj').onclick=()=>{
     if(!confirm(t('newQ')))return;
     S.past.unshift(S.jar);S.jar=newJar();save();draft={text:'',d:'',e:STK[0]};view='jar';render();
@@ -573,7 +653,7 @@ ${custHTML()}
 <div class="card"><div class="h2">🔔 ${esc(t('remH'))}</div><p style="margin:4px 0 8px;font-size:14px;color:var(--soft)">${esc(t('remTxt'))}</p>
 <label class="l" style="margin-top:4px">${esc(t('remTime'))}</label><input type="time" id="rt" value="${S.remind||'21:00'}">
 <button class="btn" id="ics" style="margin-top:12px">${esc(t('remBtn'))}</button></div>
-<div class="card"><div class="h2">💾 ${esc(t('backup'))}</div><p style="margin:4px 0 8px;font-size:14px;color:var(--soft)">${esc(t('backupTxt'))}</p>
+<div class="card"><div class="h2">💾 ${esc(t('backup'))}</div><p style="margin:4px 0 8px;font-size:14px;color:var(--soft)">${esc(t('backupTxt'))} ${esc(nm('Фото й голосові теж входять у файл копії.|Фото и голосовые тоже входят в файл копии.|Photos and voice notes are included too.'))}</p>
 <div class="mini" style="text-align:left">${S.lastBackup?esc(t('lastBk',{d:new Date(S.lastBackup).toLocaleDateString(LOC[L()])})):esc(t('noBk'))}</div>
 <button class="btn" id="ex" style="margin-top:10px">${esc(t('exp'))}</button><button class="btn alt" id="im" style="margin-top:10px">${esc(t('imp'))}</button><input type="file" id="fi" accept=".json,application/json" hidden></div>
 ${S.past.length?`<div class="card"><div class="h2">🫙 ${esc(t('past'))}</div>${S.past.map((p,i)=>`<div class="row st"><span>${esc(t('jarOf',{d:fmt(p.start,{month:'long',year:'numeric'})}))} · ${esc(pl('mom',p.notes.length))}</span><button class="lnk" style="margin:0" data-p="${i}">${esc(t('read'))}</button></div>`).join('')}</div>`:''}`;
@@ -594,18 +674,22 @@ function exportIcs(){
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='good-moments-reminder.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
   toast(t('remOk'));
 }
-function exportJson(){
-  const blob=new Blob([JSON.stringify({app:'moments',v:1,data:S},null,1)],{type:'application/json'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='good-moments-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+async function exportJson(){
+  const ids=[];[S.jar,...S.past].forEach(j=>j.notes.forEach(n=>(n.m||[]).forEach(m=>ids.push(m.id))));
+  const media={};
+  for(const id of ids){const r=await mget(id);if(r)media[id]={k:r.k,t:r.t,d:await new Promise(res=>{const f=new FileReader();f.onload=()=>res(f.result);f.readAsDataURL(r.b)})}}
+  const blob=new Blob([JSON.stringify({app:'moments',v:2,data:S,media})],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='good-moments-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
   S.lastBackup=Date.now();save();vSet();
 }
 function importJson(e){
   const f=e.target.files[0];if(!f)return;const r=new FileReader();
-  r.onload=()=>{
+  r.onload=async()=>{
     try{
       const o=JSON.parse(r.result),d=o&&o.data;
       if(!d||!d.jar||!Array.isArray(d.jar.notes))throw 0;
       if(!confirm(t('impQ')))return;
+      for(const id in (o.media||{})){const m=o.media[id];try{const b=await (await fetch(m.d)).blob();await mput(id,{k:m.k,t:m.t,b})}catch(x){}}
       S=Object.assign({lang:S.lang,past:[],lastBackup:Date.now(),seen:true},d);save();view='jar';render();toast(t('impOk'));
     }catch(x){toast(t('impBad'))}
   };r.readAsText(f);e.target.value='';
