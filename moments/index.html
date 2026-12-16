@@ -12,19 +12,34 @@
 <link rel="icon" type="image/png" href="icon-192.png?v=1">
 <link rel="apple-touch-icon" href="icon-192.png?v=1">
 <style>
-:root{--pk:#ff6fa8;--pk2:#ff9ec7;--pk3:#ffd1e6;--lil:#c9a7ff;--ink:#5b2a4a;--soft:#9a6a89;--card:rgba(255,255,255,.82);--gold:#ffc861}
+:root{--pk:#ff6fa8;--pk2:#ff9ec7;--pk3:#ffd1e6;--lil:#c9a7ff;--ink:#5b2a4a;--soft:#9a6a89;--card:rgba(255,255,255,.82);--gold:#ffc861;--onbg:#9a6a89;--pk4:#c57bff;--rad:22px;--cbd:1.5px solid #fff;--fnote:"Segoe Print","Bradley Hand","Comic Sans MS",cursive;--paper:#fffdf5 repeating-linear-gradient(transparent 0 25px,#ffe3ef 25px 26px);--bgg:linear-gradient(160deg,#eee3ff 0%,#dcc8ff 45%,#c9b0f5 100%);--h1c:#d6307f;--h1s:0 2px 0 #fff,0 0 14px #fff8}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:linear-gradient(160deg,#eee3ff 0%,#dcc8ff 45%,#c9b0f5 100%);background-attachment:fixed;min-height:100vh;overflow-x:hidden}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bgg);background-attachment:fixed;min-height:100vh;overflow-x:hidden}
 #sparks{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 .sp{position:absolute;color:#fff;text-shadow:0 0 6px #fff,0 0 12px var(--pk2);animation:tw 3s ease-in-out infinite;opacity:.0}
 @keyframes tw{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:.95;transform:scale(1) rotate(25deg)}}
 .hf{position:absolute;bottom:-30px;animation:fl linear infinite;opacity:.5}
+@keyframes fd{to{transform:translateY(112vh) rotate(-30deg);opacity:0}}
+.hf.dn{bottom:auto;top:-40px;animation-name:fd}
+.sp.fg{color:inherit;text-shadow:none}
+.seg.wrap{flex-wrap:wrap}.seg.wrap button{flex:1 1 auto;padding:9px 10px;font-size:14px}
+.sws{display:flex;flex-wrap:wrap;gap:10px;margin:2px 0 4px}
+.sw{width:42px;height:42px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px #0003;cursor:pointer;padding:0;position:relative;display:flex;align-items:center;justify-content:center;font-size:18px;overflow:hidden}
+.sw.on{outline:3px solid var(--pk);outline-offset:2px;transform:scale(1.08)}
+.sw input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.cap{font-size:13px;color:var(--soft);margin:2px 0 4px}
+.pvj{width:120px;margin:0 auto 6px}.pvj svg{width:100%;display:block}
+input[type=text]{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--pk2);border-radius:12px;background:#fff;color:var(--ink)}
+@keyframes jb{50%{transform:translateY(-9px)}}
+@keyframes jsw{25%{transform:rotate(-2.5deg)}75%{transform:rotate(2.5deg)}}
+body[data-idle=bob] .jarwrap svg{animation:jb 3.6s ease-in-out infinite}
+body[data-idle=sway] .jarwrap svg{animation:jsw 4.5s ease-in-out infinite;transform-origin:50% 90%}
 @keyframes fl{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
 #app{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:18px 16px calc(96px + env(safe-area-inset-bottom))}
-h1{font-family:"Segoe Script","Bradley Hand","Comic Sans MS",cursive;font-size:30px;margin:6px 0 2px;text-align:center;color:#d6307f;text-shadow:0 2px 0 #fff,0 0 14px #fff8}
-.sub{text-align:center;color:var(--soft);font-size:14px;margin:0 0 6px}
-.card{background:var(--card);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1.5px solid #fff;border-radius:22px;padding:16px;margin:14px 0;box-shadow:0 8px 24px rgba(255,111,168,.18)}
+h1{font-family:var(--fnote);font-size:30px;margin:6px 0 2px;text-align:center;color:var(--h1c);text-shadow:var(--h1s)}
+.sub{text-align:center;color:var(--onbg);font-size:14px;margin:0 0 6px}
+.card{background:var(--card);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:var(--cbd);border-radius:var(--rad);padding:16px;margin:14px 0;box-shadow:0 8px 24px rgba(255,111,168,.18)}
 .jarwrap{position:relative;width:250px;margin:6px auto 0;cursor:pointer;user-select:none}
 .jarwrap svg{width:100%;display:block;filter:drop-shadow(0 10px 14px rgba(255,111,168,.3))}
 .jarwrap.bump{animation:bump .5s}
@@ -37,16 +52,16 @@ h1{font-family:"Segoe Script","Bradley Hand","Comic Sans MS",cursive;font-size:3
 .prog{text-align:center;font-size:14px;color:var(--soft);margin-top:4px}
 .bar{height:10px;background:#fff;border-radius:6px;margin:8px 8px 0;overflow:hidden;border:1px solid var(--pk3)}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pk2),var(--pk),var(--lil));border-radius:6px;transition:width .6s}
-.hush{text-align:center;font-size:13px;color:var(--soft);margin-top:10px}
+.hush{text-align:center;font-size:13px;color:var(--onbg);margin-top:10px}
 label.l{display:block;font-size:13px;color:var(--soft);margin:12px 0 6px;font-weight:600}
-textarea{width:100%;min-height:104px;border:2px dashed var(--pk2);border-radius:16px;padding:12px 14px;font:inherit;font-family:"Segoe Print","Bradley Hand","Comic Sans MS",cursive;font-size:17px;line-height:1.45;color:var(--ink);background:#fffdf5 repeating-linear-gradient(transparent 0 25px,#ffe3ef 25px 26px);resize:none;outline:none}
+textarea{width:100%;min-height:104px;border:2px dashed var(--pk2);border-radius:16px;padding:12px 14px;font:inherit;font-family:var(--fnote);font-size:17px;line-height:1.45;color:var(--ink);background:var(--paper);resize:none;outline:none}
 textarea:focus{border-color:var(--pk);box-shadow:0 0 0 3px #ff6fa833}
 input[type=date]{font:inherit;padding:9px 12px;border:1.5px solid var(--pk2);border-radius:12px;background:#fff;color:var(--ink);max-width:100%}
 .stk{display:flex;gap:6px;flex-wrap:wrap}
 .stk button{font-size:24px;width:46px;height:46px;border-radius:14px;border:2px solid transparent;background:#fff;cursor:pointer}
 .stk button.on{border-color:var(--pk);background:#fff0f7;transform:scale(1.08)}
 .mini{font-size:12px;color:var(--soft);text-align:right;margin-top:3px}
-.btn{display:block;width:100%;border:0;border-radius:18px;padding:15px 18px;font:inherit;font-weight:800;font-size:17px;color:#fff;background:linear-gradient(135deg,var(--pk2),var(--pk) 55%,#c57bff);box-shadow:0 6px 16px rgba(255,111,168,.45);cursor:pointer;margin-top:14px}
+.btn{display:block;width:100%;border:0;border-radius:18px;padding:15px 18px;font:inherit;font-weight:800;font-size:17px;color:#fff;background:linear-gradient(135deg,var(--pk2),var(--pk) 55%,var(--pk4));box-shadow:0 6px 16px rgba(255,111,168,.45);cursor:pointer;margin-top:14px}
 .btn:active{transform:scale(.98)}
 .btn:disabled{opacity:.5;box-shadow:none}
 .btn.glow{animation:glow 1.6s ease-in-out infinite}
@@ -70,18 +85,18 @@ nav button.on{background:var(--pk3);color:var(--pk);font-weight:700}
 .h2{font-weight:800;font-size:17px;margin:0 0 6px;color:var(--pk)}
 .st{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--pk3);font-size:15px}
 .st:last-child{border:0}
-.note{background:#fffdf5;border-radius:6px;padding:22px 20px 18px;box-shadow:0 8px 22px #ff6fa83a;position:relative;transform:rotate(-1deg);min-height:220px;display:flex;flex-direction:column;justify-content:center;border:1px solid #ffe3ef}
+.note{background:var(--paper);border-radius:6px;padding:22px 20px 18px;box-shadow:0 8px 22px #ff6fa83a;position:relative;transform:rotate(-1deg);min-height:220px;display:flex;flex-direction:column;justify-content:center;border:1px solid #ffe3ef}
 .note:before{content:"";position:absolute;top:-10px;left:50%;width:70px;height:20px;margin-left:-35px;background:#ffd1e6cc;transform:rotate(-3deg);border-radius:3px}
 .note .em{font-size:42px;text-align:center}
 .note .dt{font-size:13px;color:var(--soft);text-align:center;margin:4px 0 12px}
-.note .tx{font-family:"Segoe Print","Bradley Hand","Comic Sans MS",cursive;font-size:20px;line-height:1.5;white-space:pre-wrap;word-wrap:break-word;text-align:center}
+.note .tx{font-family:var(--fnote);font-size:20px;line-height:1.5;white-space:pre-wrap;word-wrap:break-word;text-align:center}
 .pg{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px}
 .pg button{width:54px;height:54px;border-radius:50%;border:0;background:#fff;font-size:22px;color:var(--pk);box-shadow:0 4px 12px #ff6fa840;cursor:pointer}
 .pg button:disabled{opacity:.35}
 .pg span{font-weight:700;color:var(--soft)}
 .li{background:#fffdf5;border-radius:12px;padding:10px 12px;margin:8px 0;border-left:5px solid var(--pk2)}
 .li small{color:var(--soft);display:block;margin-bottom:3px}
-.li div{font-family:"Segoe Print","Bradley Hand","Comic Sans MS",cursive;white-space:pre-wrap;word-wrap:break-word}
+.li div{font-family:var(--fnote);white-space:pre-wrap;word-wrap:break-word}
 .mo{font-weight:800;color:var(--pk);margin:16px 0 4px;text-transform:capitalize}
 .big{font-size:56px;text-align:center;line-height:1}
 .conf{position:fixed;top:-30px;z-index:40;pointer-events:none;animation:cf linear forwards}
@@ -92,7 +107,7 @@ nav button.on{background:var(--pk3);color:var(--pk);font-weight:700}
 .ov .card{background:#fff;max-width:400px;margin:0}
 .ov ol{padding-left:20px;line-height:1.6;margin:8px 0}
 .warn{background:#fff6dd;border:1.5px solid var(--gold);border-radius:14px;padding:10px 12px;font-size:14px;margin-top:12px}
-@media (prefers-reduced-motion:reduce){.sp,.hf,.btn.glow,.conf{animation:none}.sp{opacity:.7}.jarwrap.shake,.jarwrap.bump{animation:none}}
+@media (prefers-reduced-motion:reduce){body[data-idle] .jarwrap svg{animation:none}.sp,.hf,.btn.glow,.conf{animation:none}.sp{opacity:.7}.jarwrap.shake,.jarwrap.bump{animation:none}}
 </style>
 </head>
 <body>
@@ -226,10 +241,55 @@ async function load(){
 }
 
 /* ---------- decor ---------- */
+/* ---------- customization ---------- */
+const DEF={bg:'lav',bgc:'#b99bf0',acc:'pink',accc:'#ff6fa8',set:'hearts',dir:'up',cnt:'mid',spd:'mid',siz:'m',sp:'star4',spn:'mid',lid:'acc',deco:'bow',lab:'heart',idle:'none',font:'hand',paper:'lines',card:'glass',rad:'m',title:''};
+const C=()=>Object.assign({},DEF,S.cust||{});
+const mix=(a,b,t)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const x=p(a),y=p(b);return '#'+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,'0')).join('')};
+const lum=h=>{const[a,b,c]=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));return(.299*a+.587*b+.114*c)/255};
+const BGS={lav:['Лаванда|Лаванда|Lavender','#eee3ff','#dcc8ff','#c9b0f5',0],violet:['Насичений фіолет|Насыщенный фиолет|Deep violet','#d3b8ff','#b08cf5','#8f66e0',1],pink:['Рожевий|Розовый|Pink','#ffe3f0','#ffd1e6','#e6d4ff',0],peach:['Персик|Персик|Peach','#fff0e3','#ffd9c2','#ffc2cf',0],mint:["М'ята|Мята|Mint",'#e4fff3','#c9f3e2','#cfe6ff',0],sky:['Небо|Небо|Sky','#e3f2ff','#cfe3ff','#e1d4ff',0],sunset:['Захід сонця|Закат|Sunset','#ffe0b8','#ffb8c8','#d0a8ff',0],night:['Нічне небо|Ночное небо|Night sky','#4a3a86','#33286b','#201a4a',1],cloud:['Біла хмаринка|Белое облачко|Cloud','#ffffff','#f3ecff','#fde6f1',0]};
+const ACCS={pink:['Рожевий|Розовый|Pink','#ff6fa8'],purple:['Фіолетовий|Фиолетовый|Purple','#a56bff'],blue:['Блакитний|Голубой|Blue','#4a90ff'],mint:["М'ятний|Мятный|Mint",'#2fbf94'],coral:['Кораловий|Коралловый|Coral','#ff7a5c'],red:['Малиновий|Малиновый|Raspberry','#ee4266'],gold:['Золотий|Золотой|Gold','#f0a82a']};
+const SETS={hearts:['💗','💖','🩷','💕','💞'],stars:['⭐','🌟','✨','💫'],flowers:['🌸','🌷','🌺','🌼','💐'],butterflies:['🦋','🌸','🦋','✨'],unicorn:['🦄','🌈','⭐','💖'],cats:['🐱','🐾','💗','😻'],clouds:['☁️','🌈','☁️','💫'],sweets:['🍓','🍰','🧁','🍭','🍬'],bows:['🎀','💝','🎀','✨'],moon:['🌙','⭐','✨','🌟']};
+SETS.mix=[].concat(...Object.values(SETS));
+const setE=()=>SETS[C().set]||SETS.hearts;
+const burstE=()=>{const e=setE();return[e[0],'✨',e[1%e.length],e[2%e.length]]};
+const FONTS={hand:'"Segoe Print","Bradley Hand","Comic Sans MS",cursive',serif:'Georgia,"Times New Roman",serif',round:'"Trebuchet MS","Arial Rounded MT Bold",ui-rounded,sans-serif',type:'"Courier New",ui-monospace,monospace'};
+let ACC={pk:'#ff6fa8',pk2:'#ff9ec7',pk3:'#ffd1e6'};
+function applyCust(){
+  const c=C(),r=document.documentElement.style;
+  let b1,b2,b3,dark;const bg=BGS[c.bg];
+  if(c.bg==='custom'||!bg){const k=c.bgc||'#b99bf0';b1=mix(k,'#ffffff',.75);b2=mix(k,'#ffffff',.4);b3=k;dark=lum(k)<.5}else{b1=bg[1];b2=bg[2];b3=bg[3];dark=!!bg[4]}
+  const pk=c.acc==='custom'?(c.accc||'#ff6fa8'):(ACCS[c.acc]||ACCS.pink)[1];
+  ACC={pk,pk2:mix(pk,'#ffffff',.3),pk3:mix(pk,'#ffffff',.72)};
+  const S_=(k,v)=>r.setProperty(k,v);
+  S_('--bgg',`linear-gradient(160deg,${b1} 0%,${b2} 45%,${b3} 100%)`);
+  S_('--pk',pk);S_('--pk2',ACC.pk2);S_('--pk3',ACC.pk3);S_('--pk4',mix(pk,'#b57bff',.55));
+  S_('--onbg',dark?'#ffffff':'#9a6a89');
+  S_('--h1c',dark?'#ffffff':mix(pk,'#7a0030',.25));S_('--h1s',dark?`0 2px 0 ${pk},0 0 14px #0004`:'0 2px 0 #fff,0 0 14px #fff8');
+  const tm=document.querySelector('meta[name=theme-color]');if(tm)tm.content=b2;
+  S_('--fnote',FONTS[c.font]||FONTS.hand);
+  const ln=mix(pk,'#ffffff',.85),lh=mix(pk,'#ffffff',.6);
+  const heartTile="url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Ctext x='5' y='21' font-size='15' fill='"+encodeURIComponent(lh)+"'%3E%E2%99%A5%3C/text%3E%3C/svg%3E\")";
+  S_('--paper',{lines:`#fffdf5 repeating-linear-gradient(transparent 0 25px,${ln} 25px 26px)`,grid:`linear-gradient(${ln} 1px,transparent 1px) 0 0/20px 20px,linear-gradient(90deg,${ln} 1px,transparent 1px) 0 0/20px 20px,#fffdf5`,dots:`radial-gradient(${lh} 1.4px,transparent 1.7px) 0 0/16px 16px,#fffdf5`,hearts:`${heartTile} 0 0/30px 30px,#fffdf5`,plain:'#fffdf5'}[c.paper]||'#fffdf5');
+  S_('--card',c.card==='glass'?'rgba(255,255,255,.82)':'#ffffff');
+  S_('--cbd',c.card==='glass'?'1.5px solid #fff':c.card==='solid'?`1.5px solid ${ACC.pk3}`:`2.5px dashed ${ACC.pk2}`);
+  S_('--rad',{sharp:'10px',m:'22px',bubble:'34px'}[c.rad]||'22px');
+  document.body.dataset.idle=c.idle;
+  decor();
+}
+const sp5=(cx,cy,ro,ri)=>Array.from({length:10},(_,i)=>{const a=i*Math.PI/5,r=i%2?ri:ro;return (cx+r*Math.sin(a)).toFixed(1)+','+(cy-r*Math.cos(a)).toFixed(1)}).join(' ');
 function decor(){
-  const el=$('#sparks');let h='';
-  for(let i=0;i<22;i++){h+=`<span class="sp" style="left:${Math.random()*100}%;top:${Math.random()*100}%;font-size:${10+Math.random()*14}px;animation-delay:${Math.random()*3}s;animation-duration:${2.4+Math.random()*2.5}s">${i%3?'✦':'✧'}</span>`}
-  for(let i=0;i<7;i++){h+=`<span class="hf" style="left:${Math.random()*100}%;font-size:${14+Math.random()*16}px;animation-duration:${14+Math.random()*14}s;animation-delay:${-Math.random()*20}s">${['💗','💖','🩷','💕'][i%4]}</span>`}
+  const c=C(),el=$('#sparks');let h='';
+  const rr=(a,b)=>a+Math.random()*(b-a);
+  const spk={star4:['✦','✧'],gem:['💎'],dot:['•','·'],snow:['❄'],heart:['♡','♥'],none:[]}[c.sp]||['✦'];
+  const sn=spk.length?({off:0,few:10,mid:22,many:45}[c.spn]||0):0;
+  for(let i=0;i<sn;i++)h+=`<span class="sp" style="left:${rr(0,100)}%;top:${rr(0,100)}%;font-size:${rr(10,24)}px;animation-delay:${rr(0,3)}s;animation-duration:${rr(2.4,5)}s">${spk[i%spk.length]}</span>`;
+  const fn=c.dir==='off'?0:({off:0,few:6,mid:12,many:24,lots:40}[c.cnt]||0);
+  const sz={s:[11,18],m:[16,28],l:[28,44]}[c.siz]||[16,28],du={slow:[26,40],mid:[14,26],fast:[7,13]}[c.spd]||[14,26],em=setE();
+  for(let i=0;i<fn;i++){
+    const e=em[i%em.length],fs=rr(sz[0],sz[1]);
+    if(c.dir==='stay')h+=`<span class="sp fg" style="left:${rr(2,94)}%;top:${rr(2,92)}%;font-size:${fs}px;animation-delay:${rr(0,4)}s;animation-duration:${rr(3,6)}s">${e}</span>`;
+    else{const d=rr(du[0],du[1]);h+=`<span class="hf${c.dir==='down'?' dn':''}" style="left:${rr(0,96)}%;font-size:${fs}px;animation-duration:${d}s;animation-delay:${-rr(0,d)}s">${e}</span>`}
+  }
   el.innerHTML=h;
 }
 
@@ -238,28 +298,40 @@ function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.im
 const EC={'💖':'#ff9ec7','✨':'#ffe28a','🌸':'#ffc9dd','🌈':'#c9a7ff','☀️':'#ffd27a','🎀':'#ff8fb8','🦋':'#a9d4ff','🍓':'#ff8a8a'};
 const PAL=['#ffd1e6','#ffe9a8','#d8c6ff','#c7f0e4','#ffc9c9','#cfe3ff','#fff'];
 function jarSVG(n){
-  const hs=[...S.jar.id].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7),r=rng(hs);
+  const hs=[...S.jar.id].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7),r=rng(hs),A=ACC,cc=C();
   const shown=Math.min(n,170),fill=n?Math.min(176,16+160*Math.min(1,n/150)):0;
   let slips='';
   for(let i=0;i<shown;i++){
     const tt=Math.pow(r(),.8),x=44+r()*112,rot=(r()-.5)*110,c0=PAL[Math.floor(r()*PAL.length)],nt=S.jar.notes[i],c=(nt&&EC[nt.e])||c0;
     const y=244-8-tt*fill;
-    slips+=`<rect x="${x-11}" y="${y-7}" width="22" height="14" rx="2" fill="${c}" stroke="#ff9ec7" stroke-width=".8" transform="rotate(${rot.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;
+    slips+=`<rect x="${x-11}" y="${y-7}" width="22" height="14" rx="2" fill="${c}" stroke="${A.pk2}" stroke-width=".8" transform="rotate(${rot.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;
   }
+  const LD={acc:[A.pk2,mix(A.pk,'#ffffff',.55),A.pk,A.pk],gold:['#ffd36b','#fff0b8','#f0b030','#d9951a'],silver:['#cfd4e6','#ffffff','#aeb6d0','#9099b8'],white:['#ffffff','#f4f0ff','#e6e0f5','#cfc6e6'],mint:['#6fdcb9','#d4f7e9','#3fbf95','#2fa57e'],lav:['#b996ff','#e5d6ff','#9b6df0','#8a58e0']}[cc.lid]||[A.pk2,mix(A.pk,'#ffffff',.55),A.pk,A.pk];
+  const glass=mix(A.pk,'#ffffff',.45),dk=mix(A.pk,'#7a0030',.3);
+  let decB='',decF='';
+  if(cc.deco==='bow')decF=`<path d="M100 20 C90 6 78 6 80 14 C82 22 100 20 100 20 C100 20 118 22 120 14 C122 6 110 6 100 20Z" fill="${A.pk}" stroke="#fff" stroke-width="1.5"/>`;
+  else if(cc.deco==='heart')decF=`<path d="M100 24 C80 10 84 0 100 6 C116 0 120 10 100 24Z" fill="${A.pk}" stroke="#fff" stroke-width="1.5"/>`;
+  else if(cc.deco==='star')decF=`<polygon points="${sp5(100,11,13,5.5)}" fill="#ffd36b" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>`;
+  else if(cc.deco==='cat')decB=`<path d="M58 26 L64 2 L88 22Z M142 26 L136 2 L112 22Z" fill="${LD[0]}" stroke="${LD[3]}" stroke-width="2" stroke-linejoin="round"/><path d="M67 18 L69 9 L78 18Z M133 18 L131 9 L122 18Z" fill="#ffc2dc"/>`;
+  let lab;
+  if(cc.lab==='star')lab=`<polygon points="${sp5(0,14,62,32)}" fill="url(#hg)" stroke="#fff" stroke-width="3" stroke-linejoin="round" opacity=".96"/>`;
+  else if(cc.lab==='circle')lab=`<circle cy="16" r="46" fill="url(#hg)" stroke="#fff" stroke-width="3" opacity=".96"/>`;
+  else if(cc.lab==='flower'){const pt=Array.from({length:6},(_,k)=>`<circle cx="${(30*Math.cos(k*Math.PI/3)).toFixed(1)}" cy="${(16+30*Math.sin(k*Math.PI/3)).toFixed(1)}" r="21"/>`).join('')+'<circle cy="16" r="30"/>';lab=`<g fill="#fff" stroke="#fff" stroke-width="7">${pt}</g><g fill="${A.pk}">${pt}</g>`}
+  else lab=`<path d="M0 52 C-62 8 -40 -42 0 -18 C40 -42 62 8 0 52Z" fill="url(#hg)" stroke="#fff" stroke-width="3" opacity=".96"/>`;
+  const body='M44 62 Q30 66 30 92 L30 212 Q30 246 64 246 L136 246 Q170 246 170 212 L170 92 Q170 66 156 62 Z';
   return `<svg viewBox="0 0 200 262" aria-label="jar">
 <defs><linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".5" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity=".6"/></linearGradient>
-<linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9ec7"/><stop offset="1" stop-color="#ff5c9a"/></linearGradient>
-<linearGradient id="ld" x1="0" x2="1"><stop offset="0" stop-color="#ff9ec7"/><stop offset=".5" stop-color="#ffc2dc"/><stop offset="1" stop-color="#ff7fb3"/></linearGradient>
-<clipPath id="cb"><path id="bp" d="M44 62 Q30 66 30 92 L30 212 Q30 246 64 246 L136 246 Q170 246 170 212 L170 92 Q170 66 156 62 Z"/></clipPath></defs>
-<path d="M44 62 Q30 66 30 92 L30 212 Q30 246 64 246 L136 246 Q170 246 170 212 L170 92 Q170 66 156 62 Z" fill="url(#gl)" stroke="#fff" stroke-width="3"/>
+<linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${A.pk2}"/><stop offset="1" stop-color="${A.pk}"/></linearGradient>
+<linearGradient id="ld" x1="0" x2="1"><stop offset="0" stop-color="${LD[0]}"/><stop offset=".5" stop-color="${LD[1]}"/><stop offset="1" stop-color="${LD[2]}"/></linearGradient>
+<clipPath id="cb"><path id="bp" d="${body}"/></clipPath></defs>
+<path d="${body}" fill="url(#gl)" stroke="#fff" stroke-width="3"/>
 <g clip-path="url(#cb)">${slips}</g>
-<path d="M44 62 Q30 66 30 92 L30 212 Q30 246 64 246 L136 246 Q170 246 170 212 L170 92 Q170 66 156 62 Z" fill="none" stroke="#ffb3d3" stroke-width="2"/>
+<path d="${body}" fill="none" stroke="${glass}" stroke-width="2"/>
 <path d="M42 90 L42 200" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/><path d="M42 212 L44 222" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>
-<rect x="52" y="44" width="96" height="20" rx="5" fill="#fff" fill-opacity=".55" stroke="#ffb3d3" stroke-width="2"/>
-<g id="lid"><rect x="44" y="20" width="112" height="26" rx="9" fill="url(#ld)" stroke="#ff7fb3" stroke-width="2"/><path d="M52 28 H148" stroke="#fff" stroke-width="3" opacity=".7" stroke-linecap="round"/>
-<path d="M100 20 C90 6 78 6 80 14 C82 22 100 20 100 20 C100 20 118 22 120 14 C122 6 110 6 100 20Z" fill="#ff5c9a" stroke="#fff" stroke-width="1.5"/></g>
-<g transform="translate(100 150)"><path d="M0 52 C-62 8 -40 -42 0 -18 C40 -42 62 8 0 52Z" fill="url(#hg)" stroke="#fff" stroke-width="3" opacity=".96"/>
-<text id="jn" y="10" text-anchor="middle" font-size="${n>=100?30:36}" font-weight="900" fill="#fff" font-family="system-ui,sans-serif" stroke="#e8337a" stroke-width=".6">${n}</text>
+<rect x="52" y="44" width="96" height="20" rx="5" fill="#fff" fill-opacity=".55" stroke="${glass}" stroke-width="2"/>
+<g id="lid">${decB}<rect x="44" y="20" width="112" height="26" rx="9" fill="url(#ld)" stroke="${LD[3]}" stroke-width="2"/><path d="M52 28 H148" stroke="#fff" stroke-width="3" opacity=".7" stroke-linecap="round"/>${decF}</g>
+<g transform="translate(100 150)">${lab}
+<text id="jn" y="10" text-anchor="middle" font-size="${n>=100?30:36}" font-weight="900" fill="#fff" font-family="system-ui,sans-serif" stroke="${dk}" stroke-width=".6">${n}</text>
 <text y="28" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">${esc(T[L()].mom[new Intl.PluralRules(L()).select(n)]||T[L()].mom.other||T[L()].mom.many)}</text></g>
 <text x="34" y="80" font-size="12" fill="#fff">✦</text><text x="158" y="130" font-size="10" fill="#fff">✧</text><text x="150" y="208" font-size="12" fill="#fff">✦</text>
 </svg>`;
@@ -289,7 +361,7 @@ function vJar(){
   const stale=n>0&&(!S.lastBackup||Date.now()-S.lastBackup>30*864e5);
   if(!draft.d)draft.d=td;
   $('#app').innerHTML=`
-<h1>${esc(t('title'))}</h1><p class="sub">${esc(t('tag'))}</p>
+<h1>${esc(C().title||t('title'))}</h1><p class="sub">${esc(t('tag'))}</p>
 <div class="jarwrap" id="jar">${jarSVG(n)}</div>
 <div class="hush">${esc(t('hush'))}</div>
 ${evening?`<div class="warn" style="background:#fff0f7;border-color:var(--pk2)">${esc(t('evenB'))}</div>`:''}
@@ -361,7 +433,7 @@ function send(){
 }
 function hearts(r){
   for(let i=0;i<10;i++){
-    const h=document.createElement('span');h.className='hb';h.textContent=['💖','✨','💗','🌸'][i%4];
+    const h=document.createElement('span');h.className='hb';h.textContent=burstE()[i%4];
     h.style.left=(r.left+r.width/2)+'px';h.style.top=(r.top+r.height*.3)+'px';document.body.appendChild(h);
     const x=(Math.random()-.5)*220,y=-60-Math.random()*120;
     if(h.animate)h.animate([{transform:'translate(0,0) scale(.5)',opacity:1},{transform:`translate(${x}px,${y}px) scale(1.2)`,opacity:0}],{duration:900+Math.random()*400,easing:'ease-out'}).onfinish=()=>h.remove();else h.remove();
@@ -369,7 +441,7 @@ function hearts(r){
 }
 function confetti(k){
   for(let i=0;i<(k||50);i++){
-    const c=document.createElement('span');c.className='conf';c.textContent=['💖','✨','🌸','🎀','💗','⭐','📜'][i%7];
+    const c=document.createElement('span');c.className='conf';{const ce=[...setE(),'✨','📜'];c.textContent=ce[i%ce.length]}
     c.style.left=Math.random()*100+'vw';c.style.fontSize=(14+Math.random()*18)+'px';c.style.animationDuration=(2.5+Math.random()*2.5)+'s';c.style.animationDelay=Math.random()*1.2+'s';
     document.body.appendChild(c);setTimeout(()=>c.remove(),7000);
   }
@@ -423,6 +495,70 @@ ${body}
   };
   if($('#bk'))$('#bk').onclick=()=>{view='set';render()};
 }
+/* ---------- customization UI ---------- */
+const nm=x=>{const a=x.split('|');return a[{uk:0,ru:1,en:2}[L()]]||a[0]};
+const OPT={
+dir:[['up','⬆️ Вгору|⬆️ Вверх|⬆️ Up'],['down','⬇️ Вниз, як сніг|⬇️ Вниз, как снег|⬇️ Down, like snow'],['stay','✨ Мерехтять на місці|✨ Мерцают на месте|✨ Twinkle in place'],['off','🚫 Нічого|🚫 Ничего|🚫 None']],
+cnt:[['few','Трохи|Немного|A few'],['mid','Середньо|Средне|Medium'],['many','Багато|Много|Lots'],['lots','Дуже багато|Очень много|Tons']],
+spd:[['slow','Повільно|Медленно|Slow'],['mid','Середньо|Средне|Medium'],['fast','Швидко|Быстро|Fast']],
+siz:[['s','Малі|Мелкие|Small'],['m','Середні|Средние|Medium'],['l','Великі|Крупные|Large']],
+set:[['hearts','💗 Сердечка|💗 Сердечки|💗 Hearts'],['stars','⭐ Зірочки|⭐ Звёздочки|⭐ Stars'],['flowers','🌸 Квіти|🌸 Цветы|🌸 Flowers'],['butterflies','🦋 Метелики|🦋 Бабочки|🦋 Butterflies'],['unicorn','🦄 Єдинороги|🦄 Единороги|🦄 Unicorns'],['cats','🐱 Котики|🐱 Котики|🐱 Kitties'],['clouds','☁️ Хмаринки|☁️ Облачка|☁️ Clouds'],['sweets','🍓 Смаколики|🍓 Вкусняшки|🍓 Sweets'],['bows','🎀 Бантики|🎀 Бантики|🎀 Bows'],['moon','🌙 Місяць і зорі|🌙 Луна и звёзды|🌙 Moon & stars'],['mix','🎉 Мікс|🎉 Микс|🎉 Mix']],
+sp:[['star4','✦ Зірочки|✦ Звёздочки|✦ Sparkles'],['gem','💎 Діаманти|💎 Бриллианты|💎 Gems'],['dot','• Блискітки|• Блёстки|• Glitter'],['snow','❄️ Сніжинки|❄️ Снежинки|❄️ Snowflakes'],['heart','♡ Сердечка|♡ Сердечки|♡ Hearts'],['none','🚫 Без блискіток|🚫 Без блёсток|🚫 None']],
+spn:[['few','Трохи|Немного|A few'],['mid','Середньо|Средне|Medium'],['many','Багато|Много|Lots']],
+lid:[['acc','Як акцент|Как акцент|Accent'],['gold','Золота|Золотая|Gold'],['silver','Срібна|Серебряная|Silver'],['white','Біла|Белая|White'],['mint',"М'ятна|Мятная|Mint"],['lav','Бузкова|Сиреневая|Lilac']],
+deco:[['bow','🎀 Бантик|🎀 Бантик|🎀 Bow'],['heart','💗 Сердечко|💗 Сердечко|💗 Heart'],['star','⭐ Зірочка|⭐ Звёздочка|⭐ Star'],['cat','🐱 Котячі вушка|🐱 Кошачьи ушки|🐱 Cat ears'],['none','Без прикраси|Без украшения|None']],
+lab:[['heart','💗 Сердечко|💗 Сердечко|💗 Heart'],['star','⭐ Зірка|⭐ Звезда|⭐ Star'],['circle','⚪ Коло|⚪ Круг|⚪ Circle'],['flower','🌼 Квітка|🌼 Цветок|🌼 Flower']],
+idle:[['none','Нерухома|Неподвижная|Still'],['bob','Літає|Парит|Floating'],['sway','Колишеться|Покачивается|Swaying']],
+font:[['hand','✍️ Рукописний|✍️ Рукописный|✍️ Handwritten'],['serif','📖 Класичний|📖 Классический|📖 Classic'],['round','🫧 Округлий|🫧 Округлый|🫧 Rounded'],['type','⌨️ Друкарська машинка|⌨️ Печатная машинка|⌨️ Typewriter']],
+paper:[['lines','У лінійку|В линейку|Lined'],['grid','У клітинку|В клетку|Grid'],['dots','У крапочку|В точку|Dotted'],['hearts','Сердечка|Сердечки|Hearts'],['plain','Чиста|Чистая|Plain']],
+card:[['glass','Скляні|Стеклянные|Glass'],['solid','Білі|Белые|Solid'],['candy','Цукерка|Конфетка|Candy']],
+rad:[['sharp','Квадратні|Квадратные|Square'],['m','Звичайні|Обычные|Normal'],['bubble','Бульбашки|Пузыри|Bubbly']]};
+function chips(k,cu){return `<div class="seg wrap">`+OPT[k].map(([v,n])=>`<button data-c="${k}" data-v="${v}" class="${cu[k]===v?'on':''}">${esc(nm(n))}</button>`).join('')+'</div>'}
+function custHTML(){
+  const cu=C(),n=S.jar.notes.length;
+  const lab=x=>`<label class="l">${esc(nm(x))}</label>`;
+  const bgSw=Object.entries(BGS).map(([id,b])=>`<button class="sw ${cu.bg===id?'on':''}" data-c="bg" data-v="${id}" title="${esc(nm(b[0]))}" style="background:linear-gradient(135deg,${b[1]},${b[3]})"></button>`).join('')
+   +`<label class="sw ${cu.bg==='custom'?'on':''}" title="${esc(nm('Свій колір|Свой цвет|Custom'))}" style="background:conic-gradient(#ff6fa8,#ffd36b,#6fdcb9,#6fa8ff,#c9a7ff,#ff6fa8)">🎨<input type="color" id="bgc" value="${cu.bgc}"></label>`;
+  const acSw=Object.entries(ACCS).map(([id,b])=>`<button class="sw ${cu.acc===id?'on':''}" data-c="acc" data-v="${id}" title="${esc(nm(b[0]))}" style="background:${b[1]}"></button>`).join('')
+   +`<label class="sw ${cu.acc==='custom'?'on':''}" title="${esc(nm('Свій колір|Свой цвет|Custom'))}" style="background:conic-gradient(#ff6fa8,#ffd36b,#6fdcb9,#6fa8ff,#c9a7ff,#ff6fa8)">🎨<input type="color" id="acc" value="${cu.accc}"></label>`;
+  const bgName=cu.bg==='custom'?nm('Свій колір|Свой цвет|Custom'):nm((BGS[cu.bg]||BGS.lav)[0]);
+  const acName=cu.acc==='custom'?nm('Свій колір|Свой цвет|Custom'):nm((ACCS[cu.acc]||ACCS.pink)[0]);
+  return `<h1 style="font-size:24px;margin-top:22px">🎨 ${esc(nm('Кастомізація|Кастомизация|Customization'))}</h1>
+<div class="card"><div class="h2">🌈 ${esc(nm('Кольори|Цвета|Colours'))}</div>
+${lab('Фон|Фон|Background')}<div class="sws">${bgSw}</div><div class="cap">${esc(bgName)}</div>
+${lab('Колір акцентів: кнопки, сердечка, рамки|Цвет акцентов: кнопки, сердечки, рамки|Accent colour: buttons, hearts, frames')}<div class="sws">${acSw}</div><div class="cap">${esc(acName)}</div></div>
+<div class="card"><div class="h2">✨ ${esc(nm('Фігурки та анімація|Фигурки и анимация|Figures & animation'))}</div>
+${lab('Що літає на фоні|Что летает на фоне|What floats in the background')}${chips('set',cu)}
+${lab('Рух|Движение|Motion')}${chips('dir',cu)}
+${lab('Скільки фігурок|Сколько фигурок|How many figures')}${chips('cnt',cu)}
+${lab('Швидкість|Скорость|Speed')}${chips('spd',cu)}
+${lab('Розмір|Размер|Size')}${chips('siz',cu)}
+${lab('Блискітки|Блёстки|Glitter')}${chips('sp',cu)}
+${lab('Скільки блискіток|Сколько блёсток|Amount of glitter')}${chips('spn',cu)}</div>
+<div class="card"><div class="h2">🫙 ${esc(nm('Банка|Банка|The jar'))}</div>
+<div class="pvj">${jarSVG(Math.max(n,12))}</div>
+${lab('Кришка|Крышка|Lid')}${chips('lid',cu)}
+${lab('Прикраса на кришці|Украшение на крышке|Lid decoration')}${chips('deco',cu)}
+${lab('Наклейка зі лічильником|Наклейка со счётчиком|Counter label')}${chips('lab',cu)}
+${lab('Рух банки|Движение банки|Jar motion')}${chips('idle',cu)}</div>
+<div class="card"><div class="h2">📝 ${esc(nm('Папірець і шрифт|Бумажка и шрифт|Paper & font'))}</div>
+${lab('Шрифт|Шрифт|Font')}${chips('font',cu)}
+${lab('Папір|Бумага|Paper')}${chips('paper',cu)}</div>
+<div class="card"><div class="h2">🧩 ${esc(nm('Картки і назва|Карточки и название|Cards & title'))}</div>
+${lab('Стиль карток|Стиль карточек|Card style')}${chips('card',cu)}
+${lab('Закруглення|Скругление|Corners')}${chips('rad',cu)}
+${lab('Назва на головному екрані|Название на главном экране|Title on the main screen')}<input type="text" id="ttl" maxlength="30" value="${esc(cu.title||'')}" placeholder="${esc(t('title'))}">
+<button class="btn alt" id="cr" style="margin-top:16px">${esc(nm('Скинути до стандартних|Сбросить на стандартные|Reset to defaults'))}</button></div>`;
+}
+function custRefresh(){const y=window.scrollY;applyCust();vSet();window.scrollTo(0,y)}
+function bindCust(){
+  document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{S.cust=S.cust||{};S.cust[b.dataset.c]=b.dataset.v;save();custRefresh()});
+  [['bgc','bg','bgc'],['acc','acc','accc']].forEach(([id,k,kc])=>{const el=$('#'+id);
+    el.oninput=()=>{S.cust=S.cust||{};S.cust[k]='custom';S.cust[kc]=el.value;applyCust();save()};
+    el.onchange=()=>custRefresh()});
+  $('#ttl').oninput=e=>{S.cust=S.cust||{};S.cust.title=e.target.value;save()};
+  $('#cr').onclick=()=>{if(!confirm(nm('Скинути всю кастомізацію?|Сбросить всю кастомизацию?|Reset all customization?')))return;S.cust={};save();custRefresh()};
+}
 function vSet(){
   const j=S.jar,n=j.notes.length;
   const L3=[['uk','Українська'],['ru','Русский'],['en','English']];
@@ -433,6 +569,7 @@ function vSet(){
 <div class="st"><span>${esc(t('cnt'))}</span><b>${n}</b></div>
 <div class="st"><span>${esc(t('opens'))}</span><b>${esc(fmt(j.openAt||OPEN))}</b></div>
 </div>
+${custHTML()}
 <div class="card"><div class="h2">🔔 ${esc(t('remH'))}</div><p style="margin:4px 0 8px;font-size:14px;color:var(--soft)">${esc(t('remTxt'))}</p>
 <label class="l" style="margin-top:4px">${esc(t('remTime'))}</label><input type="time" id="rt" value="${S.remind||'21:00'}">
 <button class="btn" id="ics" style="margin-top:12px">${esc(t('remBtn'))}</button></div>
@@ -440,6 +577,7 @@ function vSet(){
 <div class="mini" style="text-align:left">${S.lastBackup?esc(t('lastBk',{d:new Date(S.lastBackup).toLocaleDateString(LOC[L()])})):esc(t('noBk'))}</div>
 <button class="btn" id="ex" style="margin-top:10px">${esc(t('exp'))}</button><button class="btn alt" id="im" style="margin-top:10px">${esc(t('imp'))}</button><input type="file" id="fi" accept=".json,application/json" hidden></div>
 ${S.past.length?`<div class="card"><div class="h2">🫙 ${esc(t('past'))}</div>${S.past.map((p,i)=>`<div class="row st"><span>${esc(t('jarOf',{d:fmt(p.start,{month:'long',year:'numeric'})}))} · ${esc(pl('mom',p.notes.length))}</span><button class="lnk" style="margin:0" data-p="${i}">${esc(t('read'))}</button></div>`).join('')}</div>`:''}`;
+  bindCust();
   $('#rt').onchange=e=>{if(e.target.value){S.remind=e.target.value;save()}};
   $('#ics').onclick=exportIcs;
   $('#lg').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.lang=b.dataset.k;save();render()});
@@ -474,8 +612,7 @@ function importJson(e){
 }
 
 /* ---------- boot ---------- */
-decor();
-load().then(()=>{render();
+load().then(()=>{applyCust();render();
   if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 });
 </script>
