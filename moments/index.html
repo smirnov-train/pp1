@@ -386,7 +386,7 @@ ${evening?`<div class="warn" style="background:#fff0f7;border-color:var(--pk2)">
 ${stale?`<div class="warn">${esc(t('nudge'))}</div>`:''}
 ${n===0?`<div class="hush" style="margin-top:4px">${esc(t('empty'))}</div>`:''}
 <div class="card" id="comp">
-  <div class="paper"><textarea id="tx" maxlength="600" placeholder="${esc(t('ph'))}">${esc(draft.text)}</textarea>${hasMedia()?`<button type="button" class="plus" id="plus" aria-label="+">＋</button><div class="pm" id="pm"><button type="button" id="mph">${esc(nm('📷 Додати фото|📷 Добавить фото|📷 Add a photo'))}</button><button type="button" id="mvd">${esc(nm('🎬 Додати відео|🎬 Добавить видео|🎬 Add a video'))}</button><button type="button" id="mrec">${esc(nm('🎤 Записати голос|🎤 Записать голос|🎤 Record voice'))}</button><button type="button" id="mau">${esc(nm('🎵 Додати аудіофайл|🎵 Добавить аудиофайл|🎵 Add an audio file'))}</button></div><input type="file" id="fph" accept="image/*" multiple hidden><input type="file" id="fau" accept="audio/*" hidden><input type="file" id="fvd" accept="video/*" hidden>`:''}</div>
+  <div class="paper"><textarea id="tx" maxlength="600" placeholder="${esc(t('ph'))}">${esc(draft.text)}</textarea>${hasMedia()?`<button type="button" class="plus" id="plus" aria-label="+">＋</button><div class="pm" id="pm"><button type="button" id="mcam">${esc(nm('📸 Сфотографувати|📸 Сфотографировать|📸 Take a photo'))}</button><button type="button" id="mvc">${esc(nm('🎥 Зняти відео|🎥 Снять видео|🎥 Record a video'))}</button><button type="button" id="mph">${esc(nm('🖼️ Фото з галереї|🖼️ Фото из галереи|🖼️ Photo from gallery'))}</button><button type="button" id="mvd">${esc(nm('🎞️ Відео з галереї|🎞️ Видео из галереи|🎞️ Video from gallery'))}</button><button type="button" id="mrec">${esc(nm('🎤 Записати голос|🎤 Записать голос|🎤 Record voice'))}</button><button type="button" id="mau">${esc(nm('🎵 Додати аудіофайл|🎵 Добавить аудиофайл|🎵 Add an audio file'))}</button></div><input type="file" id="fph" accept="image/*" multiple hidden><input type="file" id="fcam" accept="image/*" capture="environment" hidden><input type="file" id="fvc" accept="video/*" capture="environment" hidden><input type="file" id="fau" accept="audio/*" hidden><input type="file" id="fvd" accept="video/*" hidden>`:''}</div>
   <div class="att" id="att"></div>
   <div class="mini" id="cc">${esc(t('chars',{n:draft.text.length,m:600}))}</div>
   <label class="l">${esc(t('mood'))}</label>
@@ -473,10 +473,14 @@ function bindMedia(){
   document.onclick=()=>{const m=$('#pm');if(m)m.classList.remove('on')};
   $('#mph').onclick=()=>{pm.classList.remove('on');$('#fph').click()};
   $('#mau').onclick=()=>{pm.classList.remove('on');$('#fau').click()};
+  $('#mcam').onclick=()=>{pm.classList.remove('on');$('#fcam').click()};
+  $('#mvc').onclick=()=>{pm.classList.remove('on');$('#fvc').click()};
   $('#mvd').onclick=()=>{pm.classList.remove('on');$('#fvd').click()};
-  $('#fvd').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>50*1048576){toast(nm('Відео завелике (до 50 МБ)|Видео слишком большое (до 50 МБ)|Video is too big (up to 50 MB)'));return}addPending({k:'vid',t:f.type||'video/mp4',b:f})};
+  const onVideo=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>50*1048576){toast(nm('Відео завелике (до 50 МБ)|Видео слишком большое (до 50 МБ)|Video is too big (up to 50 MB)'));return}addPending({k:'vid',t:f.type||'video/mp4',b:f})};
+  $('#fvd').onchange=onVideo;$('#fvc').onchange=onVideo;
   $('#mrec').onclick=()=>{pm.classList.remove('on');if(!rec)startRec()};
-  $('#fph').onchange=async e=>{for(const f of [...e.target.files]){try{const b=await shrink(f);if(!addPending({k:'img',t:'image/jpeg',b}))break}catch(x){toast(nm('Не вдалося відкрити фото|Не удалось открыть фото|Couldn’t open the photo'))}}e.target.value=''};
+  const onPhoto=async e=>{for(const f of [...e.target.files]){try{const b=await shrink(f);if(!addPending({k:'img',t:'image/jpeg',b}))break}catch(x){toast(nm('Не вдалося відкрити фото|Не удалось открыть фото|Couldn’t open the photo'))}}e.target.value=''};
+  $('#fph').onchange=onPhoto;$('#fcam').onchange=onPhoto;
   $('#fau').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>12*1048576){toast(nm('Файл завеликий (до 12 МБ)|Файл слишком большой (до 12 МБ)|File is too big (up to 12 MB)'));return}addPending({k:'aud',t:f.type||'audio/mpeg',b:f,name:f.name})};
 }
 const mediaHTML=x=>[...(x.m||[])].sort((p,q)=>({img:0,vid:1,aud:2}[p.k])-({img:0,vid:1,aud:2}[q.k])).map(m=>m.k==='img'?`<img class="ph" data-mid="${m.id}" alt="">`:m.k==='vid'?`<video class="ph vd" controls playsinline preload="metadata" data-mid="${m.id}"></video>`:`<audio controls preload="none" data-mid="${m.id}"></audio>`).join('');
