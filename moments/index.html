@@ -42,7 +42,10 @@ input[type=text]{width:100%;font:inherit;padding:10px 12px;border:1.5px solid va
 .ac img{height:64px;margin:0 -30px 0 -10px;width:auto;display:block}
 .ac.im{padding:0;width:64px}.ac.im img{margin:0;width:64px;object-fit:cover}
 .ac .x{position:absolute;top:2px;right:2px;width:22px;height:22px;border-radius:50%;border:0;background:#5b2a4acc;color:#fff;font-size:12px;cursor:pointer;line-height:1}
+.ac.au{width:100%;padding:0 34px 0 6px}.ac.au audio{width:100%;height:44px}
+.ac.vd{width:100%;height:auto;padding:0}.ac.vd video{width:100%;max-height:200px;display:block;background:#000}
 .ac.rc{border-color:#e53;color:#c22;font-weight:700}.ac.rc i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#e33;margin-right:8px;animation:tw 1s infinite}
+.ph.vd{width:100%;transform:none;cursor:default;background:#000}
 .ph{display:block;max-width:100%;max-height:300px;margin:12px auto 0;border:7px solid #fff;border-radius:4px;box-shadow:0 4px 12px #0003;transform:rotate(1deg);cursor:zoom-in}
 .note audio,.li audio{display:block;width:100%;margin-top:12px}
 .lb{position:fixed;inset:0;background:#000d;z-index:90;display:flex;align-items:center;justify-content:center;padding:12px}.lb img{max-width:100%;max-height:100%;border-radius:6px}
@@ -383,7 +386,7 @@ ${evening?`<div class="warn" style="background:#fff0f7;border-color:var(--pk2)">
 ${stale?`<div class="warn">${esc(t('nudge'))}</div>`:''}
 ${n===0?`<div class="hush" style="margin-top:4px">${esc(t('empty'))}</div>`:''}
 <div class="card" id="comp">
-  <div class="paper"><textarea id="tx" maxlength="600" placeholder="${esc(t('ph'))}">${esc(draft.text)}</textarea>${hasMedia()?`<button type="button" class="plus" id="plus" aria-label="+">＋</button><div class="pm" id="pm"><button type="button" id="mph">${esc(nm('📷 Додати фото|📷 Добавить фото|📷 Add a photo'))}</button><button type="button" id="mrec">${esc(nm('🎤 Записати голос|🎤 Записать голос|🎤 Record voice'))}</button><button type="button" id="mau">${esc(nm('🎵 Додати аудіофайл|🎵 Добавить аудиофайл|🎵 Add an audio file'))}</button></div><input type="file" id="fph" accept="image/*" multiple hidden><input type="file" id="fau" accept="audio/*" hidden>`:''}</div>
+  <div class="paper"><textarea id="tx" maxlength="600" placeholder="${esc(t('ph'))}">${esc(draft.text)}</textarea>${hasMedia()?`<button type="button" class="plus" id="plus" aria-label="+">＋</button><div class="pm" id="pm"><button type="button" id="mph">${esc(nm('📷 Додати фото|📷 Добавить фото|📷 Add a photo'))}</button><button type="button" id="mvd">${esc(nm('🎬 Додати відео|🎬 Добавить видео|🎬 Add a video'))}</button><button type="button" id="mrec">${esc(nm('🎤 Записати голос|🎤 Записать голос|🎤 Record voice'))}</button><button type="button" id="mau">${esc(nm('🎵 Додати аудіофайл|🎵 Добавить аудиофайл|🎵 Add an audio file'))}</button></div><input type="file" id="fph" accept="image/*" multiple hidden><input type="file" id="fau" accept="audio/*" hidden><input type="file" id="fvd" accept="video/*" hidden>`:''}</div>
   <div class="att" id="att"></div>
   <div class="mini" id="cc">${esc(t('chars',{n:draft.text.length,m:600}))}</div>
   <label class="l">${esc(t('mood'))}</label>
@@ -431,12 +434,18 @@ function addPending(a){
 }
 function renderAtt(){
   const el=$('#att');if(!el)return;
-  let h=pending.map(a=>a.k==='img'?`<div class="ac im"><img src="${a.url}" alt=""><button class="x" data-rm="${a.id}">✕</button></div>`:`<div class="ac">🎵 ${a.d?mmss(a.d):esc((a.name||'audio').slice(0,14))}<button class="x" data-rm="${a.id}">✕</button></div>`).join('');
+  let h=pending.map(a=>{
+    const x=`<button type="button" class="x" data-rm="${a.id}">✕</button>`;
+    if(a.k==='img')return `<div class="ac im"><img src="${a.url}" alt="" data-zoom="1">${x}</div>`;
+    if(a.k==='vid')return `<div class="ac vd"><video src="${a.url}" controls playsinline preload="metadata"></video>${x}</div>`;
+    return `<div class="ac au"><audio src="${a.url}" controls preload="metadata"></audio>${x}</div>`}).join('');
   if(rec)h+=`<div class="ac rc"><i></i><span id="rtm">0:00</span>&nbsp;<button type="button" class="lnk" style="margin:0 0 0 8px;color:#c22" id="rstop">${esc(nm('Зупинити|Остановить|Stop'))}</button></div>`;
   el.innerHTML=h;
   el.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const i=pending.findIndex(a=>a.id===b.dataset.rm);if(i>=0){URL.revokeObjectURL(pending[i].url);pending.splice(i,1);renderAtt()}});
+  el.querySelectorAll('img[data-zoom]').forEach(im=>im.onclick=()=>zoom(im.src));
   const st=$('#rstop');if(st)st.onclick=()=>rec&&rec.mr.stop();
 }
+function zoom(src){const o=document.createElement('div');o.className='lb';o.innerHTML='<img src="'+src+'" alt="">';o.onclick=()=>o.remove();document.body.appendChild(o)}
 function shrink(file){return new Promise((res,rej)=>{
   const u=URL.createObjectURL(file),im=new Image();
   im.onload=()=>{const M=1280,k=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);
@@ -464,16 +473,18 @@ function bindMedia(){
   document.onclick=()=>{const m=$('#pm');if(m)m.classList.remove('on')};
   $('#mph').onclick=()=>{pm.classList.remove('on');$('#fph').click()};
   $('#mau').onclick=()=>{pm.classList.remove('on');$('#fau').click()};
+  $('#mvd').onclick=()=>{pm.classList.remove('on');$('#fvd').click()};
+  $('#fvd').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>50*1048576){toast(nm('Відео завелике (до 50 МБ)|Видео слишком большое (до 50 МБ)|Video is too big (up to 50 MB)'));return}addPending({k:'vid',t:f.type||'video/mp4',b:f})};
   $('#mrec').onclick=()=>{pm.classList.remove('on');if(!rec)startRec()};
   $('#fph').onchange=async e=>{for(const f of [...e.target.files]){try{const b=await shrink(f);if(!addPending({k:'img',t:'image/jpeg',b}))break}catch(x){toast(nm('Не вдалося відкрити фото|Не удалось открыть фото|Couldn’t open the photo'))}}e.target.value=''};
   $('#fau').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>12*1048576){toast(nm('Файл завеликий (до 12 МБ)|Файл слишком большой (до 12 МБ)|File is too big (up to 12 MB)'));return}addPending({k:'aud',t:f.type||'audio/mpeg',b:f,name:f.name})};
 }
-const mediaHTML=x=>[...(x.m||[])].sort((p,q)=>(p.k==='img'?0:1)-(q.k==='img'?0:1)).map(m=>m.k==='img'?`<img class="ph" data-mid="${m.id}" alt="">`:`<audio controls preload="none" data-mid="${m.id}"></audio>`).join('');
+const mediaHTML=x=>[...(x.m||[])].sort((p,q)=>({img:0,vid:1,aud:2}[p.k])-({img:0,vid:1,aud:2}[q.k])).map(m=>m.k==='img'?`<img class="ph" data-mid="${m.id}" alt="">`:m.k==='vid'?`<video class="ph vd" controls playsinline preload="metadata" data-mid="${m.id}"></video>`:`<audio controls preload="none" data-mid="${m.id}"></audio>`).join('');
 function hydrate(){document.querySelectorAll('[data-mid]').forEach(async el=>{
   const r=await mget(el.dataset.mid);
   if(!r){el.remove();return}
   el.src=URL.createObjectURL(r.b);
-  if(el.tagName==='IMG')el.onclick=()=>{const o=document.createElement('div');o.className='lb';o.innerHTML='<img src="'+el.src+'" alt="">';o.onclick=()=>o.remove();document.body.appendChild(o)};
+  if(el.tagName==='IMG')el.onclick=()=>zoom(el.src);
 })}
 function send(){
   const text=draft.text.trim();
