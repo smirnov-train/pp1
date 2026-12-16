@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ffd1e6">
+<meta name="theme-color" content="#dcc8ff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Хороші моменти">
@@ -12,17 +12,17 @@
 <link rel="icon" type="image/png" href="icon-192.png?v=1">
 <link rel="apple-touch-icon" href="icon-192.png?v=1">
 <style>
-:root{--pk:#ff6fa8;--pk2:#ff9ec7;--pk3:#ffd1e6;--lil:#c9a7ff;--ink:#5b2a4a;--soft:#9a6a89;--card:rgba(255,255,255,.78);--gold:#ffc861}
+:root{--pk:#ff6fa8;--pk2:#ff9ec7;--pk3:#ffd1e6;--lil:#c9a7ff;--ink:#5b2a4a;--soft:#9a6a89;--card:rgba(255,255,255,.82);--gold:#ffc861}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:linear-gradient(160deg,#ffe3f0 0%,#ffd1e6 40%,#e6d4ff 100%);background-attachment:fixed;min-height:100vh;overflow-x:hidden}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:linear-gradient(160deg,#eee3ff 0%,#dcc8ff 45%,#c9b0f5 100%);background-attachment:fixed;min-height:100vh;overflow-x:hidden}
 #sparks{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 .sp{position:absolute;color:#fff;text-shadow:0 0 6px #fff,0 0 12px var(--pk2);animation:tw 3s ease-in-out infinite;opacity:.0}
 @keyframes tw{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:.95;transform:scale(1) rotate(25deg)}}
 .hf{position:absolute;bottom:-30px;animation:fl linear infinite;opacity:.5}
 @keyframes fl{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
 #app{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:18px 16px calc(96px + env(safe-area-inset-bottom))}
-h1{font-family:"Segoe Script","Bradley Hand","Comic Sans MS",cursive;font-size:30px;margin:6px 0 2px;text-align:center;color:var(--pk);text-shadow:0 2px 0 #fff,0 0 14px #fff8}
+h1{font-family:"Segoe Script","Bradley Hand","Comic Sans MS",cursive;font-size:30px;margin:6px 0 2px;text-align:center;color:#d6307f;text-shadow:0 2px 0 #fff,0 0 14px #fff8}
 .sub{text-align:center;color:var(--soft);font-size:14px;margin:0 0 6px}
 .card{background:var(--card);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1.5px solid #fff;border-radius:22px;padding:16px;margin:14px 0;box-shadow:0 8px 24px rgba(255,111,168,.18)}
 .jarwrap{position:relative;width:250px;margin:6px auto 0;cursor:pointer;user-select:none}
@@ -53,7 +53,7 @@ input[type=date]{font:inherit;padding:9px 12px;border:1.5px solid var(--pk2);bor
 @keyframes glow{50%{box-shadow:0 0 0 8px #ff6fa840,0 6px 20px rgba(255,111,168,.6)}}
 .btn.alt{background:#fff;color:var(--pk);box-shadow:0 0 0 2px var(--pk2) inset}
 .lnk{background:none;border:0;color:var(--soft);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;display:block;margin:10px auto 0}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;gap:10px;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1.5px solid #fff}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;gap:10px;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:rgba(248,240,255,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1.5px solid #fff}
 nav button{flex:1;max-width:200px;border:0;background:none;font:inherit;font-size:12px;color:var(--soft);padding:6px;border-radius:14px;cursor:pointer}
 nav button b{display:block;font-size:22px}
 nav button.on{background:var(--pk3);color:var(--pk);font-weight:700}
@@ -104,7 +104,7 @@ nav button.on{background:var(--pk3);color:var(--pk);font-weight:700}
 'use strict';
 /* ---------- i18n ---------- */
 const T={
-uk:{title:'Хороші моменти',tag:'Банка гарних миттєвостей ✨',tabJar:'Банка',tabSet:'Налаштування',
+uk:{lockT:'Банка відкриється {d} — у твій день народження 🎂',breakBday:'🎂 Розбити банку 🔨',evenB:'Ти сьогодні ще не додала жодного моменту 💜 Що хорошого було сьогодні?',remH:'Вечірнє нагадування',remTxt:'Щовечора телефон нагадає, що час записати хороший момент дня. Натисни кнопку й додай нагадування в календар — воно діятиме щодня до дня розбиття банки.',remTime:'О котрій нагадувати',remBtn:'Додати нагадування в календар',remOk:'Відкрий файл і додай подію в календар 💜',opens:'Банку можна розбити',icsT:'💜 Запиши хороший момент дня',icsD:'Відкрий банку хороших моментів:',title:'Хороші моменти',tag:'Банка гарних миттєвостей ✨',tabJar:'Банка',tabSet:'Налаштування',
 ph:'Що хорошого сталося? Напиши на папірці… 💭',send:'Відправити в банку 💌',when:'Коли це було',mood:'Настрій папірця (від нього залежить колір листочка в банці)',
 chars:'{n} / {m}',
 mom:{one:'момент',few:'моменти',many:'моментів',other:'моментів'},
@@ -129,7 +129,7 @@ past:'Минулі банки',pastN:'{n} · {c}',read:'Читати',
 broke:'Банку розбито! 🎉',inside:'Усередині було {n}',byOrder:'По порядку',rand:'Випадкова',all:'Усі',
 noteOf:'{i} з {n}',another:'Ще одну',newJar:'Почати нову банку',newQ:'Почати нову порожню банку? Ця залишиться в «Минулих банках», і її можна буде перечитати.',back:'Назад',
 jarOf:'Банка від {d}',none:'Порожньо'},
-ru:{title:'Хорошие моменты',tag:'Банка хороших мгновений ✨',tabJar:'Банка',tabSet:'Настройки',
+ru:{lockT:'Банка откроется {d} — в твой день рождения 🎂',breakBday:'🎂 Разбить банку 🔨',evenB:'Ты сегодня ещё не добавила ни одного момента 💜 Что хорошего было сегодня?',remH:'Вечернее напоминание',remTxt:'Каждый вечер телефон напомнит, что пора записать хороший момент дня. Нажми кнопку и добавь напоминание в календарь — оно будет работать каждый день до дня разбития банки.',remTime:'Во сколько напоминать',remBtn:'Добавить напоминание в календарь',remOk:'Открой файл и добавь событие в календарь 💜',opens:'Банку можно разбить',icsT:'💜 Запиши хороший момент дня',icsD:'Открой банку хороших моментов:',title:'Хорошие моменты',tag:'Банка хороших мгновений ✨',tabJar:'Банка',tabSet:'Настройки',
 ph:'Что хорошего случилось? Напиши на бумажке… 💭',send:'Отправить в банку 💌',when:'Когда это было',mood:'Настроение бумажки (от него зависит цвет листочка в банке)',
 chars:'{n} / {m}',
 mom:{one:'момент',few:'момента',many:'моментов',other:'моментов'},
@@ -154,7 +154,7 @@ past:'Прошлые банки',pastN:'{n} · {c}',read:'Читать',
 broke:'Банка разбита! 🎉',inside:'Внутри было {n}',byOrder:'По порядку',rand:'Случайная',all:'Все',
 noteOf:'{i} из {n}',another:'Ещё одну',newJar:'Начать новую банку',newQ:'Начать новую пустую банку? Эта останется в «Прошлых банках», её можно будет перечитать.',back:'Назад',
 jarOf:'Банка от {d}',none:'Пусто'},
-en:{title:'Good Moments',tag:'A jar of lovely little moments ✨',tabJar:'Jar',tabSet:'Settings',
+en:{lockT:'The jar opens on {d} — your birthday 🎂',breakBday:'🎂 Break the jar 🔨',evenB:'You haven’t added a moment today yet 💜 What was good today?',remH:'Evening reminder',remTxt:'Every evening your phone will remind you to write down a good moment of the day. Tap the button and add the reminder to your calendar — it repeats daily until the jar-breaking day.',remTime:'Remind me at',remBtn:'Add reminder to calendar',remOk:'Open the file and add the event to your calendar 💜',opens:'The jar can be broken on',icsT:'💜 Write down a good moment of the day',icsD:'Open your jar of good moments:',title:'Good Moments',tag:'A jar of lovely little moments ✨',tabJar:'Jar',tabSet:'Settings',
 ph:'What good thing happened? Write it on the paper… 💭',send:'Send to the jar 💌',when:'When it happened',mood:'Paper mood (sets the slip’s colour in the jar)',
 chars:'{n} / {m}',
 mom:{one:'moment',other:'moments'},
@@ -197,7 +197,9 @@ const addYear=s=>{const d=D(s);d.setFullYear(d.getFullYear()+1);return ymd(d)};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const $=s=>document.querySelector(s);
-const newJar=()=>{const s=today();return{id:uid(),start:s,breakAt:addYear(s),notes:[],brokenAt:0}};
+const OPEN='2027-08-28';
+const newJar=()=>{const s=today();return{id:uid(),start:s,openAt:OPEN,notes:[],brokenAt:0}};
+const locked=()=>today()<(S.jar.openAt||OPEN);
 
 /* ---------- storage ---------- */
 const KEY='moments_v1';
@@ -216,6 +218,8 @@ async function load(){
   pick.sort((a,b)=>cnt(b)-cnt(a));
   if(pick[0])S=Object.assign(S,pick[0]);
   if(!S.jar)S.jar=newJar();
+  if(!S.jar.openAt)S.jar.openAt=OPEN;
+  if(!S.remind)S.remind='21:00';
   if(!T[S.lang])S.lang='uk';
   save();
   try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
@@ -279,12 +283,16 @@ function render(){
 }
 function vJar(){
   const j=S.jar,n=j.notes.length,td=today();
+  const nowM=new Date().getHours()*60+new Date().getMinutes(),[rh,rm]=(S.remind||'21:00').split(':').map(Number);
+  const wrote=j.notes.some(x=>ymd(new Date(x.ts))===td);
+  const evening=!wrote&&nowM>=rh*60+rm;
   const stale=n>0&&(!S.lastBackup||Date.now()-S.lastBackup>30*864e5);
   if(!draft.d)draft.d=td;
   $('#app').innerHTML=`
 <h1>${esc(t('title'))}</h1><p class="sub">${esc(t('tag'))}</p>
 <div class="jarwrap" id="jar">${jarSVG(n)}</div>
 <div class="hush">${esc(t('hush'))}</div>
+${evening?`<div class="warn" style="background:#fff0f7;border-color:var(--pk2)">${esc(t('evenB'))}</div>`:''}
 ${stale?`<div class="warn">${esc(t('nudge'))}</div>`:''}
 ${n===0?`<div class="hush" style="margin-top:4px">${esc(t('empty'))}</div>`:''}
 <div class="card" id="comp">
@@ -296,7 +304,7 @@ ${n===0?`<div class="hush" style="margin-top:4px">${esc(t('empty'))}</div>`:''}
   <input type="date" id="dt" value="${draft.d}" max="${td}">
   <button class="btn" id="send">${esc(t('send'))}</button>
 </div>
-<button class="btn alt" id="brk" style="${n>0?'':'display:none'}">${esc(t('breakReady'))}</button>`;
+${locked()?`<div class="card" style="text-align:center"><div class="big" style="font-size:38px">🔒</div><p style="margin:8px 0 0;font-weight:700">${esc(t('lockT',{d:fmt(j.openAt||OPEN)}))}</p></div>`:`<button class="btn glow" id="brk" style="${n>0?'':'display:none'}">${esc(t('breakBday'))}</button>`}`;
   const tx=$('#tx');
   tx.oninput=()=>{draft.text=tx.value;$('#cc').textContent=t('chars',{n:tx.value.length,m:600})};
   $('#dt').onchange=e=>{draft.d=e.target.value||today()};
@@ -340,7 +348,7 @@ function send(){
     hearts(to);
     const tx=$('#tx');tx.value='';$('#cc').textContent=t('chars',{n:0,m:600});btn.disabled=false;
     $('#stk').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.e===draft.e));
-    const em=$('.hush[style]');if(em)em.remove();$('#brk').style.display='';
+    const em=$('.hush[style]');if(em)em.remove();{const bb=$('#brk');if(bb)bb.style.display=''}
     const m=t('added');toast(m[Math.floor(Math.random()*m.length)],t('undo'),()=>{
       S.jar.notes=S.jar.notes.filter(x=>x.id!==note.id);save();draft.text=note.text;
       if(view==='jar'){render()}toast(t('removed'));
@@ -367,6 +375,7 @@ function confetti(k){
   }
 }
 function doBreak(){
+  if(locked())return;
   if(!confirm(t('breakQ')))return;
   const jw=$('#jar');jw.classList.add('shake');
   setTimeout(()=>{
@@ -422,14 +431,30 @@ function vSet(){
 <div class="card"><div class="h2">💗 ${esc(t('stats'))}</div>
 <div class="st"><span>${esc(t('started'))}</span><b>${esc(fmt(j.start))}</b></div>
 <div class="st"><span>${esc(t('cnt'))}</span><b>${n}</b></div>
+<div class="st"><span>${esc(t('opens'))}</span><b>${esc(fmt(j.openAt||OPEN))}</b></div>
 </div>
+<div class="card"><div class="h2">🔔 ${esc(t('remH'))}</div><p style="margin:4px 0 8px;font-size:14px;color:var(--soft)">${esc(t('remTxt'))}</p>
+<label class="l" style="margin-top:4px">${esc(t('remTime'))}</label><input type="time" id="rt" value="${S.remind||'21:00'}">
+<button class="btn" id="ics" style="margin-top:12px">${esc(t('remBtn'))}</button></div>
 <div class="card"><div class="h2">💾 ${esc(t('backup'))}</div><p style="margin:4px 0 8px;font-size:14px;color:var(--soft)">${esc(t('backupTxt'))}</p>
 <div class="mini" style="text-align:left">${S.lastBackup?esc(t('lastBk',{d:new Date(S.lastBackup).toLocaleDateString(LOC[L()])})):esc(t('noBk'))}</div>
 <button class="btn" id="ex" style="margin-top:10px">${esc(t('exp'))}</button><button class="btn alt" id="im" style="margin-top:10px">${esc(t('imp'))}</button><input type="file" id="fi" accept=".json,application/json" hidden></div>
 ${S.past.length?`<div class="card"><div class="h2">🫙 ${esc(t('past'))}</div>${S.past.map((p,i)=>`<div class="row st"><span>${esc(t('jarOf',{d:fmt(p.start,{month:'long',year:'numeric'})}))} · ${esc(pl('mom',p.notes.length))}</span><button class="lnk" style="margin:0" data-p="${i}">${esc(t('read'))}</button></div>`).join('')}</div>`:''}`;
+  $('#rt').onchange=e=>{if(e.target.value){S.remind=e.target.value;save()}};
+  $('#ics').onclick=exportIcs;
   $('#lg').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.lang=b.dataset.k;save();render()});
   $('#ex').onclick=exportJson;$('#im').onclick=()=>$('#fi').click();$('#fi').onchange=importJson;
   document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{readJar=S.past[+b.dataset.p];readMode='order';readIdx=0;readOrder=order(readJar);view='read';render()});
+}
+function exportIcs(){
+  const tm=(S.remind||'21:00').replace(':','')+'00',d0=today().replace(/-/g,''),end=(S.jar.openAt||OPEN).replace(/-/g,'');
+  const base=location.href.split('?')[0].split('#')[0].replace(/index\.html$/,'');
+  const esc2=x=>x.replace(/[\\;,]/g,'\\$&').replace(/\n/g,'\\n');
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Good Moments//EN','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:moments-evening-'+uid()+'@moments','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),
+   'DTSTART:'+d0+'T'+tm,'DURATION:PT10M','RRULE:FREQ=DAILY;UNTIL='+end+'T235900','SUMMARY:'+esc2(t('icsT')),'DESCRIPTION:'+esc2(t('icsD')+' '+base),'URL:'+base,
+   'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+esc2(t('icsT')),'TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='good-moments-reminder.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+  toast(t('remOk'));
 }
 function exportJson(){
   const blob=new Blob([JSON.stringify({app:'moments',v:1,data:S},null,1)],{type:'application/json'});
