@@ -372,18 +372,19 @@ function render(){
   renderNav();window.scrollTo(0,0);
 }
 let sdr={ev:'',d:''};
-function vSetupJar(){
-  const j=S.jar,tom=ymd(new Date(Date.now()+864e5));
+function setupCard(){
+  const tom=ymd(new Date(Date.now()+864e5));
   const pre=['🎂 День народження|🎂 День рождения|🎂 Birthday','🎄 Новий рік|🎄 Новый год|🎄 New Year','⛪ Різдво|⛪ Рождество|⛪ Christmas','🐣 Великдень|🐣 Пасха|🐣 Easter','💍 Річниця|💍 Годовщина|💍 Anniversary','✈️ Відпустка|✈️ Отпуск|✈️ Vacation'];
-  $('#app').innerHTML=`<h1>${esc(C().title||t('title'))}</h1><p class="sub">${esc(t('tag'))}</p>
-<div class="jarwrap" id="jar">${jarSVG(0)}</div>
-<div class="card"><div class="big" style="font-size:38px">🗓️🔒</div>
+  return `<div class="card" id="setupc"><div class="big" style="font-size:38px">🗓️🔒</div>
 <div class="h2" style="text-align:center;margin-top:8px">${esc(nm('Спершу — коли відкриємо банку?|Сначала — когда откроем банку?|First — when will the jar be opened?'))}</div>
 <p style="font-size:14px;color:var(--soft);margin:6px 0 10px">${esc(nm('Обери подію й дату. Банку можна буде розбити лише в цей день. Після підтвердження змінити дату вже не можна — щоб банка спокійно дозрівала до свого дня 💜|Выбери событие и дату. Банку можно будет разбить только в этот день. После подтверждения изменить дату уже нельзя — чтобы банка спокойно дозревала до своего дня 💜|Pick an event and a date. The jar can only be broken on that day. Once confirmed, the date can’t be changed — so the jar can quietly ripen until its day 💜'))}</p>
 <div class="seg wrap" id="pre">${pre.map(x=>`<button type="button" data-n="${esc(nm(x))}">${esc(nm(x))}</button>`).join('')}</div>
 <label class="l">${esc(nm('Назва події|Название события|Event name'))}</label><input type="text" id="evn" maxlength="40" value="${esc(sdr.ev)}" placeholder="${esc(nm('Наприклад, День народження|Например, День рождения|E.g. Birthday'))}">
 <label class="l">${esc(nm('Дата розбиття банки|Дата разбития банки|Jar-breaking date'))}</label><input type="date" id="evd" min="${tom}" value="${sdr.d}">
 <button class="btn" id="evok">${esc(nm('Зафіксувати 🔒|Зафиксировать 🔒|Lock it in 🔒'))}</button></div>`;
+}
+function bindSetup(){
+  const j=S.jar,tom=ymd(new Date(Date.now()+864e5));
   $('#pre').querySelectorAll('button').forEach(b=>b.onclick=()=>{sdr.ev=b.dataset.n.replace(/^\S+\s/,'');$('#evn').value=sdr.ev});
   $('#evn').oninput=e=>{sdr.ev=e.target.value};
   $('#evd').onchange=e=>{sdr.d=e.target.value};
@@ -392,12 +393,18 @@ function vSetupJar(){
     if(!ev){toast(nm('Вкажи назву події|Укажи название события|Enter an event name'));$('#evn').focus();return}
     if(!d||d<tom){toast(nm('Обери дату в майбутньому|Выбери дату в будущем|Pick a future date'));return}
     if(!confirm(nm('Зафіксувати «'+ev+'» на '+fmt(d)+'? Потім змінити дату буде неможливо.|Зафиксировать «'+ev+'» на '+fmt(d)+'? Потом изменить дату будет невозможно.|Lock “'+ev+'” on '+fmt(d)+'? You won’t be able to change the date afterwards.')))return;
-    j.openAt=d;j.ev=ev;j.start=today();save();sdr={ev:'',d:''};render();
+    j.openAt=d;j.ev=ev;if(!j.notes.length)j.start=today();save();sdr={ev:'',d:''};render();
   };
+}
+function vSetupJar(){
+  $('#app').innerHTML=`<h1>${esc(C().title||t('title'))}</h1><p class="sub">${esc(t('tag'))}</p>
+<div class="jarwrap" id="jar">${jarSVG(S.jar.notes.length)}</div>${setupCard()}`;
+  bindSetup();
   if(!S.seen)firstRun();
 }
 function vJar(){
   if(!S.jar.openAt)return vSetupJar();
+  if(!S.jar.ev&&!sdr.d&&!sdr.ev){sdr={ev:nm('День народження|День рождения|Birthday'),d:S.jar.openAt}}
   const j=S.jar,n=j.notes.length,td=today();
   const nowM=new Date().getHours()*60+new Date().getMinutes(),[rh,rm]=(S.remind||'21:00').split(':').map(Number);
   const wrote=j.notes.some(x=>ymd(new Date(x.ts))===td);
@@ -411,6 +418,7 @@ function vJar(){
 ${evening?`<div class="warn" style="background:#fff0f7;border-color:var(--pk2)">${esc(t('evenB'))}</div>`:''}
 ${stale?`<div class="warn">${esc(t('nudge'))}</div>`:''}
 ${n===0?`<div class="hush" style="margin-top:4px">${esc(t('empty'))}</div>`:''}
+${!j.ev?setupCard():''}
 <div class="card" id="comp">
   <div class="paper"><textarea id="tx" maxlength="600" placeholder="${esc(t('ph'))}">${esc(draft.text)}</textarea>${hasMedia()?`<button type="button" class="plus" id="plus" aria-label="+">＋</button><div class="pm" id="pm"><button type="button" id="mcam">${esc(nm('📸 Сфотографувати|📸 Сфотографировать|📸 Take a photo'))}</button><button type="button" id="mvc">${esc(nm('🎥 Зняти відео|🎥 Снять видео|🎥 Record a video'))}</button><button type="button" id="mph">${esc(nm('🖼️ Фото з галереї|🖼️ Фото из галереи|🖼️ Photo from gallery'))}</button><button type="button" id="mvd">${esc(nm('🎞️ Відео з галереї|🎞️ Видео из галереи|🎞️ Video from gallery'))}</button><button type="button" id="mrec">${esc(nm('🎤 Записати голос|🎤 Записать голос|🎤 Record voice'))}</button><button type="button" id="mau">${esc(nm('🎵 Додати аудіофайл|🎵 Добавить аудиофайл|🎵 Add an audio file'))}</button></div><input type="file" id="fph" accept="image/*" multiple hidden><input type="file" id="fcam" accept="image/*" capture="environment" hidden><input type="file" id="fvc" accept="video/*" capture="environment" hidden><input type="file" id="fau" accept="audio/*" hidden><input type="file" id="fvd" accept="video/*" hidden>`:''}</div>
   <div class="att" id="att"></div>
@@ -422,6 +430,7 @@ ${n===0?`<div class="hush" style="margin-top:4px">${esc(t('empty'))}</div>`:''}
   <button class="btn" id="send">${esc(t('send'))}</button>
 </div>
 ${locked()?`<div class="card" style="text-align:center"><div class="big" style="font-size:38px">🔒</div><p style="margin:8px 0 0;font-weight:700">${esc(j.ev?nm('Банка відкриється {d} — {e} 🔒|Банка откроется {d} — {e} 🔒|The jar opens on {d} — {e} 🔒').split('{d}').join(fmt(j.openAt)).split('{e}').join(j.ev):t('lockT',{d:fmt(j.openAt||OPEN)}))}</p></div>`:`<button class="btn glow" id="brk" style="${n>0?'':'display:none'}">${esc(t('breakBday'))}</button>`}`;
+  if(!j.ev)bindSetup();
   bindMedia();
   const tx=$('#tx');
   tx.oninput=()=>{draft.text=tx.value;$('#cc').textContent=t('chars',{n:tx.value.length,m:600})};
