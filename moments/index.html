@@ -381,13 +381,18 @@ function setupCard(){
 <div class="seg wrap" id="pre">${pre.map(x=>`<button type="button" data-n="${esc(nm(x))}">${esc(nm(x))}</button>`).join('')}</div>
 <label class="l">${esc(nm('Назва події|Название события|Event name'))}</label><input type="text" id="evn" maxlength="40" value="${esc(sdr.ev)}" placeholder="${esc(nm('Наприклад, День народження|Например, День рождения|E.g. Birthday'))}">
 <label class="l">${esc(nm('Дата розбиття банки|Дата разбития банки|Jar-breaking date'))}</label><input type="date" id="evd" min="${tom}" value="${sdr.d}">
-<button class="btn" id="evok">${esc(nm('Зафіксувати 🔒|Зафиксировать 🔒|Lock it in 🔒'))}</button></div>`;
+<button class="btn" id="evok">${esc(nm('Зафіксувати 🔒|Зафиксировать 🔒|Lock it in 🔒'))}</button>${S.jar.openAt&&!S.jar.ev?`<button type="button" class="lnk" id="newj">${esc(nm('Почати нову банку з нуля|Начать новую банку с нуля|Start a brand-new jar'))}</button>`:''}</div>`;
 }
 function bindSetup(){
   const j=S.jar,tom=ymd(new Date(Date.now()+864e5));
   $('#pre').querySelectorAll('button').forEach(b=>b.onclick=()=>{sdr.ev=b.dataset.n.replace(/^\S+\s/,'');$('#evn').value=sdr.ev});
   $('#evn').oninput=e=>{sdr.ev=e.target.value};
   $('#evd').onchange=e=>{sdr.d=e.target.value};
+  const nb=$('#newj');if(nb)nb.onclick=()=>{
+    if(!confirm(nm('Почати нову порожню банку? Поточна'+(j.notes.length?' (із записками)':'')+' залишиться в «Минулих банках».|Начать новую пустую банку? Текущая'+(j.notes.length?' (с записками)':'')+' останется в «Прошлых банках».|Start a new empty jar? The current one'+(j.notes.length?' (with its notes)':'')+' will stay in “Past jars”.')))return;
+    if(j.notes.length)S.past.unshift(j);
+    S.jar=newJar();save();sdr={ev:'',d:''};draft={text:'',d:'',e:STK[0]};render();
+  };
   $('#evok').onclick=()=>{
     const ev=sdr.ev.trim().replace(/\|/g,'/'),d=sdr.d;
     if(!ev){toast(nm('Вкажи назву події|Укажи название события|Enter an event name'));$('#evn').focus();return}
@@ -694,7 +699,7 @@ function vSet(){
   const L3=[['uk','Українська'],['ru','Русский'],['en','English']];
   $('#app').innerHTML=`<h1>${esc(t('set'))}</h1>
 <div class="card"><div class="h2">🌍 ${esc(t('lang'))}</div><div class="seg" id="lg">${L3.map(([k,v])=>`<button data-k="${k}" class="${S.lang===k?'on':''}">${v}</button>`).join('')}</div></div>
-<div class="card"><div class="h2">💗 ${esc(t('stats'))}</div>
+<div class="card"><div class="h2">💗 ${esc(t('stats'))} <span style="font-weight:400;font-size:12px;color:var(--soft)">v12</span></div>
 <div class="st"><span>${esc(t('started'))}</span><b>${esc(fmt(j.start))}</b></div>
 <div class="st"><span>${esc(t('cnt'))}</span><b>${n}</b></div>
 <div class="st"><span>${esc(t('opens'))}</span><b>${esc(j.openAt?fmt(j.openAt):'—')}</b></div>${j.ev?`<div class="st"><span>${esc(nm('Подія|Событие|Event'))}</span><b>${esc(j.ev)}</b></div>`:''}
