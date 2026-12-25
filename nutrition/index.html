@@ -56,6 +56,7 @@ input[type=number]:focus{outline:none;border-color:var(--o)}
 .meal{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
 .mh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
 .mh b{font-size:16px}.mh span{font-size:12px;color:var(--muted)}
+.nm small.st{display:block;font-size:12px;color:var(--o);font-weight:700;margin-top:1px}.g small.alt{display:block;font-size:11px;color:var(--muted);font-weight:400;text-align:right;margin-top:1px}
 .ing{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px dashed var(--line);font-size:15px}
 .ing:first-of-type{border-top:0}
 .ing .n{cursor:pointer;text-align:left;border:0;background:none;color:var(--text);font:inherit;padding:0}
@@ -135,6 +136,29 @@ const FOODS=[
 ['car','Морква|Морковь|Carrot','','V','M',.9,.2,9.6,.9]
 ].map(a=>({id:a[0],n:a[1],cats:a[2],role:a[3],meals:a[4],P:a[5],F:a[6],C:a[7],y:a[8],pc:a[9]||0,pn:a[10]||''}));
 const FB={};FOODS.forEach(f=>FB[f.id]=f);
+const STATE={
+chk:['відварена/запечена|отварная/запечённая|boiled/baked','сира|сырая|raw'],
+tur:['відварена/запечена|отварная/запечённая|boiled/baked','сира|сырая|raw'],
+bef:['відварена/смажена|отварная/жареная|boiled/fried','сира|сырая|raw'],
+prk:['запечена/смажена|запечённая/жареная|baked/fried','сира|сырая|raw'],
+cod:['запечена/відварена|запечённая/отварная|baked/boiled','сира|сырая|raw'],
+sal:['запечений/смажений|запечённый/жареный|baked/fried','сирий|сырой|raw'],
+shr:['відварені|отварные|boiled','сирі|сырые|raw'],
+oat:['звареними (каша)|сваренные (каша)|cooked (porridge)','сухі|сухие|dry'],
+buc:['зварена|сваренная|boiled','суха|сухая|dry'],
+ric:['зварений|варёный|boiled','сухий|сухой|dry'],
+pas:['зварені|сваренные|boiled','сухі|сухие|dry'],
+pot:['варена|варёная|boiled','сира|сырая|raw'],
+swp:['запечений/варений|запечённый/варёный|baked/boiled','сирий|сырой|raw'],
+blg:['зварений|сваренный|boiled','сухий|сухой|dry'],
+mil:['зварене|сваренное|boiled','сухе|сухое|dry'],
+qui:['зварена|сваренная|boiled','суха|сухая|dry'],
+len:['зварена|сваренная|boiled','суха|сухая|dry'],
+chp:['зварений|варёный|boiled','сухий|сухой|dry'],
+bro:['відварена/на парі|отварная/на пару|steamed/boiled','свіжа|свежая|fresh'],
+zuc:['тушкований|тушёный|cooked','свіжий|свежий|fresh'],
+cab:['тушкована|тушёная|cooked','свіжа|свежая|fresh'],
+car:['відварена|отварная|boiled','свіжа|свежая|fresh']};
 const CATS=[['poultry','🍗 Курка/індичка|🍗 Курица/индейка|🍗 Poultry'],['redmeat','🥩 Червоне м’ясо|🥩 Красное мясо|🥩 Red meat'],['fish','🐟 Риба|🐟 Рыба|🐟 Fish'],['seafood','🦐 Морепродукти|🦐 Морепродукты|🦐 Seafood'],['eggs','🥚 Яйця|🥚 Яйца|🥚 Eggs'],['dairy','🥛 Молочне|🥛 Молочное|🥛 Dairy'],['gluten','🌾 Глютен|🌾 Глютен|🌾 Gluten'],['nuts','🥜 Горіхи|🥜 Орехи|🥜 Nuts'],['legumes','🫘 Бобові/соя|🫘 Бобовые/соя|🫘 Legumes/soy']];
 const GROUPS=[['P','Білок|Белок|Protein'],['C','Вуглеводи|Углеводы|Carbs'],['F','Жири|Жиры|Fats'],['V','Овочі|Овощи|Vegetables']];
 
@@ -311,7 +335,9 @@ ${chips([[2,'2|2|2'],[3,'3|3|3'],[4,'4|4|4'],[5,'5|5|5'],[6,'6|6|6']],N,'meals')
       if(S.view==='cooked'&&f.y!==1)g=Math.round(g*f.y/5)*5;
       txt=`${g} ${nm('г|г|g')}`;
       if(x.n&&f.pc){const n=x.n;txt=`${n%1?n.toFixed(1):n} ${nm('шт|шт|pcs')} <i>(${Math.round(x.g)} ${nm('г|г|g')})</i>`}
-      h+=`<div class="ing"><button type="button" class="n" data-fn="swap" data-m="${i}" data-r="${x.r}">${esc(nm(f.n))}</button><span class="g">${txt}</span></div>`;
+      const sp=STATE[f.id],tag=sp?`<small class="st">${esc(nm(sp[S.view==='cooked'?0:1]))}</small>`:'';
+      let alt='';if(sp&&!(x.n&&f.pc)&&f.y!==1){const rawg=Math.round(x.g/5)*5,cg=Math.round(x.g*f.y/5)*5;alt=`<small class="alt">${S.view==='cooked'?esc(nm('сирого/сухого|сырого/сухого|raw/dry'))+': '+rawg:esc(nm('готового|готового|cooked'))+': '+cg} ${esc(nm('г|г|g'))}</small>`}
+      h+=`<div class="ing"><div class="nm"><button type="button" class="n" data-fn="swap" data-m="${i}" data-r="${x.r}">${esc(nm(f.n))}</button>${tag}</div><span class="g">${txt}${alt}</span></div>`;
     });
     h+=`<button type="button" class="again" data-fn="again" data-m="${i}">🔄 ${esc(nm('Інший варіант|Другой вариант|Another option'))}</button></div>`;
   });
