@@ -553,7 +553,7 @@ function findDishes(q,sc){
     const hay=norm(d[1].split('|').join(' ')+' '+d[2]),words=hay.split(/\s+/);let s=0;
     toks.forEach(t=>{if(hay.includes(t))s+=3;else if(t.length>=4&&words.some(w=>w.length>=4&&lev(t,w)<=1))s+=2;else if(t.length>=5&&words.some(w=>w.length>=5&&w.slice(0,5)===t.slice(0,5)))s+=1});
     return[d,s];
-  }).filter(x=>x[1]>=(sc?2:1)).sort((a,b)=>b[1]-a[1]).slice(0,6).map(x=>sc?x:x[0]);
+  }).filter(x=>x[1]>=(sc?2:1)).sort((a,b)=>b[1]-a[1]).slice(0,16).map(x=>sc?x:x[0]);
 }
 function dishItems(d,f){
   return d[3].map(([k,g])=>{let gg=g*f;gg=gg<10?Math.max(1,Math.round(gg)):Math.round(gg/5)*5;const I=ING[k];return{n:I[0],u:1,g:gg,P:I[1]*gg/100,F:I[2]*gg/100,C:I[3]*gg/100}});
