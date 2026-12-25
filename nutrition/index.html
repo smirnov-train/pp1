@@ -168,7 +168,7 @@ function calc(){
   const tdee=bmr*af;
   const adj=p.goal==='cut'?-p.pct/100:p.goal==='gain'?p.pct/100:0;
   let kcal=tdee*(1+adj),P,F,floor=false;
-  if(p.goal==='cut'){P=(male?2.2:2.0)*lbm;F=Math.max(.6*lbm,.6*w)}
+  if(p.goal==='cut'){P=(male?2.2:2.1)*lbm;F=male?Math.min(45,Math.max(40,.6*lbm)):Math.min(40,Math.max(30,.7*lbm))}
   else if(p.goal==='keep'){P=(male?2.0:1.8)*lbm;F=Math.max(.8*lbm,.6*w)}
   else{P=1.6*w;F=.7*w}
   const kmin=male?1500:1200;if(kcal<kmin){kcal=kmin;floor=true}
