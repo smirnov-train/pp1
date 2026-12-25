@@ -35,7 +35,7 @@ input[type=number]{width:100%;font:700 22px var(--font);padding:10px 14px;border
 input[type=number]:focus{outline:none;border-color:var(--o)}
 .figs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
 .fig{border:2px solid var(--line);border-radius:14px;padding:6px 2px 8px;background:transparent;color:var(--text);cursor:pointer;text-align:center}
-.fig svg{width:100%;height:150px;display:block}
+.fig img{width:100%;aspect-ratio:1/1.1;object-fit:cover;object-position:top;border-radius:10px;display:block}
 .fig b{display:block;font-size:15px;margin-top:2px}
 .fig.on{border-color:var(--o);background:var(--os)}
 .big{font-size:44px;font-weight:900;line-height:1;color:var(--o)}
@@ -138,25 +138,9 @@ const FB={};FOODS.forEach(f=>FB[f.id]=f);
 const CATS=[['poultry','🍗 Курка/індичка|🍗 Курица/индейка|🍗 Poultry'],['redmeat','🥩 Червоне м’ясо|🥩 Красное мясо|🥩 Red meat'],['fish','🐟 Риба|🐟 Рыба|🐟 Fish'],['seafood','🦐 Морепродукти|🦐 Морепродукты|🦐 Seafood'],['eggs','🥚 Яйця|🥚 Яйца|🥚 Eggs'],['dairy','🥛 Молочне|🥛 Молочное|🥛 Dairy'],['gluten','🌾 Глютен|🌾 Глютен|🌾 Gluten'],['nuts','🥜 Горіхи|🥜 Орехи|🥜 Nuts'],['legumes','🫘 Бобові/соя|🫘 Бобовые/соя|🫘 Legumes/soy']];
 const GROUPS=[['P','Білок|Белок|Protein'],['C','Вуглеводи|Углеводы|Carbs'],['F','Жири|Жиры|Fats'],['V','Овочі|Овощи|Vegetables']];
 
-/* ---------- body silhouettes ---------- */
-const BF={m:[10,15,20,25,30,35],f:[18,22,26,30,35,40]};
-function body(sex,bf){
-  const m=sex==='m',f=Math.max(0,Math.min(1,m?(bf-10)/25:(bf-18)/22));
-  const sh=m?19+f*3:15.5+f*2.5, ch=m?16+f*6:14+f*5, wa=m?11+f*16:10+f*14, hi=m?14+f*9:17+f*8, aw=m?5+f*3.2:3.8+f*3.2;
-  const X=(d)=>(50+d).toFixed(1),M=(d)=>(50-d).toFixed(1);
-  const th=(hi-1)/2;
-  const torso=`M${M(sh)},46 C${M(sh)},40 ${M(sh-4)},38 ${M(sh-9)},38 L${X(sh-9)},38 C${X(sh-4)},38 ${X(sh)},40 ${X(sh)},46 C${X(ch+1)},52 ${X(ch)},58 ${X(ch)},62 C${X(ch)},72 ${X(wa)},74 ${X(wa)},84 C${X(wa)},94 ${X(hi)},96 ${X(hi)},108 L${M(hi)},108 C${M(hi)},96 ${M(wa)},94 ${M(wa)},84 C${M(wa)},74 ${M(ch)},72 ${M(ch)},62 C${M(ch)},58 ${M(ch+1)},52 ${M(sh)},46Z`;
-  const leg=s=>{const cx=50+s*(th+1);const a=(v)=>(cx+v).toFixed(1);return `M${a(-th)},106 C${a(-th-1)},125 ${a(-th*.7)},140 ${a(-th*.55)},152 C${a(-th*.6)},165 ${a(-th*.5)},178 ${a(-th*.35)},196 L${a(th*.35)},196 C${a(th*.5)},178 ${a(th*.6)},165 ${a(th*.55)},152 C${a(th*.7)},140 ${a(th+1)},125 ${a(th)},106Z`};
-  const arm=s=>{const sx=50+s*(sh-2.5),ex=50+s*(sh+3.5),wx=50+s*(sh+4.5);return `<path d="M${sx},46 Q${ex},60 ${ex},80" stroke-width="${(aw*2).toFixed(1)}"/><path d="M${ex},80 Q${wx},92 ${wx},106" stroke-width="${(aw*1.6).toFixed(1)}"/>`};
-  let det='';
-  if(f<.2)det+=m?`<g stroke="rgba(0,0,0,.22)" stroke-width=".9" fill="none"><path d="M50,60 V90"/><path d="M44,70 H56 M44.5,78 H55.5 M45,86 H55"/></g>`:'';
-  if(f>.45)det+=`<ellipse cx="50" cy="${m?86:88}" rx="${(wa*.7).toFixed(1)}" ry="${(7+f*5).toFixed(1)}" fill="rgba(255,255,255,.16)"/>`;
-  const sw=hi+1.5;
-  return `<svg viewBox="0 0 100 205" aria-hidden="true"><g fill="var(--body)" stroke="var(--body)" stroke-linecap="round" stroke-linejoin="round">
-<circle cx="50" cy="21" r="9.5" stroke="none"/><rect x="45.5" y="28" width="9" height="12" stroke="none"/>
-${arm(-1)}${arm(1)}<path d="${leg(-1)}" stroke="none"/><path d="${leg(1)}" stroke="none"/><path d="${torso}" stroke="none"/></g>${det}
-<path d="M${M(hi+.5)},92 H${X(hi+.5)} L${X(hi+1)},120 L${X(1)},120 L50,114 L${M(1)},120 L${M(hi+1)},120Z" fill="var(--shorts)"/></svg>`;
-}
+/* ---------- body-fat photos ---------- */
+const BF={m:[[3,'1–4'],[6,'5–7'],[9,'8–10'],[12,'11–12'],[14,'13–15'],[18,'16–19'],[22,'20–24'],[28,'25–30'],[38,'35–40']],f:[[50,'50'],[45,'45'],[40,'40'],[35,'35'],[30,'30'],[25,'25'],[21,'20–22'],[16,'15–17'],[11,'10–12']]};
+function body(sex,i){return `<img src="img/${sex}${i}.jpg" alt="" loading="lazy">`}
 
 /* ---------- calculation ---------- */
 function calc(){
@@ -173,8 +157,10 @@ function calc(){
   else{P=1.6*w;F=.7*w}
   const kmin=male?1500:1200;if(kcal<kmin){kcal=kmin;floor=true}
   let C=(kcal-4*P-9*F)/4;
+  if(p.goal==='cut'){const k=3.3+.12*Math.min(p.sess,6)+.15*(p.steps-1);const cap=Math.round(k*lbm);if(C>cap){C=cap;kcal=4*P+9*F+4*C}}
+  else if(p.goal==='gain'){const fl=Math.min(400,5*w);if(C<fl){C=fl;kcal=4*P+9*F+4*C}}
   if(C<100){C=100;kcal=4*P+9*F+4*C;floor=true}
-  return{w,lbm,fatKg:w-lbm,tdee,kcal,P,F,C,floor};
+  return{w,lbm,fatKg:w-lbm,tdee,kcal,P,F,C,floor,real:kcal/tdee-1};
 }
 
 /* ---------- plan generation ---------- */
@@ -261,7 +247,7 @@ ${chips([['m','Чоловік|Мужчина|Male'],['f','Жінка|Женщи�
   if(p.sex){
     h+=`<div class="card"><h2>${esc(nm('2. Яке тіло найбільше схоже на твоє?|2. Какое тело больше всего похоже на твоё?|2. Which body looks most like yours?'))}</h2>
 <div class="hint">${esc(nm('Це лише приблизна оцінка відсотка жиру. Не впевнений(а) — обери найближче.|Это лишь приблизительная оценка процента жира. Не уверен(а) — выбери ближайшее.|This is only a rough estimate of body fat. Not sure? Pick the closest.'))}</div>
-<div class="figs">${BF[p.sex].map(v=>`<button type="button" class="fig ${p.bf===v?'on':''}" data-fn="bf" data-v="${v}">${body(p.sex,v)}<b>≈ ${v}%</b></button>`).join('')}</div>`;
+<div class="figs">${BF[p.sex].map((v,i)=>`<button type="button" class="fig ${p.bf===v[0]?'on':''}" data-fn="bf" data-v="${v[0]}">${body(p.sex,i)}<b>${v[1]}%</b></button>`).join('')}</div>`;
     const w=parseFloat(String(p.w).replace(',','.'));
     if(p.bf&&w>=30){const lbm=w*(1-p.bf/100);h+=`<div class="note" style="font-size:15px;color:var(--text)">${esc(fill(nm('Приблизна суха маса тіла: <b>{l} кг</b>. Жир ≈ {b}% (≈ {k} кг). Це оцінка за картинкою, а не вимірювання.|Приблизная сухая масса тела: <b>{l} кг</b>. Жир ≈ {b}% (≈ {k} кг). Это оценка по картинке, а не измерение.|Estimated lean body mass: <b>{l} kg</b>. Fat ≈ {b}% (≈ {k} kg). A rough visual estimate, not a measurement.'),{l:lbm.toFixed(1),b:p.bf,k:(w-lbm).toFixed(1)})).replace(/&lt;b&gt;/g,'<b>').replace(/&lt;\/b&gt;/g,'</b>')}</div>`}
     h+='</div>';
@@ -283,7 +269,7 @@ ${chips([['cut','Дефіцит калорій (схуднення)|Дефици
     h+=`<div class="card"><h2>${esc(nm('Твоя норма на день|Твоя норма на день|Your daily target'))}</h2>
 <div class="big">${Math.round(c.kcal)} <small>${esc(nm('ккал|ккал|kcal'))}</small></div>
 <div class="macros"><div class="mc"><b>${Math.round(c.P)} ${esc(nm('г|г|g'))}</b><span>${esc(nm('Білки|Белки|Protein'))}</span></div><div class="mc"><b>${Math.round(c.F)} ${esc(nm('г|г|g'))}</b><span>${esc(nm('Жири|Жиры|Fat'))}</span></div><div class="mc"><b>${Math.round(c.C)} ${esc(nm('г|г|g'))}</b><span>${esc(nm('Вуглеводи|Углеводы|Carbs'))}</span></div></div>
-<div class="note">${esc(fill(nm('Орієнтовна витрата енергії: {n} ккал/день.|Ориентировочный расход энергии: {n} ккал/день.|Estimated energy expenditure: {n} kcal/day.'),{n:Math.round(c.tdee)}))} ${esc(tip)}</div>
+<div class="note">${esc(fill(nm('Орієнтовна витрата енергії: {n} ккал/день.|Ориентировочный расход энергии: {n} ккал/день.|Estimated energy expenditure: {n} kcal/day.'),{n:Math.round(c.tdee)}))} ${p.goal!=='keep'?esc(fill(nm('Фактично {d}% від витрат.|Фактически {d}% от расхода.|Effective {d}% vs expenditure.'),{d:(c.real>0?'+':'')+Math.round(c.real*100)})):''} ${esc(tip)}</div>
 ${c.floor?`<div class="warn">${esc(nm('Калорії підняті до мінімально безпечного рівня.|Калории подняты до минимально безопасного уровня.|Calories were raised to a minimum safe level.'))}</div>`:''}</div>`;
     h+=planHTML(c);
   }
