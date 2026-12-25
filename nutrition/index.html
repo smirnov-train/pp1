@@ -152,9 +152,10 @@ function calc(){
   const tdee=bmr*af;
   const adj=p.goal==='cut'?-p.pct/100:p.goal==='gain'?p.pct/100:0;
   let kcal=tdee*(1+adj),P,F,floor=false;
-  if(p.goal==='cut'){P=(male?2.2:2.1)*lbm;F=male?Math.min(45,Math.max(40,.6*lbm)):Math.min(40,Math.max(30,.7*lbm))}
-  else if(p.goal==='keep'){P=(male?2.0:1.8)*lbm;F=Math.max(.8*lbm,.6*w)}
-  else{P=1.6*w;F=.7*w}
+  const big=male?lbm>=75:lbm>=65;F=big?40:35; // fat is fixed for every goal; only size matters
+  if(p.goal==='cut')P=(male?2.2:2.1)*lbm;
+  else if(p.goal==='keep')P=(male?2.0:1.8)*lbm;
+  else P=1.6*w;
   const kmin=male?1500:1200;if(kcal<kmin){kcal=kmin;floor=true}
   let C=(kcal-4*P-9*F)/4;
   if(p.goal==='cut'){const k=3.3+.12*Math.min(p.sess,6)+.15*(p.steps-1);const cap=Math.round(k*lbm);if(C>cap){C=cap;kcal=4*P+9*F+4*C}}
