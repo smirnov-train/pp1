@@ -176,7 +176,7 @@ function calc(){
   const tdee=bmr*af;
   const adj=p.goal==='cut'?-p.pct/100:p.goal==='gain'?p.pct/100:0;
   let kcal=tdee*(1+adj),P,F,floor=false;
-  const big=male?lbm>=75:lbm>=65;F=big?40:35; // fat is fixed for every goal; only size matters
+  F=male?(lbm>=75?40:35):(lbm>50?35:30); // fat is fixed for every goal; only size matters
   if(p.goal==='cut')P=(male?2.2:2.1)*lbm;
   else if(p.goal==='keep')P=(male?2.0:1.8)*lbm;
   else P=1.6*w;
