@@ -66,6 +66,7 @@ input[type=number]:focus{outline:none;border-color:var(--o)}
 .sh-box h2{font-size:18px;margin:0 28px 8px 0}.sh-x{position:absolute;right:12px;top:12px;border:0;background:var(--os);color:var(--o);width:32px;height:32px;border-radius:50%;font-size:16px;cursor:pointer}
 .prev{margin:12px 0 2px;font-weight:800;font-size:15px}.cam{width:100%;border-radius:14px;background:#000;max-height:260px}.lab{width:100%;max-height:200px;object-fit:contain;border-radius:12px;margin-bottom:8px}
 .res{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;border:2px solid var(--line);background:transparent;color:var(--text);border-radius:14px;padding:12px;margin-top:8px;font:15px var(--font);cursor:pointer}.res span{color:var(--muted);white-space:nowrap}
+.found{background:var(--os);border-radius:12px;padding:10px 12px;font-size:14px}.found span{color:var(--muted);font-size:13px}.linkb{display:block;border:0;background:none;color:var(--o);font:700 13px var(--font);margin:10px 0 0;padding:4px 0;cursor:pointer;text-align:left}
 .fixedm{border-color:var(--ok)!important}.n2{font-size:15px}
 .ing{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px dashed var(--line);font-size:15px}
 .ing:first-of-type{border-top:0}
@@ -420,39 +421,55 @@ function sheet(html){
   el.style.display='block';
   el.innerHTML=`<div class="sh-bg" data-sh="close"></div><div class="sh-box"><button type="button" class="sh-x" data-sh="close">✕</button>${html}</div>`;
   el.querySelectorAll('[data-sh]').forEach(b=>b.onclick=()=>shAct(b));
-  el.querySelectorAll('input[data-f]').forEach(i=>i.oninput=()=>{SH.f[i.dataset.f]=i.value;updPrev();if(i.dataset.f==='n'){const e=$('#sug');if(e){e.innerHTML=sugHTML(i.value);e.querySelectorAll('[data-sh]').forEach(b=>b.onclick=()=>shAct(b))}}});
+  el.querySelectorAll('input[data-f]').forEach(i=>i.oninput=()=>{SH.f[i.dataset.f]=i.value;if(i.dataset.f==='n')SH.f.m=null;updMatch()});
 }
 function mealChips(sel,fn){
   const N=S.meals,pl=ensurePlan(N,calc()),ov=dayOv();
   return `<div class="seg">`+pl.map((m,i)=>`<button type="button" data-sh="${fn}" data-v="${i}" class="${sel===i?'on':''}">${ov[i]?'✅ ':''}${esc(mealName(N,i,m.type))}</button>`).join('')+'</div>';
 }
+const nG=x=>parseFloat(String(x).replace(',','.'))||0;
+function per100(id){const d=DISHES.find(x=>x[0]===id),it=dishItems(d,1),t=dishTot(it),G=it.reduce((q,x)=>q+x.g,0)||100;return{P:t.P/G*100,F:t.F/G*100,C:t.C/G*100,G,d}}
+function nameGrams(n){const m=String(n).match(/(\d{1,4}(?:[.,]\d+)?)\s*(?:г|гр|грам\w*|g|gr)\b/i);return m?nG(m[1]):0}
+function cleanName(n){return String(n).replace(/\d{1,4}(?:[.,]\d+)?\s*(?:г|гр|грам\w*|g|gr)\b/ig,' ').trim()}
+function matches(n){const q=cleanName(n);return q.length>=3?findDishes(q,true).map(x=>x[0]):[]}
+function fGrams(f){const g=nG(f.g)||nameGrams(f.n);return g}
 function fTot(f){
-  const g=f.basis==='100'?(parseFloat(String(f.g).replace(',','.'))||0)/100:1,n=x=>(parseFloat(String(x).replace(',','.'))||0)*g;
+  if(f.mode==='auto'){if(!f.m)return{P:0,F:0,C:0};const p=per100(f.m),g=fGrams(f)||p.G;return{P:p.P*g/100,F:p.F*g/100,C:p.C*g/100}}
+  const g=f.basis==='100'?fGrams(f)/100:1,n=x=>nG(x)*g;
   return{P:n(f.P),F:n(f.F),C:n(f.C)};
 }
 function updPrev(){const el=$('#prev');if(!el||!SH||!SH.f)return;const t=fTot(SH.f);el.textContent=`${Math.round(kc(t.P,t.F,t.C))} ${nm('ккал|ккал|kcal')} · ${nm('Б|Б|P')} ${r1(t.P)} · ${nm('Ж|Ж|F')} ${r1(t.F)} · ${nm('В|У|C')} ${r1(t.C)}`}
-function sugHTML(n){
-  const r=n&&String(n).trim().length>=3?findDishes(n).slice(0,4):[];
-  if(!r.length)return `<div class="hint" style="margin-top:6px">${esc(nm('Не знаєш цифр? Почни вводити назву — підкажу з каталогу. Або впиши Б/Ж/В з упаковки.|Не знаешь цифры? Начни вводить название — подскажу из каталога. Или впиши Б/Ж/У с упаковки.|Do not know the numbers? Start typing a name for catalog hints, or enter P/F/C from the pack.'))}</div>`;
-  return `<div class="hint" style="margin-top:6px">${esc(nm('Підставити значення з каталогу:|Подставить значения из каталога:|Fill in from the catalog:'))}</div><div class="chips">`+r.map(d=>`<button type="button" class="chip" data-sh="usedish" data-v="${d[0]}">${esc(nm(d[1]))}</button>`).join('')+'</div>';
+function matchHTML(f){
+  if(f.mode!=='auto')return '';
+  const r=matches(f.n);
+  if(!f.n||String(f.n).trim().length<3)return `<div class="hint">${esc(nm('Напиши, що з’їв(ла), і вкажи вагу — калорії та БЖВ порахую сам.|Напиши, что съел(а), и укажи вес — калории и БЖУ посчитаю сам.|Type what you ate and the weight — I will work out the calories and macros.'))}</div>`;
+  if(!r.length)return `<div class="warn">${esc(nm('Не знаю такого продукту. Натисни «Ввести Б/Ж/В самому» і впиши цифри з упаковки.|Не знаю такого продукта. Нажми «Ввести Б/Ж/У самому» и впиши цифры с упаковки.|Unknown product. Tap “Enter P/F/C myself” and type the numbers from the pack.'))}</div>`;
+  if(!f.m||!r.some(d=>d[0]===f.m))f.m=r[0][0];
+  const p=per100(f.m);
+  let h=`<div class="found"><b>${esc(nm('Знайдено|Найдено|Found'))}:</b> ${esc(nm(p.d[1]))}<br><span>${esc(nm('на 100 г|на 100 г|per 100 g'))}: ${Math.round(kc(p.P,p.F,p.C))} ${esc(nm('ккал|ккал|kcal'))} · ${nm('Б|Б|P')} ${r1(p.P)} · ${nm('Ж|Ж|F')} ${r1(p.F)} · ${nm('В|У|C')} ${r1(p.C)}</span></div>`;
+  if(r.length>1)h+=`<div class="hint" style="margin-top:6px">${esc(nm('Не те? Обери інше:|Не то? Выбери другое:|Not it? Pick another:'))}</div><div class="chips">`+r.filter(d=>d[0]!==f.m).slice(0,3).map(d=>`<button type="button" class="chip" data-sh="usedish" data-v="${d[0]}">${esc(nm(d[1]))}</button>`).join('')+'</div>';
+  return h;
 }
+function updMatch(){const f=SH&&SH.f;if(!f)return;const e=$('#sug');if(e){e.innerHTML=matchHTML(f);e.querySelectorAll('[data-sh]').forEach(b=>b.onclick=()=>shAct(b))}const g=$('#gin');if(g&&f.mode==='auto'&&f.m){const p=per100(f.m);g.placeholder=nameGrams(f.n)||p.G}updPrev()}
 function formSheet(){
   const f=SH.f;
   let h=`<h2>${esc(nm('Що ти з’їв(ла)?|Что ты съел(а)?|What did you eat?'))}</h2>`;
   if(f.img)h+=`<img class="lab" src="${f.img}" alt="">`;
   if(f.note)h+=`<div class="warn">${esc(f.note)}</div>`;
-  h+=`<label class="l">${esc(nm('Назва|Название|Name'))}</label><input type="text" class="inp" data-f="n" value="${esc(f.n)}">
-<div id="sug">${sugHTML(f.n)}</div>
-<label class="l">${esc(nm('Значення вказані|Значения указаны|Values are given'))}</label>
+  h+=`<label class="l">${esc(nm('Назва|Название|Name'))}</label><input type="text" class="inp" data-f="n" value="${esc(f.n)}" placeholder="${esc(nm('напр. булочка з вишнею|напр. булочка с вишней|e.g. cherry bun'))}">`;
+  if(f.mode==='custom'){
+    h+=`<label class="l">${esc(nm('Значення вказані|Значения указаны|Values are given'))}</label>
 <div class="seg"><button type="button" data-sh="basis" data-v="portion" class="${f.basis==='portion'?'on':''}">${esc(nm('на всю порцію|на всю порцию|per portion'))}</button><button type="button" data-sh="basis" data-v="100" class="${f.basis==='100'?'on':''}">${esc(nm('на 100 г|на 100 г|per 100 g'))}</button></div>`;
-  if(f.basis==='100')h+=`<label class="l">${esc(nm('Скільки грамів з’їв(ла)|Сколько граммов съел(а)|Grams eaten'))}</label><input type="number" class="inp" data-f="g" inputmode="decimal" value="${esc(f.g)}">`;
-  h+=`<div class="trio3"><div><label class="l">${esc(nm('Білки, г|Белки, г|Protein, g'))}</label><input type="number" class="inp" data-f="P" inputmode="decimal" value="${esc(f.P)}"></div><div><label class="l">${esc(nm('Жири, г|Жиры, г|Fat, g'))}</label><input type="number" class="inp" data-f="F" inputmode="decimal" value="${esc(f.F)}"></div><div><label class="l">${esc(nm('Вуглеводи, г|Углеводы, г|Carbs, g'))}</label><input type="number" class="inp" data-f="C" inputmode="decimal" value="${esc(f.C)}"></div></div>
-<div class="prev" id="prev"></div>
+  }
+  if(f.mode==='auto'||f.basis==='100')h+=`<label class="l">${esc(nm('Скільки грамів з’їв(ла)|Сколько граммов съел(а)|Grams eaten'))}</label><input type="number" class="inp" id="gin" data-f="g" inputmode="decimal" value="${esc(f.g)}">`;
+  if(f.mode==='auto')h+=`<div id="sug" style="margin-top:8px">${matchHTML(f)}</div><button type="button" class="linkb" data-sh="tocustom">${esc(nm('Ввести Б/Ж/В самому (з упаковки)|Ввести Б/Ж/У самому (с упаковки)|Enter P/F/C myself (from the pack)'))}</button>`;
+  else h+=`<div class="trio3"><div><label class="l">${esc(nm('Білки, г|Белки, г|Protein, g'))}</label><input type="number" class="inp" data-f="P" inputmode="decimal" value="${esc(f.P)}"></div><div><label class="l">${esc(nm('Жири, г|Жиры, г|Fat, g'))}</label><input type="number" class="inp" data-f="F" inputmode="decimal" value="${esc(f.F)}"></div><div><label class="l">${esc(nm('Вуглеводи, г|Углеводы, г|Carbs, g'))}</label><input type="number" class="inp" data-f="C" inputmode="decimal" value="${esc(f.C)}"></div></div><button type="button" class="linkb" data-sh="toauto">${esc(nm('← Порахувати автоматично за назвою|← Посчитать автоматически по названию|← Calculate automatically from the name'))}</button>`;
+  h+=`<div class="prev" id="prev"></div>
 <label class="l">${esc(nm('Замість якого прийому?|Вместо какого приёма?|Instead of which meal?'))}</label>${mealChips(f.meal,'fmeal')}
 <button type="button" class="btn2 go full" data-sh="saveform">${esc(nm('Підтвердити|Подтвердить|Confirm'))}</button>`;
-  sheet(h);updPrev();
+  sheet(h);updPrev();updMatch();
 }
-function openForm(o){SH={type:'form',f:Object.assign({n:Q.a||'',basis:'portion',g:'100',P:'',F:'',C:'',meal:null,img:'',note:''},o||{})};formSheet()}
+function openForm(o){o=o||{};SH={type:'form',f:Object.assign({n:Q.a||'',mode:o.P!=null||o.basis?'custom':'auto',m:null,basis:'portion',g:'',P:'',F:'',C:'',meal:null,img:'',note:''},o)};formSheet()}
 /* barcode */
 async function offLookup(code){
   const u=`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(code)}.json?fields=product_name,product_name_uk,product_name_ru,nutriments,serving_quantity`;
@@ -530,13 +547,13 @@ function photoSheet(){
 /* dish search + sheet */
 const norm=s=>String(s).toLowerCase().replace(/ё/g,'е').replace(/[’'`ʼ]/g,'').replace(/[^a-zа-яіїєґ0-9\s]/g,' ');
 function lev(a,b){const m=a.length,n=b.length;if(Math.abs(m-n)>2)return 9;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
-function findDishes(q){
+function findDishes(q,sc){
   const toks=norm(q).split(/\s+/).filter(t=>t.length>=3);if(!toks.length)return[];
   return DISHES.map(d=>{
     const hay=norm(d[1].split('|').join(' ')+' '+d[2]),words=hay.split(/\s+/);let s=0;
     toks.forEach(t=>{if(hay.includes(t))s+=3;else if(t.length>=4&&words.some(w=>w.length>=4&&lev(t,w)<=1))s+=2;else if(t.length>=5&&words.some(w=>w.length>=5&&w.slice(0,5)===t.slice(0,5)))s+=1});
     return[d,s];
-  }).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,6).map(x=>x[0]);
+  }).filter(x=>x[1]>=(sc?2:1)).sort((a,b)=>b[1]-a[1]).slice(0,6).map(x=>sc?x:x[0]);
 }
 function dishItems(d,f){
   return d[3].map(([k,g])=>{let gg=g*f;gg=gg<10?Math.max(1,Math.round(gg)):Math.round(gg/5)*5;const I=ING[k];return{n:I[0],u:1,g:gg,P:I[1]*gg/100,F:I[2]*gg/100,C:I[3]*gg/100}});
@@ -562,17 +579,14 @@ function shAct(b){
   if(a==='bgo')return doCode(($('#bnum')||{}).value||'');
   if(a==='saveform'){
     const f=SH.f,t=fTot(f);
-    if(f.meal==null||!(t.P+t.F+t.C>0)){const w=$('#prev');if(w)w.textContent=nm('Вкажи Б/Ж/В і обери прийом їжі.|Укажи Б/Ж/У и выбери приём пищи.|Enter P/F/C and pick a meal.');return}
-    dayOv()[f.meal]={P:t.P,F:t.F,C:t.C,k:kc(t.P,t.F,t.C),items:[{n:f.n||nm('Їжа|Еда|Food'),g:f.basis==='100'?Math.round(parseFloat(String(f.g).replace(',','.'))||0):0}]};
+    if(f.meal==null||!(t.P+t.F+t.C>0)){const w=$('#prev');if(w)w.textContent=f.meal==null&&t.P+t.F+t.C>0?nm('Обери, замість якого прийому.|Выбери, вместо какого приёма.|Pick which meal it replaces.'):nm('Не вистачає даних: назва продукту або Б/Ж/В.|Не хватает данных: название продукта или Б/Ж/У.|Missing data: a product name or P/F/C.');return}
+    const gg=f.mode==='auto'?(fGrams(f)||(f.m?per100(f.m).G:0)):(f.basis==='100'?fGrams(f):0);
+    dayOv()[f.meal]={P:t.P,F:t.F,C:t.C,k:kc(t.P,t.F,t.C),items:[{n:cleanName(f.n)||f.n||nm('Їжа|Еда|Food'),g:Math.round(gg)}]};
     Q.a='';sheet(null);save();return render();
   }
-  if(a==='usedish'){
-    const d=DISHES.find(x=>x[0]===v),it=dishItems(d,1),t=dishTot(it),G=it.reduce((q,x)=>q+x.g,0)||100,f=SH.f;
-    const mg=String(f.n).match(/(\d{2,4})\s*(?:г|гр|g)\b/i);
-    f.basis='100';f.P=String(r1(t.P/G*100));f.F=String(r1(t.F/G*100));f.C=String(r1(t.C/G*100));f.g=String(mg?+mg[1]:G);
-    f.note=nm('Значення взято з каталогу (орієнтовно). Поправ грами й цифри, якщо в тебе інший продукт.|Значения взяты из каталога (ориентировочно). Поправь граммы и цифры, если у тебя другой продукт.|Values from the catalog (approximate). Adjust grams and numbers if your product differs.');
-    return formSheet();
-  }
+  if(a==='usedish'){SH.f.m=v;return formSheet()}
+  if(a==='tocustom'){const f=SH.f;if(f.m){const p=per100(f.m);f.P=String(r1(p.P));f.F=String(r1(p.F));f.C=String(r1(p.C));f.basis='100';if(!f.g)f.g=String(nameGrams(f.n)||p.G)}f.mode='custom';return formSheet()}
+  if(a==='toauto'){SH.f.mode='auto';return formSheet()}
   if(a==='dish'){const d=DISHES.find(x=>x[0]===v);SH={type:'dish',d,f:1,meal:null};return dishSheet()}
   if(a==='dmeal'){SH.meal=+v;const t=dishTot(dishItems(SH.d,1)),k=kc(t.P,t.F,t.C),tk=mealTargetK(SH.meal);SH.f=Math.round(Math.max(.4,Math.min(1.6,tk/k))*10)/10;return dishSheet()}
   if(a==='pm'){SH.f=Math.max(.3,Math.round((SH.f-.1)*10)/10);return dishSheet()}
