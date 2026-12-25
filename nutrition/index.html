@@ -420,7 +420,7 @@ function sheet(html){
   el.style.display='block';
   el.innerHTML=`<div class="sh-bg" data-sh="close"></div><div class="sh-box"><button type="button" class="sh-x" data-sh="close">✕</button>${html}</div>`;
   el.querySelectorAll('[data-sh]').forEach(b=>b.onclick=()=>shAct(b));
-  el.querySelectorAll('input[data-f]').forEach(i=>i.oninput=()=>{SH.f[i.dataset.f]=i.value;updPrev()});
+  el.querySelectorAll('input[data-f]').forEach(i=>i.oninput=()=>{SH.f[i.dataset.f]=i.value;updPrev();if(i.dataset.f==='n'){const e=$('#sug');if(e){e.innerHTML=sugHTML(i.value);e.querySelectorAll('[data-sh]').forEach(b=>b.onclick=()=>shAct(b))}}});
 }
 function mealChips(sel,fn){
   const N=S.meals,pl=ensurePlan(N,calc()),ov=dayOv();
@@ -431,12 +431,18 @@ function fTot(f){
   return{P:n(f.P),F:n(f.F),C:n(f.C)};
 }
 function updPrev(){const el=$('#prev');if(!el||!SH||!SH.f)return;const t=fTot(SH.f);el.textContent=`${Math.round(kc(t.P,t.F,t.C))} ${nm('ккал|ккал|kcal')} · ${nm('Б|Б|P')} ${r1(t.P)} · ${nm('Ж|Ж|F')} ${r1(t.F)} · ${nm('В|У|C')} ${r1(t.C)}`}
+function sugHTML(n){
+  const r=n&&String(n).trim().length>=3?findDishes(n).slice(0,4):[];
+  if(!r.length)return `<div class="hint" style="margin-top:6px">${esc(nm('Не знаєш цифр? Почни вводити назву — підкажу з каталогу. Або впиши Б/Ж/В з упаковки.|Не знаешь цифры? Начни вводить название — подскажу из каталога. Или впиши Б/Ж/У с упаковки.|Do not know the numbers? Start typing a name for catalog hints, or enter P/F/C from the pack.'))}</div>`;
+  return `<div class="hint" style="margin-top:6px">${esc(nm('Підставити значення з каталогу:|Подставить значения из каталога:|Fill in from the catalog:'))}</div><div class="chips">`+r.map(d=>`<button type="button" class="chip" data-sh="usedish" data-v="${d[0]}">${esc(nm(d[1]))}</button>`).join('')+'</div>';
+}
 function formSheet(){
   const f=SH.f;
   let h=`<h2>${esc(nm('Що ти з’їв(ла)?|Что ты съел(а)?|What did you eat?'))}</h2>`;
   if(f.img)h+=`<img class="lab" src="${f.img}" alt="">`;
   if(f.note)h+=`<div class="warn">${esc(f.note)}</div>`;
   h+=`<label class="l">${esc(nm('Назва|Название|Name'))}</label><input type="text" class="inp" data-f="n" value="${esc(f.n)}">
+<div id="sug">${sugHTML(f.n)}</div>
 <label class="l">${esc(nm('Значення вказані|Значения указаны|Values are given'))}</label>
 <div class="seg"><button type="button" data-sh="basis" data-v="portion" class="${f.basis==='portion'?'on':''}">${esc(nm('на всю порцію|на всю порцию|per portion'))}</button><button type="button" data-sh="basis" data-v="100" class="${f.basis==='100'?'on':''}">${esc(nm('на 100 г|на 100 г|per 100 g'))}</button></div>`;
   if(f.basis==='100')h+=`<label class="l">${esc(nm('Скільки грамів з’їв(ла)|Сколько граммов съел(а)|Grams eaten'))}</label><input type="number" class="inp" data-f="g" inputmode="decimal" value="${esc(f.g)}">`;
@@ -559,6 +565,13 @@ function shAct(b){
     if(f.meal==null||!(t.P+t.F+t.C>0)){const w=$('#prev');if(w)w.textContent=nm('Вкажи Б/Ж/В і обери прийом їжі.|Укажи Б/Ж/У и выбери приём пищи.|Enter P/F/C and pick a meal.');return}
     dayOv()[f.meal]={P:t.P,F:t.F,C:t.C,k:kc(t.P,t.F,t.C),items:[{n:f.n||nm('Їжа|Еда|Food'),g:f.basis==='100'?Math.round(parseFloat(String(f.g).replace(',','.'))||0):0}]};
     Q.a='';sheet(null);save();return render();
+  }
+  if(a==='usedish'){
+    const d=DISHES.find(x=>x[0]===v),it=dishItems(d,1),t=dishTot(it),G=it.reduce((q,x)=>q+x.g,0)||100,f=SH.f;
+    const mg=String(f.n).match(/(\d{2,4})\s*(?:г|гр|g)\b/i);
+    f.basis='100';f.P=String(r1(t.P/G*100));f.F=String(r1(t.F/G*100));f.C=String(r1(t.C/G*100));f.g=String(mg?+mg[1]:G);
+    f.note=nm('Значення взято з каталогу (орієнтовно). Поправ грами й цифри, якщо в тебе інший продукт.|Значения взяты из каталога (ориентировочно). Поправь граммы и цифры, если у тебя другой продукт.|Values from the catalog (approximate). Adjust grams and numbers if your product differs.');
+    return formSheet();
   }
   if(a==='dish'){const d=DISHES.find(x=>x[0]===v);SH={type:'dish',d,f:1,meal:null};return dishSheet()}
   if(a==='dmeal'){SH.meal=+v;const t=dishTot(dishItems(SH.d,1)),k=kc(t.P,t.F,t.C),tk=mealTargetK(SH.meal);SH.f=Math.round(Math.max(.4,Math.min(1.6,tk/k))*10)/10;return dishSheet()}
