@@ -405,7 +405,6 @@ function fixedHTML(i,e,N,m){
 function extraHTML(c){
   return `<div class="card"><h2>${esc(nm('Змінити прийом їжі|Изменить приём пищи|Change a meal'))}</h2>
 <label class="l">${esc(nm('Я з’їв(ла) замість запланованого|Я съел(а) вместо запланированного|I ate instead of the plan'))}</label>
-<input type="text" class="inp" id="q1" placeholder="${esc(nm('напр. булочка, батончик…|напр. булочка, батончик…|e.g. a bun, a bar…'))}" value="${esc(Q.a)}">
 <div class="trio"><button type="button" class="btn2" data-fn="m_manual">✍ ${esc(nm('Вручну|Вручную|Manual'))}</button><button type="button" class="btn2" data-fn="m_bar">▮▯▮ ${esc(nm('Штрих-код|Штрих-код|Barcode'))}</button><button type="button" class="btn2" data-fn="m_photo">📷 ${esc(nm('Фото складу|Фото состава|Label photo'))}</button></div>
 <label class="l" style="margin-top:16px">${esc(nm('Хочу замість запланованого|Хочу вместо запланированного|I want instead of the plan'))}</label>
 <div class="row2"><input type="text" class="inp" id="q2" placeholder="${esc(nm('напр. шаурма, піца, сирники…|напр. шаурма, пицца, сырники…|e.g. shawarma, pizza…'))}" value="${esc(Q.w)}"><button type="button" class="btn2 go" data-fn="m_find">${esc(nm('Знайти|Найти|Find'))}</button></div>
