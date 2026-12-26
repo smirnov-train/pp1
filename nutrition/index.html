@@ -386,7 +386,7 @@ function act(b){
   else if(fn==='unfix'){delete dayOv()[+b.dataset.m]}
   else if(fn==='m_manual'){syncQ();return openForm({})}
   else if(fn==='m_bar'){syncQ();return barSheet()}
-  else if(fn==='m_photo'){syncQ();return photoSheet()}
+  else if(fn==='m_photo'){syncQ();PH_CODE='';return photoSheet()}
   else if(fn==='m_find'){syncQ();return findSheet()}
   else if(fn==='again'){const c0=calc(),m=ensurePlan(S.meals,c0)[+b.dataset.m];const k=pickMeal(m.type,c0&&c0.C*TPL[S.meals][+b.dataset.m][1]>90);Object.assign(m,k)}
   else if(fn==='swap'){const c0=calc(),m=ensurePlan(S.meals,c0)[+b.dataset.m],r=b.dataset.r,a=pool(m.type,r,c0&&r==='C'&&c0.C*TPL[S.meals][+b.dataset.m][1]>90);if(a.length>1){const i=a.findIndex(f=>f.id===m[r]);m[r]=a[(i+1)%a.length].id}}
@@ -461,7 +461,7 @@ function formSheet(){
 <div class="seg"><button type="button" data-sh="basis" data-v="portion" class="${f.basis==='portion'?'on':''}">${esc(nm('на всю порцію|на всю порцию|per portion'))}</button><button type="button" data-sh="basis" data-v="100" class="${f.basis==='100'?'on':''}">${esc(nm('на 100 г|на 100 г|per 100 g'))}</button></div>`;
   }
   if(f.mode==='auto'||f.basis==='100')h+=`<label class="l">${esc(nm('Скільки грамів з’їв(ла)|Сколько граммов съел(а)|Grams eaten'))}</label><input type="number" class="inp" id="gin" data-f="g" inputmode="decimal" value="${esc(f.g)}">`;
-  if(f.mode==='auto')h+=`<div id="sug" style="margin-top:8px">${matchHTML(f)}</div><button type="button" class="linkb" data-sh="tocustom">${esc(nm('Ввести Б/Ж/В самому (з упаковки)|Ввести Б/Ж/У самому (с упаковки)|Enter P/F/C myself (from the pack)'))}</button>`;
+  if(f.mode==='auto')h+=`<div id="sug" style="margin-top:8px">${matchHTML(f)}</div>${f.code?`<button type="button" class="linkb" data-sh="photofill">📷 ${esc(nm('Сфотографувати склад на упаковці|Сфотографировать состав на упаковке|Photograph the label'))}</button>`:''}<button type="button" class="linkb" data-sh="tocustom">${esc(nm('Ввести Б/Ж/В самому (з упаковки)|Ввести Б/Ж/У самому (с упаковки)|Enter P/F/C myself (from the pack)'))}</button>`;
   else h+=`<div class="trio3"><div><label class="l">${esc(nm('Білки, г|Белки, г|Protein, g'))}</label><input type="number" class="inp" data-f="P" inputmode="decimal" value="${esc(f.P)}"></div><div><label class="l">${esc(nm('Жири, г|Жиры, г|Fat, g'))}</label><input type="number" class="inp" data-f="F" inputmode="decimal" value="${esc(f.F)}"></div><div><label class="l">${esc(nm('Вуглеводи, г|Углеводы, г|Carbs, g'))}</label><input type="number" class="inp" data-f="C" inputmode="decimal" value="${esc(f.C)}"></div></div><button type="button" class="linkb" data-sh="toauto">${esc(nm('← Порахувати автоматично за назвою|← Посчитать автоматически по названию|← Calculate automatically from the name'))}</button>`;
   h+=`<div class="prev" id="prev"></div>
 <label class="l">${esc(nm('Замість якого прийому?|Вместо какого приёма?|Instead of which meal?'))}</label>${mealChips(f.meal,'fmeal')}
@@ -482,6 +482,7 @@ async function offLookup(code){
 async function doCode(code){
   code=String(code).replace(/\D/g,'');if(code.length<6)return;
   stopCam();const st=$('#bst');if(st)st.textContent=nm('Шукаю в базі…|Ищу в базе…|Looking up…');
+  if(apiUrl()&&!(S.codes||{})[code]){try{const r=await fetch(apiUrl()+'/code/'+code);if(r.ok){const sh=await r.json();return openForm(Object.assign({code,mode:'custom',note:nm('Продукт із спільної бази. Вкажи, скільки з’їв(ла).|Продукт из общей базы. Укажи, сколько съел(а).|From the shared database. Enter how much you ate.')},sh))}}catch(e){}}
   const mem=(S.codes||{})[code];if(mem)return openForm(Object.assign({code,mode:'custom',note:nm('Продукт збережено раніше за цим штрих-кодом. Вкажи, скільки з’їв(ла).|Продукт сохранён ранее по этому штрих-коду. Укажи, сколько съел(а).|Saved earlier for this barcode. Enter how much you ate.')},mem));
   try{
     const o=await offLookup(code);
@@ -523,25 +524,46 @@ function parseLabel(t){
   return{P,F,C};
 }
 function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+const AI_URL='';
+const apiUrl=()=>String(S.api||AI_URL||'').trim().replace(/\/$/,'');
+let PH_CODE='';
+function shrink(file,max){return new Promise((ok,no)=>{const img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.85).split(',')[1])};img.onerror=no;img.src=u})}
+async function aiScan(file){
+  const image=await shrink(file,1600);
+  const r=await fetch(apiUrl()+'/scan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image})});
+  if(!r.ok)throw new Error('http '+r.status);
+  return r.json();
+}
 function photoSheet(){
   SH={type:'photo'};
+  const ai=!!apiUrl();
   sheet(`<h2>${esc(nm('Фото складу на упаковці|Фото состава на упаковке|Photo of the nutrition label'))}</h2>
-<div class="hint">${esc(nm('Сфотографуй таблицю «Харчова цінність» ззаду на упаковці. Розпізнавання експериментальне — цифри завжди треба перевірити.|Сфотографируй таблицу «Пищевая ценность» на обратной стороне упаковки. Распознавание экспериментальное — цифры всегда нужно проверить.|Photograph the nutrition table on the back of the pack. Recognition is experimental — always check the numbers.'))}</div>
+<div class="hint">${esc(ai?nm('Сфотографуй таблицю «Харчова цінність» ззаду на упаковці так, щоб було видно колонку «на 100 г». Розпізнає ШІ — цифри все одно перевір.|Сфотографируй таблицу «Пищевая ценность» на обратной стороне упаковки так, чтобы была видна колонка «на 100 г». Распознаёт ИИ — цифры всё равно проверь.|Photograph the nutrition table on the back of the pack so the “per 100 g” column is visible. AI reads it — still check the numbers.'):nm('ШІ-розпізнавання не підключене, тому працює слабкий офлайн-режим (часто помиляється). Підключи сервер нижче.|ИИ-распознавание не подключено, поэтому работает слабый режим без сервера (часто ошибается). Подключи сервер ниже.|AI recognition is not connected, so the weak offline mode is used (often wrong). Connect the server below.'))}</div>
 <input type="file" id="pf" accept="image/*" capture="environment" class="inp">
 <div id="pst" class="hint"></div>
-<button type="button" class="btn2 full" data-sh="bmanual">✍ ${esc(nm('Ввести вручну|Ввести вручную|Enter manually'))}</button>`);
+<button type="button" class="btn2 full" data-sh="bmanual">✍ ${esc(nm('Ввести вручну|Ввести вручную|Enter manually'))}</button>
+<details style="margin-top:14px"><summary class="hint">⚙ ${esc(nm('Адреса сервера ШІ|Адрес сервера ИИ|AI server address'))}</summary><input type="url" class="inp" id="apiu" placeholder="https://….workers.dev" value="${esc(S.api||'')}" style="margin-top:6px"><button type="button" class="btn2 full" data-sh="saveapi">${esc(nm('Зберегти|Сохранить|Save'))}</button></details>`);
   $('#pf').onchange=async ev=>{
     const file=ev.target.files[0];if(!file)return;
     const url=URL.createObjectURL(file),st=$('#pst');
+    if(ai){
+      st.textContent=nm('ШІ читає склад…|ИИ читает состав…|AI is reading the label…');
+      try{
+        const d=await aiScan(file),code=PH_CODE||d.barcode||'';
+        const w=nm('Прочитано ШІ — звір цифри з фото.|Прочитано ИИ — сверь цифры с фото.|Read by AI — check the numbers against the photo.');
+        if(d.per100)return openForm({code,img:url,n:d.name||Q.a||'',basis:'100',g:d.serving_g?String(d.serving_g):'',P:d.per100.P==null?'':String(d.per100.P),F:d.per100.F==null?'':String(d.per100.F),C:d.per100.C==null?'':String(d.per100.C),note:w+(d.serving_g?' '+nm('Порція на упаковці: '+d.serving_g+' г.|Порция на упаковке: '+d.serving_g+' г.|Serving on the pack: '+d.serving_g+' g.'):'')});
+        if(d.per_serving)return openForm({code,img:url,n:d.name||Q.a||'',basis:'portion',P:d.per_serving.P==null?'':String(d.per_serving.P),F:d.per_serving.F==null?'':String(d.per_serving.F),C:d.per_serving.C==null?'':String(d.per_serving.C),note:w+' '+nm('Знайдено лише значення на порцію.|Найдены только значения на порцию.|Only per-serving values were found.')});
+        return openForm({code,img:url,mode:'auto',note:nm('ШІ не знайшов таблицю на фото. Спробуй ближче й без відблисків або введи вручну.|ИИ не нашёл таблицу на фото. Попробуй ближе и без бликов или введи вручную.|The AI could not find a table. Try closer and without glare, or enter manually.')});
+      }catch(e){return openForm({code:PH_CODE,img:url,mode:'auto',note:nm('Сервер розпізнавання недоступний (інтернет або налаштування). Знайди продукт за назвою або введи цифри.|Сервер распознавания недоступен (интернет или настройки). Найди продукт по названию или введи цифры.|Recognition server unreachable. Find the product by name or enter the numbers.')})}
+    }
     st.textContent=nm('Розпізнаю… (перший раз довше, потрібен інтернет)|Распознаю… (в первый раз дольше, нужен интернет)|Reading… (first time is slower, needs internet)');
     try{
       if(!window.Tesseract)await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js');
       const res=await Tesseract.recognize(file,'ukr+rus+eng');
       const v=parseLabel(res.data.text);
-      const got=[v.P,v.F,v.C].filter(Boolean).length;
-      openForm({basis:'100',img:url,P:v.P,F:v.F,C:v.C,note:got===3?nm('Розпізнано автоматично. Звір цифри з фото на «100 г» — помилки можливі.|Распознано автоматически. Сверь цифры с фото на «100 г» — возможны ошибки.|Read automatically. Check the numbers against the photo (per 100 g) — mistakes are possible.'):nm('Розпізнано не все — допиши цифри, дивлячись на фото.|Распознано не всё — допиши цифры, глядя на фото.|Not everything was read — fill in the missing numbers using the photo.')});
+      openForm({code:PH_CODE,basis:'100',img:url,P:v.P,F:v.F,C:v.C,note:nm('Офлайн-розпізнавання часто помиляється. Звір кожну цифру з фото.|Офлайн-распознавание часто ошибается. Сверь каждую цифру с фото.|Offline recognition is often wrong. Check every number against the photo.')});
     }catch(e){
-      openForm({basis:'100',img:url,note:nm('Не вдалося розпізнати (потрібен інтернет). Введи цифри, дивлячись на фото.|Не удалось распознать (нужен интернет). Введи цифры, глядя на фото.|Could not read it (needs internet). Enter the numbers using the photo.')});
+      openForm({code:PH_CODE,basis:'100',img:url,note:nm('Не вдалося розпізнати. Введи цифри, дивлячись на фото.|Не удалось распознать. Введи цифры, глядя на фото.|Could not read it. Enter the numbers using the photo.')});
     }
   };
 }
@@ -576,7 +598,9 @@ function shAct(b){
   if(a==='close')return sheet(null);
   if(a==='basis'){SH.f.basis=v;return formSheet()}
   if(a==='fmeal'){SH.f.meal=+v;return formSheet()}
-  if(a==='bmanual')return openForm({});
+  if(a==='bmanual')return openForm({code:SH&&SH.f?SH.f.code:''});
+  if(a==='saveapi'){S.api=($('#apiu')||{}).value||'';save();return photoSheet()}
+  if(a==='photofill'){PH_CODE=SH.f.code||'';return photoSheet()}
   if(a==='bgo')return doCode(($('#bnum')||{}).value||'');
   if(a==='saveform'){
     const f=SH.f,t=fTot(f);
@@ -586,6 +610,7 @@ function shAct(b){
     if(f.code){S.codes=S.codes||{};
       if(f.mode==='auto'&&f.m){const p=per100(f.m);S.codes[f.code]={n:cleanName(f.n)||nm(p.d[1]),basis:'100',P:String(r1(p.P)),F:String(r1(p.F)),C:String(r1(p.C)),g:String(Math.round(gg)||p.G)}}
       else S.codes[f.code]={n:cleanName(f.n)||f.n,basis:f.basis,P:f.P,F:f.F,C:f.C,g:String(Math.round(gg)||'')}}
+    if(f.code&&apiUrl()&&S.codes&&S.codes[f.code])fetch(apiUrl()+'/code/'+f.code,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(S.codes[f.code])}).catch(()=>{});
     Q.a='';sheet(null);save();return render();
   }
   if(a==='usedish'){SH.f.m=v;return formSheet()}
