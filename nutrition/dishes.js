@@ -40,6 +40,10 @@ mus:['Шампіньйони|Шампиньоны|Mushrooms',4,.3,3],pna:['Ан�
 slm:['Салямі / пепероні|Салями / пепперони|Salami / pepperoni',20,40,1],sfd:['Морепродукти (мікс)|Морепродукты (микс)|Seafood mix',12,2,2],chs2:['Сирний соус|Сырный соус|Cheese sauce',5,25,6],
 bbq:['Соус барбекю|Соус барбекю|BBQ sauce',1,.5,35],blu:['Горгонзола|Горгонзола|Gorgonzola',21,29,1],pam:['Пармезан|Пармезан|Parmesan',36,26,0],jal:['Гострий перець / халапеньйо|Острый перец / халапеньо|Jalapeno',1.3,.2,6],
 fal:['Фалафель|Фалафель|Falafel',13,18,32],hum:['Хумус|Хумус|Hummus',8,18,14],crm:['Вершковий соус|Сливочный соус|Cream sauce',2,20,4],
+fwc:['FitWin Crunch Bar|FitWin Crunch Bar|FitWin Crunch Bar',26,15.2,9.8],onw:['Optimum Nutrition Gold Standard Whey|Optimum Nutrition Gold Standard Whey|Optimum Nutrition Gold Standard Whey',79,4.2,5.6],
+mstw:['MST Best Whey Protein (≈)|MST Best Whey Protein (≈)|MST Best Whey Protein (approx.)',73,6,10],mste:['MST Egg White Protein (≈)|MST Egg White Protein (≈)|MST Egg White Protein (approx.)',78,2,4],
+gnr:['Гейнер (≈)|Гейнер (≈)|Mass gainer (approx.)',20,3,70],csn:['Казеїн (≈)|Казеин (≈)|Casein (approx.)',80,3,5],mrs:['Замінник харчування, порошок (≈)|Заменитель питания, порошок (≈)|Meal replacement powder (approx.)',40,12,44],
+ppc:['Протеїновий пиріг / кекс (≈)|Протеиновый пирог / кекс (≈)|Protein cake / muffin (approx.)',25,12,30],pbr:['Протеїновий батончик 33% (≈)|Протеиновый батончик 33% (≈)|Protein bar 33% (approx.)',33,12,33],
 cak:['Тістечко / торт|Пирожное / торт|Cake',5,22,50]
 };
 /* dish: [id, names uk|ru|en, search aliases, [[ing,g],...]] — typical single portion */
@@ -145,5 +149,14 @@ const DISHES=[
 ['pzl','Кальцоне (запечена піца)|Кальцоне (запечённая пицца)|Calzone','кальцоне calzone піца пицца закрита закрытая',[['dgh',200],['moz',80],['ham',60],['tms',40]]],
 ['pz1','Піца, 1 шматок (~100 г)|Пицца, 1 кусок (~100 г)|Pizza, 1 slice (~100 g)','піца пицца шматок кусок slice pizza',[['dgh',50],['moz',30],['sau',20],['tms',17]]],
 ['pzw','Піца Маргарита ціла (30 см)|Пицца Маргарита целая (30 см)|Whole Margherita pizza (30 cm)','піца пицца маргарита ціла целая вся whole margherita',[['dgh',360],['moz',220],['tms',120],['tom',80]]],
+['fwc','FitWin Crunch Bar 25% (50 г)|FitWin Crunch Bar 25% (50 г)|FitWin Crunch Bar 25% (50 g)','fitwin фитвин фітвін crunch bar кранч батончик протеїновий протеиновый protein',[['fwc',50]]],
+['onw','Optimum Nutrition Gold Standard Whey (1 мірна ложка, 30 г)|Optimum Nutrition Gold Standard Whey (1 мерная ложка, 30 г)|Optimum Nutrition Gold Standard Whey (1 scoop, 30 g)','optimum nutrition on gold standard whey протеїн протеин сироватковий сывороточный',[['onw',30]]],
+['mstw','MST Best Whey Protein (1 порція, 30 г) ≈|MST Best Whey Protein (1 порция, 30 г) ≈|MST Best Whey Protein (1 serving, 30 g) approx.','mst мст best whey протеїн протеин сироватковий сывороточный',[['mstw',30]]],
+['mste','MST Egg White Protein (1 порція, 25 г) ≈|MST Egg White Protein (1 порция, 25 г) ≈|MST Egg White Protein (1 serving, 25 g) approx.','mst мст egg white яєчний яичный протеїн протеин',[['mste',25]]],
+['gnr','Гейнер (1 порція, 100 г) ≈|Гейнер (1 порция, 100 г) ≈|Mass gainer (1 serving, 100 g) approx.','гейнер gainer леврон levrone mass',[['gnr',100]]],
+['csn','Казеїн (1 порція, 30 г) ≈|Казеин (1 порция, 30 г) ≈|Casein (1 serving, 30 g) approx.','казеїн казеин casein протеїн протеин',[['csn',30]]],
+['mrs','Замінник харчування, коктейль (1 порція, 50 г) ≈|Заменитель питания, коктейль (1 порция, 50 г) ≈|Meal replacement shake (50 g) approx.','замінник заменитель харчування питания meal replacement коктейль',[['mrs',50],['mlk',250]]],
+['ppc','Протеїновий пиріг / кекс (60 г) ≈|Протеиновый пирог / кекс (60 г) ≈|Protein cake / muffin (60 g) approx.','протеїновий протеиновый пиріг пирог кекс маффін protein cake muffin',[['ppc',60]]],
+['pbr','Протеїновий батончик 33% (50 г) ≈|Протеиновый батончик 33% (50 г) ≈|Protein bar 33% (50 g) approx.','батончик протеїновий протеиновый go on nutrition protein bar 33',[['pbr',50]]],
 ['rmn','Рамен|Рамен|Ramen','рамен локшина лапша ramen noodles',[['ram',450]]]
 ];

@@ -468,7 +468,7 @@ function formSheet(){
 <button type="button" class="btn2 go full" data-sh="saveform">${esc(nm('Підтвердити|Подтвердить|Confirm'))}</button>`;
   sheet(h);updPrev();updMatch();
 }
-function openForm(o){o=o||{};SH={type:'form',f:Object.assign({n:Q.a||'',mode:o.P!=null||o.basis?'custom':'auto',m:null,basis:'portion',g:'',P:'',F:'',C:'',meal:null,img:'',note:''},o)};formSheet()}
+function openForm(o){o=o||{};SH={type:'form',f:Object.assign({code:'',n:Q.a||'',mode:o.mode||(o.P!=null||o.basis?'custom':'auto'),m:null,basis:'portion',g:'',P:'',F:'',C:'',meal:null,img:'',note:''},o)};formSheet()}
 /* barcode */
 async function offLookup(code){
   const u=`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(code)}.json?fields=product_name,product_name_uk,product_name_ru,nutriments,serving_quantity`;
@@ -482,13 +482,14 @@ async function offLookup(code){
 async function doCode(code){
   code=String(code).replace(/\D/g,'');if(code.length<6)return;
   stopCam();const st=$('#bst');if(st)st.textContent=nm('Шукаю в базі…|Ищу в базе…|Looking up…');
+  const mem=(S.codes||{})[code];if(mem)return openForm(Object.assign({code,mode:'custom',note:nm('Продукт збережено раніше за цим штрих-кодом. Вкажи, скільки з’їв(ла).|Продукт сохранён ранее по этому штрих-коду. Укажи, сколько съел(а).|Saved earlier for this barcode. Enter how much you ate.')},mem));
   try{
     const o=await offLookup(code);
-    if(!o)return openForm({basis:'100',note:nm('Продукту немає в базі. Введи значення з упаковки (на 100 г).|Продукта нет в базе. Введи значения с упаковки (на 100 г).|Product not in the database. Enter the values from the pack (per 100 g).')});
-    if(!o.P&&!o.F&&!o.C)return openForm({basis:'100',n:o.n,note:nm('Продукт знайдено, але в базі немає даних про БЖВ. Введи цифри з упаковки (на 100 г).|Продукт найден, но в базе нет данных о БЖУ. Введи цифры с упаковки (на 100 г).|Product found, but the database has no macros. Enter the numbers from the pack (per 100 g).')});
-    openForm(Object.assign({basis:'100',note:nm('Дані з відкритої бази Open Food Facts — перевір їх і вкажи, скільки грамів з’їв(ла).|Данные из открытой базы Open Food Facts — проверь их и укажи, сколько граммов съел(а).|Data from the open Open Food Facts database — check it and enter how many grams you ate.')},o));
+    if(!o)return openForm({code,mode:'auto',note:nm('Цього штрих-коду немає в базі. Знайди продукт за назвою або введи цифри з упаковки — наступного разу скан спрацює сам.|Этого штрих-кода нет в базе. Найди продукт по названию или введи цифры с упаковки — в следующий раз скан сработает сам.|This barcode is not in the database. Find the product by name or enter the numbers from the pack — next time the scan will work by itself.')});
+    if(!o.P&&!o.F&&!o.C)return openForm({code,basis:'100',n:o.n,note:nm('Продукт знайдено, але в базі немає даних про БЖВ. Введи цифри з упаковки (на 100 г).|Продукт найден, но в базе нет данных о БЖУ. Введи цифры с упаковки (на 100 г).|Product found, but the database has no macros. Enter the numbers from the pack (per 100 g).')});
+    openForm(Object.assign({code,basis:'100',note:nm('Дані з відкритої бази Open Food Facts — перевір їх і вкажи, скільки грамів з’їв(ла).|Данные из открытой базы Open Food Facts — проверь их и укажи, сколько граммов съел(а).|Data from the open Open Food Facts database — check it and enter how many grams you ate.')},o));
   }catch(e){
-    openForm({basis:'100',note:nm('Немає інтернету або база недоступна. Введи значення з упаковки вручну.|Нет интернета или база недоступна. Введи значения с упаковки вручную.|No internet or the database is down. Enter the values from the pack manually.')});
+    openForm({code,mode:'auto',note:nm('Немає інтернету або база недоступна. Знайди продукт за назвою або введи цифри з упаковки.|Нет интернета или база недоступна. Найди продукт по названию или введи цифры с упаковки.|No internet or the database is down. Find the product by name or enter the numbers.')});
   }
 }
 async function barSheet(){
@@ -582,6 +583,9 @@ function shAct(b){
     if(f.meal==null||!(t.P+t.F+t.C>0)){const w=$('#prev');if(w)w.textContent=f.meal==null&&t.P+t.F+t.C>0?nm('Обери, замість якого прийому.|Выбери, вместо какого приёма.|Pick which meal it replaces.'):nm('Не вистачає даних: назва продукту або Б/Ж/В.|Не хватает данных: название продукта или Б/Ж/У.|Missing data: a product name or P/F/C.');return}
     const gg=f.mode==='auto'?(fGrams(f)||(f.m?per100(f.m).G:0)):(f.basis==='100'?fGrams(f):0);
     dayOv()[f.meal]={P:t.P,F:t.F,C:t.C,k:kc(t.P,t.F,t.C),items:[{n:cleanName(f.n)||f.n||nm('Їжа|Еда|Food'),g:Math.round(gg)}]};
+    if(f.code){S.codes=S.codes||{};
+      if(f.mode==='auto'&&f.m){const p=per100(f.m);S.codes[f.code]={n:cleanName(f.n)||nm(p.d[1]),basis:'100',P:String(r1(p.P)),F:String(r1(p.F)),C:String(r1(p.C)),g:String(Math.round(gg)||p.G)}}
+      else S.codes[f.code]={n:cleanName(f.n)||f.n,basis:f.basis,P:f.P,F:f.F,C:f.C,g:String(Math.round(gg)||'')}}
     Q.a='';sheet(null);save();return render();
   }
   if(a==='usedish'){SH.f.m=v;return formSheet()}
