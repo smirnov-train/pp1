@@ -87,7 +87,7 @@ input[type=number]:focus{outline:none;border-color:var(--o)}
 <script>
 'use strict';
 /* ---------- i18n ---------- */
-let S={lang:'uk',p:{sex:'',w:'',bf:0,goal:'',pct:10,sess:-1,steps:0},meals:3,ex:[],view:'cooked',plan:{}};
+let S={lang:'uk',p:{sex:'',w:'',h:'',a:'',bf:0,goal:'',pct:10,sess:-1,steps:0},meals:3,ex:[],view:'cooked',plan:{}};
 const KEY='nutri_v1';
 const IDX={uk:0,ru:1,en:2};
 const nm=s=>{const a=s.split('|');return a[IDX[S.lang]]||a[0]};
@@ -183,21 +183,25 @@ function calc(){
   const p=S.p,w=parseFloat(String(p.w).replace(',','.'));
   if(!p.sex||!(w>=30&&w<=300)||!p.bf||!p.goal||p.sess<0||!p.steps)return null;
   const male=p.sex==='m',ffm=w*(1-p.bf/100),lbm=ffm;
-  // energy: Katch-McArdle BMR from fat-free mass; steps level sets the daily-life factor, training sessions add a small increment (no double counting)
-  const bmr=370+21.6*ffm;
+  // BMR: Mifflin-St Jeor if height and age are given, otherwise Katch-McArdle from FFM (flagged to the user)
+  const h=parseFloat(String(p.h).replace(',','.')),age=parseFloat(String(p.a).replace(',','.'));
+  const mif=h>=120&&h<=230&&age>=14&&age<=90;
+  const bmr=mif?10*w+6.25*h-5*age+(male?5:-161):370+21.6*ffm;
   const af=Math.min(1.8,[1.2,1.25,1.3,1.4][p.steps-1]+.025*p.sess);
   const tdee=bmr*af;
   const adj=p.goal==='cut'?-p.pct/100:p.goal==='gain'?p.pct/100:0;
   const kcal=tdee*(1+adj);
-  // protein from fat-free mass; fat 0.7 g/kg FFM within the user's ceilings (men 35-40 g, women 30-35 g)
+  // protein 2.0 (cut) / 1.8 g/kg FFM; fat 0.7 g/kg FFM for both sexes; carbs = remainder, never silently corrected
   const P=(p.goal==='cut'?2.0:1.8)*ffm;
-  const F=Math.min(male?40:35,Math.max(male?35:30,.7*ffm));
-  const C=(kcal-4*P-9*F)/4; // carbs = remainder, never silently corrected
+  const F=.7*ffm;
+  const C=(kcal-4*P-9*F)/4;
   const warn=[],kmin=male?1500:1200;
   if(C<0)warn.push('negC');else if(C<100)warn.push('lowC');
   if(kcal<kmin)warn.push('lowK');
-  if(9*F/kcal<.12)warn.push('lowF');
-  return{w,lbm,ffm,fatKg:w-ffm,bmr,tdee,kcal,P,F,C,warn,real:kcal/tdee-1,check:4*P+9*F+4*C};
+  const fSug=.2*kcal/9;
+  if(9*F/kcal<.2)warn.push('lowF');
+  if(!mif)warn.push('noMif');
+  return{w,lbm,ffm,fatKg:w-ffm,bmr,tdee,kcal,P,F,C,warn,mif,fSug,fSugC:(kcal-4*P-9*fSug)/4,real:kcal/tdee-1,check:4*P+9*F+4*C};
 }
 
 /* ---------- plan generation ---------- */
@@ -282,7 +286,8 @@ function render(){
   let h='';
   h+=`<div class="card"><h2>${esc(nm('1. Стать і вага|1. Пол и вес|1. Sex and weight'))}</h2>
 ${chips([['m','Чоловік|Мужчина|Male'],['f','Жінка|Женщина|Female']],p.sex,'sex')}
-<label class="l">${esc(nm('Вага, кг|Вес, кг|Weight, kg'))}</label><input type="number" id="w" inputmode="decimal" min="30" max="300" step="0.1" value="${esc(p.w)}" placeholder="75"></div>`;
+<label class="l">${esc(nm('Вага, кг|Вес, кг|Weight, kg'))}</label><input type="number" id="w" inputmode="decimal" min="30" max="300" step="0.1" value="${esc(p.w)}" placeholder="75">
+<div class="row2" style="align-items:flex-start"><div style="flex:1"><label class="l">${esc(nm('Зріст, см (необов’язково)|Рост, см (необязательно)|Height, cm (optional)'))}</label><input type="number" id="hh" inputmode="decimal" min="120" max="230" value="${esc(p.h)}" placeholder="180"></div><div style="flex:1"><label class="l">${esc(nm('Вік (необов’язково)|Возраст (необязательно)|Age (optional)'))}</label><input type="number" id="aa" inputmode="numeric" min="14" max="90" value="${esc(p.a)}" placeholder="30"></div></div></div>`;
   if(p.sex){
     h+=`<div class="card"><h2>${esc(nm('2. Яке тіло найбільше схоже на твоє?|2. Какое тело больше всего похоже на твоё?|2. Which body looks most like yours?'))}</h2>
 <div class="hint">${esc(nm('Це лише приблизна оцінка відсотка жиру. Не впевнений(а) — обери найближче.|Это лишь приблизительная оценка процента жира. Не уверен(а) — выбери ближайшее.|This is only a rough estimate of body fat. Not sure? Pick the closest.'))}</div>
@@ -313,7 +318,8 @@ ${c.warn.map(k=>`<div class="warn">${esc(fill(nm({
 negC:'Вуглеводи вийшли від’ємними ({c} г): білок і жири разом перевищують калорійність. Зменш дефіцит, підніми активність або перевір відсоток жиру.|Углеводы вышли отрицательными ({c} г): белок и жиры вместе превышают калорийность. Уменьши дефицит, подними активность или проверь процент жира.|Carbs came out negative ({c} g): protein and fat exceed the calories. Reduce the deficit, raise activity or check body fat.',
 lowC:'Вуглеводів дуже мало ({c} г): калорійність замала для такого білка й жирів. Зменш дефіцит або підніми активність.|Углеводов очень мало ({c} г): калорийность мала для такого белка и жиров. Уменьши дефицит или подними активность.|Carbs are very low ({c} g): calories are too small for this protein and fat. Reduce the deficit or raise activity.',
 lowK:'Цільова калорійність нижча за безпечний мінімум (~{m} ккал). Зменш дефіцит.|Целевая калорийность ниже безопасного минимума (~{m} ккал). Уменьши дефицит.|Target calories are below a safe minimum (~{m} kcal). Reduce the deficit.',
-lowF:'Жири дають менше 12% калорій. Це на нижній межі — за самопочуття можна підняти жири.|Жиры дают меньше 12% калорий. Это нижняя граница — при плохом самочувствии можно поднять жиры.|Fat is below 12% of calories. That is the lower edge — raise fat if you feel poorly.'}[k]),{c:Math.round(c.C),m:p.sex==='m'?1500:1200}))}</div>`).join('')}</div>`;
+lowF:'Жири дають менше 20% калорій ({fp}%). Рекомендація: підняти жири приблизно до {fs} г — тоді вуглеводи складуть ≈ {fc} г.|Жиры дают меньше 20% калорий ({fp}%). Рекомендация: поднять жиры примерно до {fs} г — тогда углеводы будут ≈ {fc} г.|Fat is below 20% of calories ({fp}%). Suggestion: raise fat to about {fs} g — carbs would then be ≈ {fc} g.',
+noMif:'Зріст і вік не вказано, тому BMR рахується за сухою масою (Katch–McArdle). Вкажи їх вище — буде формула Mifflin–St Jeor.|Рост и возраст не указаны, поэтому BMR считается по сухой массе (Katch–McArdle). Укажи их выше — будет формула Mifflin–St Jeor.|Height and age not given, so BMR uses lean mass (Katch–McArdle). Enter them above to use Mifflin–St Jeor.'}[k]),{c:Math.round(c.C),m:p.sex==='m'?1500:1200,fp:Math.round(900*c.F/c.kcal),fs:Math.round(c.fSug),fc:Math.round(c.fSugC)}))}</div>`).join('')}</div>`;
     h+=planHTML(c);
   }
   h+=`<div class="note" style="margin-top:16px">${esc(nm('Це орієнтовний розрахунок, а не медична порада. Якщо є захворювання, вагітність чи розлади харчування — спершу до лікаря.|Это ориентировочный расчёт, а не медицинский совет. При заболеваниях, беременности или расстройствах питания — сначала к врачу.|This is an estimate, not medical advice. With a medical condition, pregnancy or an eating disorder, see a doctor first.'))}</div>
@@ -374,7 +380,9 @@ function bind(){
   ['q1','q2'].forEach(id=>{const e=$('#'+id);if(e)e.oninput=()=>syncQ()});
   const w=$('#w');if(w)w.oninput=()=>{S.p.w=w.value;save();clearTimeout(w._t);w._t=setTimeout(()=>{const a=w.selectionStart;render();const n=$('#w');if(n){n.focus();try{n.setSelectionRange(a,a)}catch(e){}}},500)};
   document.querySelectorAll('[data-fn]').forEach(b=>b.onclick=()=>act(b));
-  const r=$('#reset');if(r)r.onclick=()=>{if(confirm(nm('Почати спочатку? Усі дані буде очищено.|Начать сначала? Все данные будут очищены.|Start over? All data will be cleared.'))){const l=S.lang;S={lang:l,p:{sex:'',w:'',bf:0,goal:'',pct:10,sess:-1,steps:0},meals:3,ex:[],view:'cooked',plan:{}};save();render()}};
+  const hh=$('#hh');if(hh)hh.oninput=()=>{S.p.h=hh.value;save()};hh&&(hh.onchange=()=>render());
+  const aa=$('#aa');if(aa)aa.oninput=()=>{S.p.a=aa.value;save()};aa&&(aa.onchange=()=>render());
+  const r=$('#reset');if(r)r.onclick=()=>{if(confirm(nm('Почати спочатку? Усі дані буде очищено.|Начать сначала? Все данные будут очищены.|Start over? All data will be cleared.'))){const l=S.lang;S={lang:l,p:{sex:'',w:'',h:'',a:'',bf:0,goal:'',pct:10,sess:-1,steps:0},meals:3,ex:[],view:'cooked',plan:{}};save();render()}};
 }
 function act(b){
   const fn=b.dataset.fn,v=b.dataset.v;
