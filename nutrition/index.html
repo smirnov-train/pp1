@@ -182,22 +182,22 @@ function body(sex,i){return `<img src="img/${sex}${i}.jpg" alt="" loading="lazy"
 function calc(){
   const p=S.p,w=parseFloat(String(p.w).replace(',','.'));
   if(!p.sex||!(w>=30&&w<=300)||!p.bf||!p.goal||p.sess<0||!p.steps)return null;
-  const male=p.sex==='m',lbm=w*(1-p.bf/100);
-  const bmr=370+21.6*lbm;
-  const af=Math.min(1.95,[1.2,1.3,1.4,1.5][p.steps-1]+.045*p.sess);
+  const male=p.sex==='m',ffm=w*(1-p.bf/100),lbm=ffm;
+  // energy: Katch-McArdle BMR from fat-free mass; steps level sets the daily-life factor, training sessions add a small increment (no double counting)
+  const bmr=370+21.6*ffm;
+  const af=Math.min(1.8,[1.2,1.25,1.3,1.4][p.steps-1]+.025*p.sess);
   const tdee=bmr*af;
   const adj=p.goal==='cut'?-p.pct/100:p.goal==='gain'?p.pct/100:0;
-  let kcal=tdee*(1+adj),P,F,floor=false;
-  F=male?(lbm>=75?40:35):(lbm>=50?35:30); // fat is fixed for every goal; only size matters
-  if(p.goal==='cut')P=(male?2.2:2.1)*lbm;
-  else if(p.goal==='keep')P=(male?2.0:1.8)*lbm;
-  else P=1.6*w;
-  const kmin=male?1500:1200;if(kcal<kmin){kcal=kmin;floor=true}
-  let C=(kcal-4*P-9*F)/4;
-  if(p.goal==='cut'){const k=3.3+.12*Math.min(p.sess,6)+.15*(p.steps-1);const cap=Math.round(k*lbm);if(C>cap){C=cap;kcal=4*P+9*F+4*C}}
-  else if(p.goal==='gain'){const fl=Math.min(400,5*w);if(C<fl){C=fl;kcal=4*P+9*F+4*C}}
-  if(C<100){C=100;kcal=4*P+9*F+4*C;floor=true}
-  return{w,lbm,fatKg:w-lbm,tdee,kcal,P,F,C,floor,real:kcal/tdee-1};
+  const kcal=tdee*(1+adj);
+  // protein from fat-free mass; fat 0.7 g/kg FFM within the user's ceilings (men 35-40 g, women 30-35 g)
+  const P=(p.goal==='cut'?2.0:1.8)*ffm;
+  const F=Math.min(male?40:35,Math.max(male?35:30,.7*ffm));
+  const C=(kcal-4*P-9*F)/4; // carbs = remainder, never silently corrected
+  const warn=[],kmin=male?1500:1200;
+  if(C<0)warn.push('negC');else if(C<100)warn.push('lowC');
+  if(kcal<kmin)warn.push('lowK');
+  if(9*F/kcal<.12)warn.push('lowF');
+  return{w,lbm,ffm,fatKg:w-ffm,bmr,tdee,kcal,P,F,C,warn,real:kcal/tdee-1,check:4*P+9*F+4*C};
 }
 
 /* ---------- plan generation ---------- */
@@ -308,8 +308,12 @@ ${chips([['cut','Дефіцит калорій (схуднення)|Дефици
     h+=`<div class="card"><h2>${esc(nm('Твоя норма на день|Твоя норма на день|Your daily target'))}</h2>
 <div class="big">${Math.round(c.kcal)} <small>${esc(nm('ккал|ккал|kcal'))}</small></div>
 <div class="macros"><div class="mc"><b>${Math.round(c.P)} ${esc(nm('г|г|g'))}</b><span>${esc(nm('Білки|Белки|Protein'))}</span></div><div class="mc"><b>${Math.round(c.F)} ${esc(nm('г|г|g'))}</b><span>${esc(nm('Жири|Жиры|Fat'))}</span></div><div class="mc"><b>${Math.round(c.C)} ${esc(nm('г|г|g'))}</b><span>${esc(nm('Вуглеводи|Углеводы|Carbs'))}</span></div></div>
-<div class="note">${esc(fill(nm('Орієнтовна витрата енергії: {n} ккал/день.|Ориентировочный расход энергии: {n} ккал/день.|Estimated energy expenditure: {n} kcal/day.'),{n:Math.round(c.tdee)}))} ${p.goal!=='keep'?esc(fill(nm('Фактично {d}% від витрат.|Фактически {d}% от расхода.|Effective {d}% vs expenditure.'),{d:(c.real>0?'+':'')+Math.round(c.real*100)})):''} ${esc(tip)}</div>
-${c.floor?`<div class="warn">${esc(nm('Калорії підняті до мінімально безпечного рівня.|Калории подняты до минимально безопасного уровня.|Calories were raised to a minimum safe level.'))}</div>`:''}</div>`;
+<div class="note">${esc(fill(nm('Орієнтовна витрата енергії: {n} ккал/день.|Ориентировочный расход энергии: {n} ккал/день.|Estimated energy expenditure: {n} kcal/day.'),{n:Math.round(c.tdee)}))} ${esc(tip)}</div>
+${c.warn.map(k=>`<div class="warn">${esc(fill(nm({
+negC:'Вуглеводи вийшли від’ємними ({c} г): білок і жири разом перевищують калорійність. Зменш дефіцит, підніми активність або перевір відсоток жиру.|Углеводы вышли отрицательными ({c} г): белок и жиры вместе превышают калорийность. Уменьши дефицит, подними активность или проверь процент жира.|Carbs came out negative ({c} g): protein and fat exceed the calories. Reduce the deficit, raise activity or check body fat.',
+lowC:'Вуглеводів дуже мало ({c} г): калорійність замала для такого білка й жирів. Зменш дефіцит або підніми активність.|Углеводов очень мало ({c} г): калорийность мала для такого белка и жиров. Уменьши дефицит или подними активность.|Carbs are very low ({c} g): calories are too small for this protein and fat. Reduce the deficit or raise activity.',
+lowK:'Цільова калорійність нижча за безпечний мінімум (~{m} ккал). Зменш дефіцит.|Целевая калорийность ниже безопасного минимума (~{m} ккал). Уменьши дефицит.|Target calories are below a safe minimum (~{m} kcal). Reduce the deficit.',
+lowF:'Жири дають менше 12% калорій. Це на нижній межі — за самопочуття можна підняти жири.|Жиры дают меньше 12% калорий. Это нижняя граница — при плохом самочувствии можно поднять жиры.|Fat is below 12% of calories. That is the lower edge — raise fat if you feel poorly.'}[k]),{c:Math.round(c.C),m:p.sex==='m'?1500:1200}))}</div>`).join('')}</div>`;
     h+=planHTML(c);
   }
   h+=`<div class="note" style="margin-top:16px">${esc(nm('Це орієнтовний розрахунок, а не медична порада. Якщо є захворювання, вагітність чи розлади харчування — спершу до лікаря.|Это ориентировочный расчёт, а не медицинский совет. При заболеваниях, беременности или расстройствах питания — сначала к врачу.|This is an estimate, not medical advice. With a medical condition, pregnancy or an eating disorder, see a doctor first.'))}</div>
