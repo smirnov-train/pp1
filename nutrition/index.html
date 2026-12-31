@@ -188,8 +188,8 @@ function calc(){
   // protein g/kg FFM: deficit table also serves maintenance; separate table for surplus
   const PT={cut:{m:[2,2.1,2.2],f:[1.8,2,2.1]},gain:{m:[1.7,1.9,2.1],f:[1.6,1.8,2]}};
   const P=PT[p.goal==='gain'?'gain':'cut'][male?'m':'f'][tier-1]*ffm;
-  // fat: men 0.5 g/kg FFM (0.6 if FFM < 80), women 0.7; never changes with goal
-  const F=(male?(ffm<80?.6:.5):.7)*ffm;
+  // fat: men 0.5 g/kg FFM (0.6 if FFM < 80 or on a surplus), women 0.7
+  const F=(male?(ffm<80||p.goal==='gain'?.6:.5):.7)*ffm;
   // carbs: base table is a 10% deficit; every 5% shifts carbs by 5% of the base (maintenance +10%, surplus 10% = +20% ...)
   const base=[2.5,4,5][tier-1]*ffm;
   const shift=p.goal==='cut'?(10-p.pct)/100:p.goal==='gain'?(10+p.pct)/100:.10;
@@ -296,7 +296,7 @@ ${chips([['m','Чоловік|Мужчина|Male'],['f','Жінка|Женщи�
   if(p.bf){
     h+=`<div class="card"><h2>${esc(nm('3. Твоя ціль|3. Твоя цель|3. Your goal'))}</h2>
 ${chips([['cut','Дефіцит калорій (схуднення)|Дефицит калорий (похудение)|Calorie deficit (fat loss)'],['keep','Підтримка форми|Поддержание формы|Maintenance'],['gain','Профіцит (набір маси)|Профицит (набор массы)|Surplus (muscle gain)']],p.goal,'goal','col')}`;
-    if(p.goal&&p.goal!=='keep')h+=`<label class="l">${esc(nm('Розмір дефіциту / профіциту|Размер дефицита / профицита|Deficit / surplus size'))}</label>${chips(([[5,'5%|5%|5%'],[10,'10%|10%|10%'],[15,'15%|15%|15%'],[20,'20%|20%|20%']]),p.pct,'pct')}`;
+    if(p.goal&&p.goal!=='keep')h+=`<label class="l">${esc(nm('Інтенсивність|Интенсивность|Intensity'))}</label>${chips((p.goal==='gain'?[[5,'М’який|Мягкий|Gentle'],[10,'Базовий|Базовый|Base'],[15,'Посилений|Усиленный|Stronger'],[20,'Максимальний|Максимальный|Maximum']]:[[5,'М’який|Мягкий|Gentle'],[10,'Базовий|Базовый|Base'],[15,'Посилений|Усиленный|Stronger'],[20,'Максимальний|Максимальный|Maximum']]),p.pct,'pct')}`;
     h+='</div>';
   }
   if(p.goal){
@@ -306,7 +306,7 @@ ${chips([['cut','Дефіцит калорій (схуднення)|Дефици
   }
   if(!c){h+=`<div class="empty">${esc(nm('Заповни пункти вище — тут з’явиться твоя норма на день.|Заполни пункты выше — здесь появится твоя норма на день.|Fill in the steps above — your daily target will appear here.'))}</div>`}
   else{
-    const tip=p.goal==='cut'?nm('Якщо за 2 тижні немає динаміки ваги — зменшіть вуглеводи приблизно на 50 г.|Если за 2 недели нет динамики веса — уменьшите углеводы примерно на 50 г.|If there is no change after 2 weeks, cut carbs by about 50 g.'):p.goal==='gain'?nm('Якщо за 2 тижні вага не росте — додайте приблизно 50 г вуглеводів.|Если за 2 недели вес не растёт — добавьте примерно 50 г углеводов.|If your weight does not rise after 2 weeks, add about 50 g of carbs.'):nm('Якщо вага повзе вгору чи вниз — змініть вуглеводи приблизно на 50 г.|Если вес ползёт вверх или вниз — измените углеводы примерно на 50 г.|If your weight drifts up or down, adjust carbs by about 50 g.');
+    const tip=nm('Це стартова точка, а не обіцянка результату: він залежить від тренувань і від точності введених даних. Змінюй вуглеводи невеликими кроками, дивлячись на власну динаміку.|Это стартовая точка, а не обещание результата: он зависит от тренировок и от точности введённых данных. Меняй углеводы небольшими шагами, ориентируясь на собственную динамику.|This is a starting point, not a promise of results: they depend on your training and on how accurate your inputs are. Adjust carbs in small steps based on your own progress.');
     h+=`<div class="card"><h2>${esc(nm('Твоя норма на день|Твоя норма на день|Your daily target'))}</h2>
 <div class="big">${Math.round(c.kcal)} <small>${esc(nm('ккал|ккал|kcal'))}</small></div>
 <div class="macros"><div class="mc"><b>${Math.round(c.P)} ${esc(nm('г|г|g'))}</b><span>${esc(nm('Білки|Белки|Protein'))}</span></div><div class="mc"><b>${Math.round(c.F)} ${esc(nm('г|г|g'))}</b><span>${esc(nm('Жири|Жиры|Fat'))}</span></div><div class="mc"><b>${Math.round(c.C)} ${esc(nm('г|г|g'))}</b><span>${esc(nm('Вуглеводи|Углеводы|Carbs'))}</span></div></div>
