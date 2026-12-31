@@ -183,22 +183,21 @@ function calc(){
   const p=S.p,w=parseFloat(String(p.w).replace(',','.'));
   if(!p.sex||!(w>=30&&w<=300)||!p.bf||!p.goal||p.sess<0||!p.steps)return null;
   const male=p.sex==='m',ffm=w*(1-p.bf/100),lbm=ffm;
-  // BMR: Katch-McArdle from fat-free mass
-  const bmr=370+21.6*ffm;
-  const af=Math.min(1.8,[1.2,1.25,1.3,1.4][p.steps-1]+.025*p.sess);
-  const tdee=bmr*af;
-  const adj=p.goal==='cut'?-p.pct/100:p.goal==='gain'?p.pct/100:0;
-  const kcal=tdee*(1+adj);
-  // protein 2.0 (cut) / 1.8 g/kg FFM; fat 0.7 g/kg FFM for both sexes; carbs = remainder, never silently corrected
-  const P=(p.goal==='cut'?2.0:1.8)*ffm;
-  const F=.7*ffm;
-  const C=(kcal-4*P-9*F)/4;
-  const warn=[],kmin=male?1500:1200;
-  if(C<0)warn.push('negC');else if(C<100)warn.push('lowC');
-  if(kcal<kmin)warn.push('lowK');
-  const fSug=.2*kcal/9;
-  if(9*F/kcal<.2)warn.push('lowF');
-  return{w,lbm,ffm,fatKg:w-ffm,bmr,tdee,kcal,P,F,C,warn,fSug,fSugC:(kcal-4*P-9*fSug)/4,real:kcal/tdee-1,check:4*P+9*F+4*C};
+  // activity tier 1..3 from workouts (0-2 / 3-4 / 5+) and steps level (<5k, 5-8k, 8-12k, 12k+); mixed cases take the rounded middle, ties go down
+  const tw=p.sess<=2?1:p.sess<=4?2:3,ts=[1,1.5,2,3][p.steps-1],avg=(tw+ts)/2,tier=avg<=1.5?1:avg<=2.5?2:3;
+  // protein g/kg FFM: deficit table also serves maintenance; separate table for surplus
+  const PT={cut:{m:[2,2.1,2.2],f:[1.8,2,2.1]},gain:{m:[1.7,1.9,2.1],f:[1.6,1.8,2]}};
+  const P=PT[p.goal==='gain'?'gain':'cut'][male?'m':'f'][tier-1]*ffm;
+  // fat: men 0.5 g/kg FFM (0.6 if FFM < 80), women 0.7; never changes with goal
+  const F=(male?(ffm<80?.6:.5):.7)*ffm;
+  // carbs: base table is a 10% deficit; every 5% shifts carbs by 5% of the base (maintenance +10%, surplus 10% = +20% ...)
+  const base=[2.5,4,5][tier-1]*ffm;
+  const shift=p.goal==='cut'?(10-p.pct)/100:p.goal==='gain'?(10+p.pct)/100:.10;
+  const C=base*(1+shift);
+  const kcal=4*P+9*F+4*C;
+  const warn=[];
+  if(kcal<(male?1500:1200))warn.push('lowK');
+  return{w,lbm,ffm,fatKg:w-ffm,tier,kcal,P,F,C,warn,check:4*P+9*F+4*C};
 }
 
 /* ---------- plan generation ---------- */
@@ -295,7 +294,7 @@ ${chips([['m','Чоловік|Мужчина|Male'],['f','Жінка|Женщи�
   if(p.bf){
     h+=`<div class="card"><h2>${esc(nm('3. Твоя ціль|3. Твоя цель|3. Your goal'))}</h2>
 ${chips([['cut','Дефіцит калорій (схуднення)|Дефицит калорий (похудение)|Calorie deficit (fat loss)'],['keep','Підтримка форми|Поддержание формы|Maintenance'],['gain','Профіцит (набір маси)|Профицит (набор массы)|Surplus (muscle gain)']],p.goal,'goal','col')}`;
-    if(p.goal&&p.goal!=='keep')h+=`<label class="l">${esc(nm('Розмір дефіциту / профіциту від витрат|Размер дефицита / профицита от расхода|Deficit / surplus size'))}</label>${chips((p.goal==='gain'?[[5,'5%|5%|5%'],[10,'10%|10%|10%']]:[[5,'5%|5%|5%'],[10,'10%|10%|10%'],[15,'15%|15%|15%'],[20,'20%|20%|20%']]),p.pct,'pct')}`;
+    if(p.goal&&p.goal!=='keep')h+=`<label class="l">${esc(nm('Розмір дефіциту / профіциту|Размер дефицита / профицита|Deficit / surplus size'))}</label>${chips(([[5,'5%|5%|5%'],[10,'10%|10%|10%'],[15,'15%|15%|15%'],[20,'20%|20%|20%']]),p.pct,'pct')}`;
     h+='</div>';
   }
   if(p.goal){
@@ -309,12 +308,9 @@ ${chips([['cut','Дефіцит калорій (схуднення)|Дефици
     h+=`<div class="card"><h2>${esc(nm('Твоя норма на день|Твоя норма на день|Your daily target'))}</h2>
 <div class="big">${Math.round(c.kcal)} <small>${esc(nm('ккал|ккал|kcal'))}</small></div>
 <div class="macros"><div class="mc"><b>${Math.round(c.P)} ${esc(nm('г|г|g'))}</b><span>${esc(nm('Білки|Белки|Protein'))}</span></div><div class="mc"><b>${Math.round(c.F)} ${esc(nm('г|г|g'))}</b><span>${esc(nm('Жири|Жиры|Fat'))}</span></div><div class="mc"><b>${Math.round(c.C)} ${esc(nm('г|г|g'))}</b><span>${esc(nm('Вуглеводи|Углеводы|Carbs'))}</span></div></div>
-<div class="note">${esc(fill(nm('Орієнтовна витрата енергії: {n} ккал/день.|Ориентировочный расход энергии: {n} ккал/день.|Estimated energy expenditure: {n} kcal/day.'),{n:Math.round(c.tdee)}))} ${esc(tip)}</div>
+<div class="note">${esc(tip)}</div>
 ${c.warn.map(k=>`<div class="warn">${esc(fill(nm({
-negC:'Вуглеводи вийшли від’ємними ({c} г): білок і жири разом перевищують калорійність. Зменш дефіцит, підніми активність або перевір відсоток жиру.|Углеводы вышли отрицательными ({c} г): белок и жиры вместе превышают калорийность. Уменьши дефицит, подними активность или проверь процент жира.|Carbs came out negative ({c} g): protein and fat exceed the calories. Reduce the deficit, raise activity or check body fat.',
-lowC:'Вуглеводів дуже мало ({c} г): калорійність замала для такого білка й жирів. Зменш дефіцит або підніми активність.|Углеводов очень мало ({c} г): калорийность мала для такого белка и жиров. Уменьши дефицит или подними активность.|Carbs are very low ({c} g): calories are too small for this protein and fat. Reduce the deficit or raise activity.',
-lowK:'Цільова калорійність нижча за безпечний мінімум (~{m} ккал). Зменш дефіцит.|Целевая калорийность ниже безопасного минимума (~{m} ккал). Уменьши дефицит.|Target calories are below a safe minimum (~{m} kcal). Reduce the deficit.',
-lowF:'Жири дають менше 20% калорій ({fp}%). Рекомендація: підняти жири приблизно до {fs} г — тоді вуглеводи складуть ≈ {fc} г.|Жиры дают меньше 20% калорий ({fp}%). Рекомендация: поднять жиры примерно до {fs} г — тогда углеводы будут ≈ {fc} г.|Fat is below 20% of calories ({fp}%). Suggestion: raise fat to about {fs} g — carbs would then be ≈ {fc} g.'}[k]),{c:Math.round(c.C),m:p.sex==='m'?1500:1200,fp:Math.round(900*c.F/c.kcal),fs:Math.round(c.fSug),fc:Math.round(c.fSugC)}))}</div>`).join('')}</div>`;
+lowK:'Цільова калорійність нижча за безпечний мінімум (~{m} ккал). Зменш дефіцит.|Целевая калорийность ниже безопасного минимума (~{m} ккал). Уменьши дефицит.|Target calories are below a safe minimum (~{m} kcal). Reduce the deficit.'}[k]),{m:p.sex==='m'?1500:1200}))}</div>`).join('')}</div>`;
     h+=planHTML(c);
   }
   h+=`<div class="note" style="margin-top:16px">${esc(nm('Це орієнтовний розрахунок, а не медична порада. Якщо є захворювання, вагітність чи розлади харчування — спершу до лікаря.|Это ориентировочный расчёт, а не медицинский совет. При заболеваниях, беременности или расстройствах питания — сначала к врачу.|This is an estimate, not medical advice. With a medical condition, pregnancy or an eating disorder, see a doctor first.'))}</div>
