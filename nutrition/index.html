@@ -193,10 +193,12 @@ function calc(){
   // carbs: base table is a 10% deficit; every 5% shifts carbs by 5% of the base (maintenance +10%, surplus 10% = +20% ...)
   const base=[2.5,4,5][tier-1]*ffm;
   const shift=p.goal==='cut'?(10-p.pct)/100:p.goal==='gain'?(10+p.pct)/100:.10;
-  const C=base*(1+shift);
-  const kcal=4*P+9*F+4*C;
+  let C=base*(1+shift);
   const warn=[];
-  if(kcal<(male?1500:1200))warn.push('lowK');
+  // women never go below 1100 kcal: the missing calories are added as carbs (protein and fat stay as set)
+  if(!male&&4*P+9*F+4*C<1100){C=(1100-4*P-9*F)/4;warn.push('floorF')}
+  const kcal=4*P+9*F+4*C;
+  if(male&&kcal<1500)warn.push('lowK');
   return{w,lbm,ffm,fatKg:w-ffm,tier,kcal,P,F,C,warn,check:4*P+9*F+4*C};
 }
 
@@ -310,7 +312,9 @@ ${chips([['cut','Дефіцит калорій (схуднення)|Дефици
 <div class="macros"><div class="mc"><b>${Math.round(c.P)} ${esc(nm('г|г|g'))}</b><span>${esc(nm('Білки|Белки|Protein'))}</span></div><div class="mc"><b>${Math.round(c.F)} ${esc(nm('г|г|g'))}</b><span>${esc(nm('Жири|Жиры|Fat'))}</span></div><div class="mc"><b>${Math.round(c.C)} ${esc(nm('г|г|g'))}</b><span>${esc(nm('Вуглеводи|Углеводы|Carbs'))}</span></div></div>
 <div class="note">${esc(tip)}</div>
 ${c.warn.map(k=>`<div class="warn">${esc(fill(nm({
-lowK:'Цільова калорійність нижча за безпечний мінімум (~{m} ккал). Зменш дефіцит.|Целевая калорийность ниже безопасного минимума (~{m} ккал). Уменьши дефицит.|Target calories are below a safe minimum (~{m} kcal). Reduce the deficit.'}[k]),{m:p.sex==='m'?1500:1200}))}</div>`).join('')}</div>`;
+floorF:'Для жінок мінімум 1100 ккал: за твоїми параметрами виходило менше, тому калорії підняті до 1100 за рахунок вуглеводів.|Для женщин минимум 1100 ккал: по твоим параметрам выходило меньше, поэтому калории подняты до 1100 за счёт углеводов.|For women the minimum is 1100 kcal: your numbers came out lower, so calories were raised to 1100 by adding carbs.',
+lowK:'Цільова калорійність нижча за безпечний мінімум (~{m} ккал). Зменш дефіцит.|Целевая калорийность ниже безопасного минимума (~{m} ккал). Уменьши дефицит.|Target calories are below a safe minimum (~{m} kcal). Reduce the deficit.'
+}[k]),{m:p.sex==='m'?1500:1200}))}</div>`).join('')}</div>`;
     h+=planHTML(c);
   }
   h+=`<div class="note" style="margin-top:16px">${esc(nm('Це орієнтовний розрахунок, а не медична порада. Якщо є захворювання, вагітність чи розлади харчування — спершу до лікаря.|Это ориентировочный расчёт, а не медицинский совет. При заболеваниях, беременности или расстройствах питания — сначала к врачу.|This is an estimate, not medical advice. With a medical condition, pregnancy or an eating disorder, see a doctor first.'))}</div>
