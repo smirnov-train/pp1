@@ -1,10 +1,10 @@
 /* Smirnov Programs — shared visuals: glass cards, floating S/P glyphs behind the UI, marble theme. One file for every app. */
 (function(){
 'use strict';
-var K='sp_fx',D={m:'auto',n:3,d:'down',g:1},C=Object.assign({},D);
+var K='sp_fx',D={m:'auto',n:3,d:'down',g:1,t:44},C=Object.assign({},D);
 try{Object.assign(C,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
 var base=(document.currentScript&&document.currentScript.src)||location.href;
-var MARBLE=new URL('marble.svg',base).href;
+var MARBLE=new URL('marble.jpg',base).href;
 function save(){try{localStorage.setItem(K,JSON.stringify(C))}catch(e){}}
 function theme(){return document.documentElement.getAttribute('data-theme')||''}
 function mode(){return C.m!=='auto'?C.m:(theme()==='marble'?'pair':'off')}
@@ -17,12 +17,12 @@ var css=`
 :root[data-theme="marble"] h1{font-weight:700;letter-spacing:.01em}
 :root[data-theme="marble"] header img{filter:hue-rotate(22deg) saturate(.8) brightness(1.08)}
 :root[data-theme="marble"] .big{color:#9a6f1a}
-html:not([data-glass="0"]) .card,html:not([data-glass="0"]) .dayb,html:not([data-glass="0"]) .hb{background:color-mix(in srgb,var(--card) 56%,transparent)!important;-webkit-backdrop-filter:blur(8px) saturate(1.7);backdrop-filter:blur(8px) saturate(1.7);border:1px solid color-mix(in srgb,#fff 55%,transparent)!important;box-shadow:0 8px 28px rgba(0,0,0,.10),inset 0 1px 0 rgba(255,255,255,.55)!important}
+html:not([data-glass="0"]) .card,html:not([data-glass="0"]) .dayb,html:not([data-glass="0"]) .hb{background:color-mix(in srgb,var(--card) var(--gf,56%),transparent)!important;-webkit-backdrop-filter:blur(8px) saturate(1.7);backdrop-filter:blur(8px) saturate(1.7);border:1px solid color-mix(in srgb,#fff 55%,transparent)!important;box-shadow:0 8px 28px rgba(0,0,0,.10),inset 0 1px 0 rgba(255,255,255,.55)!important}
 html:not([data-glass="0"]):is([data-theme="neon"],[data-theme="ocean"],[data-theme="cyber"]) .card,html:not([data-glass="0"]):is([data-theme="neon"],[data-theme="ocean"],[data-theme="cyber"]) .dayb{border-color:color-mix(in srgb,#fff 16%,transparent)!important;box-shadow:0 8px 28px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12)!important}
 @media (prefers-color-scheme:dark){html:not([data-glass="0"]):not([data-theme]) .card,html:not([data-glass="0"])[data-theme="orange"] .card{border-color:color-mix(in srgb,#fff 14%,transparent)!important}}
-html:not([data-glass="0"]) nav{background:color-mix(in srgb,var(--card) 62%,transparent)!important;-webkit-backdrop-filter:blur(20px) saturate(1.7);backdrop-filter:blur(20px) saturate(1.7)}
-html:not([data-glass="0"]) header{background:color-mix(in srgb,var(--bg) 55%,transparent)!important;-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5)}
-html:not([data-glass="0"]) .sh-box,html:not([data-glass="0"]) .mbox{background:color-mix(in srgb,var(--sheet,var(--card)) 78%,transparent)!important;-webkit-backdrop-filter:blur(26px) saturate(1.8);backdrop-filter:blur(26px) saturate(1.8)}
+html:not([data-glass="0"]) nav{background:color-mix(in srgb,var(--card) var(--gn,62%),transparent)!important;-webkit-backdrop-filter:blur(20px) saturate(1.7);backdrop-filter:blur(20px) saturate(1.7)}
+html:not([data-glass="0"]) header{background:color-mix(in srgb,var(--bg) var(--gh,55%),transparent)!important;-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5)}
+html:not([data-glass="0"]) .sh-box,html:not([data-glass="0"]) .mbox{background:color-mix(in srgb,var(--sheet,var(--card)) var(--gs,78%),transparent)!important;-webkit-backdrop-filter:blur(26px) saturate(1.8);backdrop-filter:blur(26px) saturate(1.8)}
 #fxl{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 .fg{position:absolute;left:0;top:0;color:var(--o);opacity:0;will-change:transform,opacity;filter:blur(var(--b,0px))}
 .fg svg{display:block;width:100%;height:100%;overflow:visible}
@@ -83,7 +83,11 @@ function run(){
   for(var j=0;j<Math.ceil(max/2);j++){spawn(false);var q=L.lastChild;if(q)q.style.animationDelay=(-rnd(0,8))+'s'}
   T=setInterval(function(){if(L.querySelectorAll('.fg').length<max)spawn(false)},Math.max(500,11000/max));
 }
-function glass(){document.documentElement.setAttribute('data-glass',C.g?'1':'0')}
+function glass(){
+  var r=document.documentElement,t=Math.max(0,Math.min(95,C.t)),f=100-t;
+  r.setAttribute('data-glass',C.g?'1':'0');
+  r.style.setProperty('--gf',f+'%');r.style.setProperty('--gn',Math.min(95,f+6)+'%');r.style.setProperty('--gh',Math.max(8,f-2)+'%');r.style.setProperty('--gs',Math.max(55,Math.min(96,f+22))+'%');
+}
 
 /* ---------- settings panel ---------- */
 var TX={
@@ -92,6 +96,7 @@ var TX={
  on:{uk:'Увімкнено',ru:'Включено',en:'On'},off:{uk:'Вимкнено',ru:'Выкл',en:'Off'},
  sh:{uk:'Значки на фоні',ru:'Значки на фоне',en:'Background marks'},
  pair:{uk:'SP разом',ru:'SP вместе',en:'SP together'},apart:{uk:'S і P окремо',ru:'S и P отдельно',en:'S and P apart'},
+ gt:{uk:'Прозорість скла',ru:'Прозрачность стекла',en:'Glass transparency'},
  int:{uk:'Кількість і інтенсивність',ru:'Количество и интенсивность',en:'Amount and intensity'},
  dir:{uk:'Напрямок',ru:'Направление',en:'Direction'},
  down:{uk:'⬇ вниз',ru:'⬇ вниз',en:'⬇ down'},up:{uk:'⬆ вгору',ru:'⬆ вверх',en:'⬆ up'},left:{uk:'⬅ вліво',ru:'⬅ влево',en:'⬅ left'},right:{uk:'➡ вправо',ru:'➡ вправо',en:'➡ right'},still:{uk:'✦ на місці, мигають',ru:'✦ на месте, мигают',en:'✦ in place, twinkling'}
@@ -102,12 +107,19 @@ function panel(langFn){
   function draw(){
     var m=mode(),h='';
     h+='<span class="fl2">'+tr('gl')+'</span><div class="fxr"><button data-k="g" data-v="1" class="'+(C.g?'on':'')+'">'+tr('on')+'</button><button data-k="g" data-v="0" class="'+(C.g?'':'on')+'">'+tr('off')+'</button></div>';
+    if(C.g)h+='<span class="fl2" id="fxt">'+tr('gt')+': '+C.t+'%</span><input type="range" min="0" max="95" step="5" value="'+C.t+'" data-k="t">';
     h+='<span class="fl2">'+tr('sh')+'</span><div class="fxr">'+[['off',tr('off')],['pair',tr('pair')],['apart',tr('apart')]].map(function(x){return '<button data-k="m" data-v="'+x[0]+'" class="'+(m===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div>';
     h+='<span class="fl2">'+tr('int')+': '+C.n+'/5</span><input type="range" min="1" max="5" step="1" value="'+C.n+'" data-k="n">';
     h+='<span class="fl2">'+tr('dir')+'</span><div class="fxr">'+['down','up','left','right','still'].map(function(x){return '<button data-k="d" data-v="'+x+'" class="'+(C.d===x?'on':'')+'">'+tr(x)+'</button>'}).join('')+'</div>';
     box.innerHTML=h;
     box.querySelectorAll('button').forEach(function(b){b.onclick=function(){var k=b.dataset.k,v=b.dataset.v;C[k]=(k==='g')?+v:v;save();glass();run();draw()}});
-    var r=box.querySelector('input');r.oninput=function(){C.n=+r.value;save();box.querySelector('.fl2:nth-of-type(3)').textContent=tr('int')+': '+C.n+'/5'};r.onchange=function(){run();draw()};
+    var rs=box.querySelectorAll('input[type=range]');
+    rs.forEach(function(r){
+      r.oninput=function(){
+        if(r.dataset.k==='t'){C.t=+r.value;save();glass();box.querySelector('#fxt').textContent=tr('gt')+': '+C.t+'%'}
+        else{C.n=+r.value;save();r.previousElementSibling.textContent=tr('int')+': '+C.n+'/5'}};
+      r.onchange=function(){if(r.dataset.k==='n'){run()}};
+    });
   }
   draw();return box;
 }
