@@ -320,7 +320,13 @@ lowK:'Цільова калорійність нижча за безпечний
   h+=`<div class="note" style="margin-top:16px">${esc(nm('Це орієнтовний розрахунок, а не медична порада. Якщо є захворювання, вагітність чи розлади харчування — спершу до лікаря.|Это ориентировочный расчёт, а не медицинский совет. При заболеваниях, беременности или расстройствах питания — сначала к врачу.|This is an estimate, not medical advice. With a medical condition, pregnancy or an eating disorder, see a doctor first.'))}</div>
 <button class="btn" id="reset">${esc(nm('Почати спочатку|Начать сначала|Start over'))}</button>`;
   const keep=window.scrollY;
-  $('#app').innerHTML=h;
+  {const app=$('#app'),ae=document.activeElement;
+    if(ae&&ae.id==='w'&&app.firstElementChild&&app.firstElementChild.contains(ae)){
+      // keep the weight card (and the focused input, caret and keyboard) untouched while typing; refresh the rest
+      const t=document.createElement('div');t.innerHTML=h;
+      while(app.children.length>1)app.lastElementChild.remove();
+      while(t.children.length>1)app.appendChild(t.children[1]);
+    }else app.innerHTML=h}
   bind();
   window.scrollTo(0,keep);
 }
@@ -375,7 +381,7 @@ ${chips([[2,'2|2|2'],[3,'3|3|3'],[4,'4|4|4'],[5,'5|5|5'],[6,'6|6|6']],N,'meals')
 function syncQ(){const a=$('#q1'),w=$('#q2');if(a)Q.a=a.value;if(w)Q.w=w.value}
 function bind(){
   ['q1','q2'].forEach(id=>{const e=$('#'+id);if(e)e.oninput=()=>syncQ()});
-  const w=$('#w');if(w)w.oninput=()=>{S.p.w=w.value;save();clearTimeout(w._t);w._t=setTimeout(()=>{const a=w.selectionStart;render();const n=$('#w');if(n){n.focus();try{n.setSelectionRange(a,a)}catch(e){}}},500)};
+  const w=$('#w');if(w)w.oninput=()=>{S.p.w=w.value;save();clearTimeout(w._t);w._t=setTimeout(render,400)};
   document.querySelectorAll('[data-fn]').forEach(b=>b.onclick=()=>act(b));
   const r=$('#reset');if(r)r.onclick=()=>{if(confirm(nm('Почати спочатку? Усі дані буде очищено.|Начать сначала? Все данные будут очищены.|Start over? All data will be cleared.'))){const l=S.lang;S={lang:l,p:{sex:'',w:'',bf:0,goal:'',pct:10,sess:-1,steps:0},meals:3,ex:[],view:'cooked',plan:{}};save();render()}};
 }
