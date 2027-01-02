@@ -429,7 +429,6 @@ function act(b){
   else if(fn==='unsnack'){daySn().splice(+b.dataset.m,1)}
   else if(fn==='unfix'){delete dayOv()[+b.dataset.m]}
   else if(fn==='m_manual'){syncQ();return openForm({})}
-  else if(fn==='m_bar'){syncQ();return barSheet()}
   else if(fn==='m_photo'){syncQ();PH_CODE='';return photoSheet()}
   else if(fn==='m_find'){syncQ();return findSheet()}
   else if(fn==='again'){const c0=calc(),m=ensurePlan(S.meals,c0)[+b.dataset.m];const k=pickMeal(m.type,c0&&c0.C*TPL[S.meals][+b.dataset.m][1]>90);Object.assign(m,k)}
@@ -455,7 +454,7 @@ function fixedHTML(i,e,N,m){
 function extraHTML(c){
   return `<div class="card"><h2>${esc(nm('Змінити прийом їжі|Изменить приём пищи|Change a meal'))}</h2>
 <label class="l">${esc(nm('Я з’їв(ла) замість запланованого|Я съел(а) вместо запланированного|I ate instead of the plan'))}</label>
-<div class="trio"><button type="button" class="btn2" data-fn="m_manual">✍ ${esc(nm('Вручну|Вручную|Manual'))}</button><button type="button" class="btn2" data-fn="m_bar">▮▯▮ ${esc(nm('Штрих-код|Штрих-код|Barcode'))}</button><button type="button" class="btn2" data-fn="m_photo">📷 ${esc(nm('Фото складу|Фото состава|Label photo'))}</button></div>
+<div class="trio"><button type="button" class="btn2" data-fn="m_manual">✍ ${esc(nm('Вручну|Вручную|Manual'))}</button><button type="button" class="btn2" data-fn="m_photo">📷 ${esc(nm('Фото складу|Фото состава|Label photo'))}</button></div>
 <label class="l" style="margin-top:16px">${esc(nm('Хочу замість запланованого|Хочу вместо запланированного|I want instead of the plan'))}</label>
 <div class="row2"><input type="text" class="inp" id="q2" placeholder="${esc(nm('напр. шаурма, піца, сирники…|напр. шаурма, пицца, сырники…|e.g. shawarma, pizza…'))}" value="${esc(Q.w)}"><button type="button" class="btn2 go" data-fn="m_find">${esc(nm('Знайти|Найти|Find'))}</button></div>
 <div class="hint">${esc(nm('Страву буде розкладено на інгредієнти й підігнано під норму.|Блюдо будет разложено на ингредиенты и подогнано под норму.|The dish is split into ingredients and fitted to your target.'))}</div></div>`;
@@ -511,7 +510,7 @@ function formSheet(){
 <div class="seg"><button type="button" data-sh="basis" data-v="portion" class="${f.basis==='portion'?'on':''}">${esc(nm('на всю порцію|на всю порцию|per portion'))}</button><button type="button" data-sh="basis" data-v="100" class="${f.basis==='100'?'on':''}">${esc(nm('на 100 г|на 100 г|per 100 g'))}</button></div>`;
   }
   if(f.mode==='auto'||f.basis==='100')h+=`<label class="l">${esc(nm('Скільки грамів з’їв(ла)|Сколько граммов съел(а)|Grams eaten'))}</label><input type="number" class="inp" id="gin" data-f="g" inputmode="decimal" value="${esc(f.g)}">`;
-  if(f.mode==='auto')h+=`<div id="sug" style="margin-top:8px">${matchHTML(f)}</div>${f.code?`<button type="button" class="linkb" data-sh="photofill">📷 ${esc(nm('Сфотографувати склад на упаковці|Сфотографировать состав на упаковке|Photograph the label'))}</button>`:''}<button type="button" class="linkb" data-sh="tocustom">${esc(nm('Ввести Б/Ж/В самому (з упаковки)|Ввести Б/Ж/У самому (с упаковки)|Enter P/F/C myself (from the pack)'))}</button>`;
+  if(f.mode==='auto')h+=`<div id="sug" style="margin-top:8px">${matchHTML(f)}</div><button type="button" class="linkb" data-sh="tocustom">${esc(nm('Ввести Б/Ж/В самому (з упаковки)|Ввести Б/Ж/У самому (с упаковки)|Enter P/F/C myself (from the pack)'))}</button>`;
   else h+=`<div class="trio3"><div><label class="l">${esc(nm('Білки, г|Белки, г|Protein, g'))}</label><input type="number" class="inp" data-f="P" inputmode="decimal" value="${esc(f.P)}"></div><div><label class="l">${esc(nm('Жири, г|Жиры, г|Fat, g'))}</label><input type="number" class="inp" data-f="F" inputmode="decimal" value="${esc(f.F)}"></div><div><label class="l">${esc(nm('Вуглеводи, г|Углеводы, г|Carbs, g'))}</label><input type="number" class="inp" data-f="C" inputmode="decimal" value="${esc(f.C)}"></div></div><button type="button" class="linkb" data-sh="toauto">${esc(nm('← Порахувати автоматично за назвою|← Посчитать автоматически по названию|← Calculate automatically from the name'))}</button>`;
   h+=`<div class="prev" id="prev"></div>
 <label class="l">${esc(nm('Замість якого прийому?|Вместо какого приёма?|Instead of which meal?'))}</label>${mealChips(f.meal,'fmeal')}
@@ -519,50 +518,6 @@ function formSheet(){
   sheet(h);updPrev();updMatch();
 }
 function openForm(o){o=o||{};SH={type:'form',f:Object.assign({code:'',n:Q.a||'',mode:o.mode||(o.P!=null||o.basis?'custom':'auto'),m:null,basis:'portion',g:'',P:'',F:'',C:'',meal:null,img:'',note:''},o)};formSheet()}
-/* barcode */
-async function offLookup(code){
-  const u=`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(code)}.json?fields=product_name,product_name_uk,product_name_ru,nutriments,serving_quantity`;
-  const r=await fetch(u),j=await r.json();
-  if(!j||j.status!==1||!j.product)return null;
-  const p=j.product,n=p.nutriments||{};
-  const v=k=>n[k]!=null?String(Math.round(n[k]*10)/10):'';
-  const nm_=(S.lang==='ru'&&p.product_name_ru)||(S.lang==='uk'&&p.product_name_uk)||p.product_name||'';
-  return{n:nm_,P:v('proteins_100g'),F:v('fat_100g'),C:v('carbohydrates_100g'),g:p.serving_quantity?String(Math.round(p.serving_quantity)):'100'};
-}
-async function doCode(code){
-  code=String(code).replace(/\D/g,'');if(code.length<6)return;
-  stopCam();const st=$('#bst');if(st)st.textContent=nm('Шукаю в базі…|Ищу в базе…|Looking up…');
-  if(apiUrl()&&!(S.codes||{})[code]){try{const r=await fetch(apiUrl()+'/code/'+code);if(r.ok){const sh=await r.json();return openForm(Object.assign({code,mode:'custom',note:nm('Продукт із спільної бази. Вкажи, скільки з’їв(ла).|Продукт из общей базы. Укажи, сколько съел(а).|From the shared database. Enter how much you ate.')},sh))}}catch(e){}}
-  const mem=(S.codes||{})[code];if(mem)return openForm(Object.assign({code,mode:'custom',note:nm('Продукт збережено раніше за цим штрих-кодом. Вкажи, скільки з’їв(ла).|Продукт сохранён ранее по этому штрих-коду. Укажи, сколько съел(а).|Saved earlier for this barcode. Enter how much you ate.')},mem));
-  try{
-    const o=await offLookup(code);
-    if(!o)return openForm({code,mode:'auto',note:nm('Цього штрих-коду немає в базі. Знайди продукт за назвою або введи цифри з упаковки — наступного разу скан спрацює сам.|Этого штрих-кода нет в базе. Найди продукт по названию или введи цифры с упаковки — в следующий раз скан сработает сам.|This barcode is not in the database. Find the product by name or enter the numbers from the pack — next time the scan will work by itself.')});
-    if(!o.P&&!o.F&&!o.C)return openForm({code,basis:'100',n:o.n,note:nm('Продукт знайдено, але в базі немає даних про БЖВ. Введи цифри з упаковки (на 100 г).|Продукт найден, но в базе нет данных о БЖУ. Введи цифры с упаковки (на 100 г).|Product found, but the database has no macros. Enter the numbers from the pack (per 100 g).')});
-    openForm(Object.assign({code,basis:'100',note:nm('Дані з відкритої бази Open Food Facts — перевір їх і вкажи, скільки грамів з’їв(ла).|Данные из открытой базы Open Food Facts — проверь их и укажи, сколько граммов съел(а).|Data from the open Open Food Facts database — check it and enter how many grams you ate.')},o));
-  }catch(e){
-    openForm({code,mode:'auto',note:nm('Немає інтернету або база недоступна. Знайди продукт за назвою або введи цифри з упаковки.|Нет интернета или база недоступна. Найди продукт по названию или введи цифры с упаковки.|No internet or the database is down. Find the product by name or enter the numbers.')});
-  }
-}
-async function barSheet(){
-  SH={type:'bar'};
-  const can='BarcodeDetector' in window&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia;
-  sheet(`<h2>${esc(nm('Штрих-код|Штрих-код|Barcode'))}</h2>
-${can?`<video id="cam" class="cam" playsinline muted></video>`:`<div class="warn">${esc(nm('Сканування камерою тут недоступне (потрібен Chrome на Android). Введи номер під штрих-кодом.|Сканирование камерой здесь недоступно (нужен Chrome на Android). Введи номер под штрих-кодом.|Camera scanning is not available here (needs Chrome on Android). Type the number under the barcode.'))}</div>`}
-<div id="bst" class="hint">${can?esc(nm('Наведи камеру на штрих-код.|Наведи камеру на штрих-код.|Point the camera at the barcode.')):''}</div>
-<div class="row2"><input type="number" class="inp" id="bnum" inputmode="numeric" placeholder="4820000000000"><button type="button" class="btn2 go" data-sh="bgo">${esc(nm('Знайти|Найти|Find'))}</button></div>
-<button type="button" class="btn2 full" data-sh="bmanual">✍ ${esc(nm('Ввести вручну без коду|Ввести вручную без кода|Enter manually instead'))}</button>`);
-  if(!can)return;
-  try{
-    STREAM=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
-    const v=$('#cam');if(!v){stopCam();return}v.srcObject=STREAM;await v.play();
-    const det=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e']});
-    const tick=async()=>{
-      if(!STREAM||!SH||SH.type!=='bar')return;
-      try{const r=await det.detect(v);if(r.length){doCode(r[0].rawValue);return}}catch(e){}
-      setTimeout(tick,250);
-    };tick();
-  }catch(e){const st=$('#bst');if(st)st.textContent=nm('Немає доступу до камери — введи номер.|Нет доступа к камере — введи номер.|No camera access — type the number.')}
-}
 /* label photo + OCR */
 function parseLabel(t){
   t=String(t).replace(/\r/g,'\n').replace(/,/g,'.');
@@ -669,17 +624,11 @@ function shAct(b){
   if(a==='fmeal'){SH.f.meal=v==='s'?'s':+v;return formSheet()}
   if(a==='bmanual')return openForm({code:SH&&SH.f?SH.f.code:''});
   if(a==='saveapi'){S.api=($('#apiu')||{}).value||'';save();return photoSheet()}
-  if(a==='photofill'){PH_CODE=SH.f.code||'';return photoSheet()}
-  if(a==='bgo')return doCode(($('#bnum')||{}).value||'');
   if(a==='saveform'){
     const f=SH.f,t=fTot(f);
     if(f.meal==null||!(t.P+t.F+t.C>0)){const w=$('#prev');if(w)w.textContent=f.meal==null&&t.P+t.F+t.C>0?nm('Обери, замість якого прийому.|Выбери, вместо какого приёма.|Pick which meal it replaces.'):nm('Не вистачає даних: назва продукту або Б/Ж/В.|Не хватает данных: название продукта или Б/Ж/У.|Missing data: a product name or P/F/C.');return}
     const gg=f.mode==='auto'?(fGrams(f)||(f.m?per100(f.m).G:0)):(f.basis==='100'?fGrams(f):0);
     {const e={P:t.P,F:t.F,C:t.C,k:kc(t.P,t.F,t.C),items:[{n:cleanName(f.n)||f.n||nm('Їжа|Еда|Food'),g:Math.round(gg)}]};if(f.meal==='s')daySn().push(e);else dayOv()[f.meal]=e}
-    if(f.code){S.codes=S.codes||{};
-      if(f.mode==='auto'&&f.m){const p=per100(f.m);S.codes[f.code]={n:cleanName(f.n)||nm(p.d[1]),basis:'100',P:String(r1(p.P)),F:String(r1(p.F)),C:String(r1(p.C)),g:String(Math.round(gg)||p.G)}}
-      else S.codes[f.code]={n:cleanName(f.n)||f.n,basis:f.basis,P:f.P,F:f.F,C:f.C,g:String(Math.round(gg)||'')}}
-    if(f.code&&apiUrl()&&S.codes&&S.codes[f.code])fetch(apiUrl()+'/code/'+f.code,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(S.codes[f.code])}).catch(()=>{});
     Q.a='';sheet(null);save();return render();
   }
   if(a==='usedish'){SH.f.m=v;return formSheet()}
