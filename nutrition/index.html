@@ -31,13 +31,6 @@
 :root[data-theme="cyber"] header img{filter:hue-rotate(290deg) saturate(1.6)}
 :root[data-theme="sun"] header img{filter:grayscale(1) brightness(.3)}
 :root[data-theme="volt"] header img{filter:hue-rotate(205deg) saturate(1.6)}
-:root[data-theme="marble"]{--bg:#f3f0ea;--card:rgba(255,255,255,.82);--text:#1b1813;--muted:#766b56;--line:#e4d8b8;--o:#9a6f1a;--os:#f7edd2;--ok:#5b7a3a;--bad:#a3352b;--on:#fff;--wbg:#f8e3df;--r:14px;--rs:10px;--font:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--hf:var(--font);--shadow:0 6px 22px rgba(120,95,40,.10);--sheet:#faf7f0;color-scheme:light}
-:root[data-theme="marble"] body{background:var(--bg) url(img/marble.svg) center/cover fixed no-repeat}
-:root[data-theme="marble"] .card{backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
-:root[data-theme="marble"] .brand{letter-spacing:.32em;color:#b08a3a;font-weight:600}
-:root[data-theme="marble"] h1{font-weight:700;letter-spacing:.01em}
-:root[data-theme="marble"] header img{filter:hue-rotate(22deg) saturate(.8) brightness(1.08)}
-:root[data-theme="marble"] .big{color:#9a6f1a}
 :root[data-theme="neon"],:root[data-theme="ocean"],:root[data-theme="cyber"]{--body:#8d857d;--shorts:#3d3732}
 :root[data-theme="neon"],:root[data-theme="ocean"],:root[data-theme="cyber"]{color-scheme:dark}
 h1,h2,.big{font-family:var(--hf,inherit)}
@@ -48,9 +41,6 @@ h1,h2{text-transform:var(--ht,none)}
 .thm button{border:2px solid var(--line);border-radius:12px;padding:10px 4px;font:700 12px var(--font);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px}
 .thm button.on{border-color:var(--o);box-shadow:0 0 0 2px var(--o)}
 .thm i{display:block;width:22px;height:22px;border-radius:50%}
-.fl{position:fixed;top:0;z-index:60;pointer-events:none;font:700 var(--fs,24px)/1 "Iowan Old Style","Palatino Linotype",Georgia,serif;background:linear-gradient(135deg,#a87a20,#f2d98e 50%,#a87a20);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 1px rgba(110,80,20,.4));animation:flfall var(--du,9s) linear forwards;will-change:transform}
-.fl.pr{letter-spacing:-.2em}
-@keyframes flfall{0%{transform:translate3d(0,-12vh,0) rotate(var(--r0,0deg));opacity:0}8%{opacity:.85}90%{opacity:.85}100%{transform:translate3d(var(--dx,0),112vh,0) rotate(var(--r1,40deg));opacity:0}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
 body{background:var(--bg);color:var(--text);font-family:var(--font);padding-bottom:calc(30px + env(safe-area-inset-bottom))}
@@ -123,11 +113,12 @@ input[type=number]:focus,#w:focus{outline:none;border-color:var(--o)}
 <body>
 <header><img src="icon-192.png?v=2" alt="SP"><div><div class="brand">Smirnov Programs</div><h1 id="h1"></h1></div><button type="button" class="gear" id="gear">⚙</button></header>
 <main id="app"></main>
+<script src="../fx.js"></script>
 <script src="dishes.js"></script>
 <script>
 'use strict';
 /* ---------- i18n ---------- */
-let S={lang:'uk',theme:'orange',fx:'pair',p:{sex:'',w:'',bf:0,goal:'',pct:10,sess:-1,steps:0},meals:3,ex:[],view:'cooked',plan:{}};
+let S={lang:'uk',theme:'orange',p:{sex:'',w:'',bf:0,goal:'',pct:10,sess:-1,steps:0},meals:3,ex:[],view:'cooked',plan:{}};
 const KEY='nutri_v1';
 const IDX={uk:0,ru:1,en:2};
 const nm=s=>{const a=s.split('|');return a[IDX[S.lang]]||a[0]};
@@ -422,7 +413,7 @@ function bind(){
   ['q1','q2'].forEach(id=>{const e=$('#'+id);if(e)e.oninput=()=>syncQ()});
   const w=$('#w');if(w)w.oninput=()=>{S.p.w=w.value;save();clearTimeout(w._t);w._t=setTimeout(render,400)};
   document.querySelectorAll('[data-fn]').forEach(b=>b.onclick=()=>act(b));
-  const r=$('#reset');if(r)r.onclick=()=>{if(confirm(nm('Почати спочатку? Усі дані буде очищено.|Начать сначала? Все данные будут очищены.|Start over? All data will be cleared.'))){const l=S.lang;S={lang:l,theme:S.theme,fx:S.fx,p:{sex:'',w:'',bf:0,goal:'',pct:10,sess:-1,steps:0},meals:3,ex:[],view:'cooked',plan:{}};save();render()}};
+  const r=$('#reset');if(r)r.onclick=()=>{if(confirm(nm('Почати спочатку? Усі дані буде очищено.|Начать сначала? Все данные будут очищены.|Start over? All data will be cleared.'))){const l=S.lang;S={lang:l,theme:S.theme,p:{sex:'',w:'',bf:0,goal:'',pct:10,sess:-1,steps:0},meals:3,ex:[],view:'cooked',plan:{}};save();render()}};
 }
 function act(b){
   const fn=b.dataset.fn,v=b.dataset.v;
@@ -660,35 +651,20 @@ function applyTheme(){
   if(!THEMES[S.theme])S.theme='orange';
   document.documentElement.setAttribute('data-theme',S.theme);
   const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()||'#ff6f1e';
-  applyFx();
-}
-function applyFx(){
-  clearInterval(FXT);FXT=null;document.querySelectorAll('.fl').forEach(e=>e.remove());
-  if(S.theme!=='marble'||S.fx==='off')return;
-  const spawn=()=>{
-    if(document.hidden||document.querySelectorAll('.fl').length>16)return;
-    const e=document.createElement('div'),pair=S.fx==='pair';
-    e.className='fl'+(pair?' pr':'');e.textContent=pair?'SP':(Math.random()<.5?'S':'P');
-    const st=e.style;st.left=(Math.random()*94)+'vw';st.setProperty('--fs',(16+Math.random()*22)+'px');st.setProperty('--du',(7+Math.random()*6)+'s');
-    st.setProperty('--dx',((Math.random()-.5)*90)+'px');st.setProperty('--r0',((Math.random()-.5)*50)+'deg');st.setProperty('--r1',((Math.random()-.5)*160)+'deg');
-    e.onanimationend=()=>e.remove();document.body.appendChild(e);
-  };
-  spawn();FXT=setInterval(spawn,850);
 }
 function settingsSheet(){
   SH={type:'settings'};
   let h=`<h2>${esc(nm('Налаштування|Настройки|Settings'))}</h2>
 <label class="l">${esc(nm('Мова|Язык|Language'))}</label>${`<div class="seg">`+[['uk','Українська'],['ru','Русский'],['en','English']].map(([k,l])=>`<button type="button" data-sh="slang" data-v="${k}" class="${S.lang===k?'on':''}">${l}</button>`).join('')+'</div>'}
 <label class="l">${esc(nm('Стиль|Стиль|Style'))}</label><div class="thm">${Object.keys(THEMES).map(k=>{const [n,bg,ac]=THEMES[k];const dk=['neon','ocean','cyber'].includes(k);return `<button type="button" data-sh="stheme" data-v="${k}" class="${S.theme===k?'on':''}" style="background:${bg};color:${dk?'#eaf0f6':'#1d1b19'}"><i style="background:${ac}"></i>${esc(nm(n))}</button>`}).join('')}</div>`;
-  if(S.theme==='marble')h+=`<label class="l">${esc(nm('Літери, що падають|Падающие буквы|Falling letters'))}</label><div class="seg">`+[['off','Вимкнено|Выкл|Off'],['pair','SP разом|SP вместе|SP together'],['apart','S і P окремо|S и P отдельно|S and P apart']].map(([k,l])=>`<button type="button" data-sh="sfx" data-v="${k}" class="${S.fx===k?'on':''}">${esc(nm(l))}</button>`).join('')+'</div>';
-  sheet(h);SH={type:'settings'};
+  h+=`<label class="l">${esc((window.SPFX&&SPFX.titles||{})[S.lang]||'')}</label><div id="fxp"></div>`;
+  sheet(h);SH={type:'settings'};const fp=$('#fxp');if(fp&&window.SPFX)fp.append(SPFX.panel(()=>S.lang));
 }
 function shAct(b){
   const a=b.dataset.sh,v=b.dataset.v;
   if(a==='close')return sheet(null);
   if(a==='slang'){S.lang=v;save();render();return settingsSheet()}
   if(a==='stheme'){S.theme=v;save();applyTheme();return settingsSheet()}
-  if(a==='sfx'){S.fx=v;save();applyFx();return settingsSheet()}
   if(a==='basis'){SH.f.basis=v;return formSheet()}
   if(a==='fmeal'){SH.f.meal=v==='s'?'s':+v;return formSheet()}
   if(a==='bmanual')return openForm({code:SH&&SH.f?SH.f.code:''});
