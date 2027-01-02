@@ -284,7 +284,7 @@ function render(){
   let h='';
   h+=`<div class="card"><h2>${esc(nm('1. Стать і вага|1. Пол и вес|1. Sex and weight'))}</h2>
 ${chips([['m','Чоловік|Мужчина|Male'],['f','Жінка|Женщина|Female']],p.sex,'sex')}
-<label class="l">${esc(nm('Вага, кг|Вес, кг|Weight, kg'))}</label><input type="number" id="w" inputmode="decimal" min="30" max="300" step="0.1" value="${esc(p.w)}" placeholder="75"></div>`;
+<label class="l">${esc(nm('Вага, кг|Вес, кг|Weight, kg'))}</label><input type="text" id="w" inputmode="decimal" autocomplete="off" pattern="[0-9]*[.,]?[0-9]*" value="${esc(p.w)}" placeholder="75"></div>`;
   if(p.sex){
     h+=`<div class="card"><h2>${esc(nm('2. Яке тіло найбільше схоже на твоє?|2. Какое тело больше всего похоже на твоё?|2. Which body looks most like yours?'))}</h2>
 <div class="hint">${esc(nm('Це лише приблизна оцінка відсотка жиру. Не впевнений(а) — обери найближче.|Это лишь приблизительная оценка процента жира. Не уверен(а) — выбери ближайшее.|This is only a rough estimate of body fat. Not sure? Pick the closest.'))}</div>
@@ -342,7 +342,8 @@ ${chips([[2,'2|2|2'],[3,'3|3|3'],[4,'4|4|4'],[5,'5|5|5'],[6,'6|6|6']],N,'meals')
   h+=`<div class="card"><h2>${esc(nm('Твоє меню на день|Твоё меню на день|Your meal plan'))}</h2>
 <div class="tabs"><button type="button" data-fn="view" data-v="cooked" class="${S.view==='cooked'?'on':''}">${esc(nm('У готовому вигляді|В готовом виде|Cooked'))}</button><button type="button" data-fn="view" data-v="raw" class="${S.view==='raw'?'on':''}">${esc(nm('У сирому (сухому) вигляді|В сыром (сухом) виде|Raw (dry)'))}</button></div>`;
   const day={P:0,F:0,C:0,k:0};
-  const ov=dayOv();let fx={P:0,F:0,C:0},fs=0;
+  const ov=dayOv(),sn=daySn();let fx={P:0,F:0,C:0},fs=0;
+  sn.forEach(e=>{fx.P+=e.P;fx.F+=e.F;fx.C+=e.C});
   pl.forEach((m,i)=>{if(ov[i]){fx.P+=ov[i].P;fx.F+=ov[i].F;fx.C+=ov[i].C}else fs+=tpl[i][1]});
   const rem={P:Math.max(0,c.P-fx.P),F:Math.max(0,c.F-fx.F),C:Math.max(0,c.C-fx.C)};
   pl.forEach((m,i)=>{
@@ -364,6 +365,7 @@ ${chips([[2,'2|2|2'],[3,'3|3|3'],[4,'4|4|4'],[5,'5|5|5'],[6,'6|6|6']],N,'meals')
     });
     h+=`<button type="button" class="again" data-fn="again" data-m="${i}">🔄 ${esc(nm('Інший варіант|Другой вариант|Another option'))}</button></div>`;
   });
+  sn.forEach((e,j)=>{h+=snackHTML(j,e);day.P+=e.P;day.F+=e.F;day.C+=e.C;day.k+=e.k});
   h+=`<div class="tot"><b>${esc(nm('Разом за день|Итого за день|Day total'))}:</b> ${Math.round(day.k)} ${esc(nm('ккал|ккал|kcal'))} · ${nm('Б|Б|P')} ${Math.round(day.P)} · ${nm('Ж|Ж|F')} ${Math.round(day.F)} · ${nm('В|У|C')} ${Math.round(day.C)}<br><span style="color:var(--muted)">${esc(nm('Ціль|Цель|Target'))}: ${Math.round(c.kcal)} ${esc(nm('ккал|ккал|kcal'))} · ${nm('Б|Б|P')} ${Math.round(c.P)} · ${nm('Ж|Ж|F')} ${Math.round(c.F)} · ${nm('В|У|C')} ${Math.round(c.C)}</span></div>
 <div class="note">${S.view==='cooked'?esc(nm('Вага круп, м’яса й риби — після приготування, орієнтовно: залежить від способу готування. Круп варіть без олії та цукру.|Вес круп, мяса и рыбы — после приготовления, ориентировочно: зависит от способа готовки. Крупы варите без масла и сахара.|Weights of grains, meat and fish are cooked weights, approximate: they depend on how you cook. Boil grains without oil or sugar.')):esc(nm('Вага круп — у сухому вигляді, м’яса й риби — у сирому, до приготування.|Вес круп — в сухом виде, мяса и рыбы — в сыром, до приготовления.|Grains are dry weights, meat and fish are raw weights, before cooking.'))}</div></div>`;
   {const dF=day.F-c.F,dK=day.k-c.kcal;if(dF>3||dK>60)h+=`<div class="warn">${esc(fill(nm('Норму перевищено: {a}. Решту прийомів зменшено до мінімуму.|Норма превышена: {a}. Остальные приёмы уменьшены до минимума.|Target exceeded: {a}. The remaining meals are cut to the minimum.'),{a:[dK>60?'+'+Math.round(dK)+' '+nm('ккал|ккал|kcal'):'',dF>3?nm('жири|жиры|fat')+' +'+Math.round(dF)+' '+nm('г|г|g'):''].filter(Boolean).join(', ')}))}</div>`}
@@ -388,6 +390,7 @@ function act(b){
   else if(fn==='meals')S.meals=+v;
   else if(fn==='view')S.view=v;
   else if(fn==='exc'||fn==='exf'){const i=S.ex.indexOf(v);if(i>=0)S.ex.splice(i,1);else S.ex.push(v)}
+  else if(fn==='unsnack'){daySn().splice(+b.dataset.m,1)}
   else if(fn==='unfix'){delete dayOv()[+b.dataset.m]}
   else if(fn==='m_manual'){syncQ();return openForm({})}
   else if(fn==='m_bar'){syncQ();return barSheet()}
@@ -399,9 +402,15 @@ function act(b){
 }
 /* ---------- day log: replaced meals ---------- */
 const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function daySn(){dayOv();return S.day.x||(S.day.x=[])}
 function dayOv(){if(!S.day||S.day.d!==todayStr())S.day={d:todayStr(),ov:{}};return S.day.ov[S.meals]||(S.day.ov[S.meals]={})}
 const kc=(P,F,C)=>4*P+9*F+4*C;
 const r1=x=>Math.round(x*10)/10;
+function snackHTML(j,e){
+  let h=`<div class="meal fixedm"><div class="mh"><b>🍎 ${esc(nm('Перекус|Перекус|Snack'))}</b><span>${Math.round(e.k)} ${esc(nm('ккал|ккал|kcal'))} · ${nm('Б|Б|P')} ${Math.round(e.P)} · ${nm('Ж|Ж|F')} ${Math.round(e.F)} · ${nm('В|У|C')} ${Math.round(e.C)}</span></div>`;
+  e.items.forEach(x=>{h+=`<div class="ing"><div class="nm"><span class="n2">${esc(x.u?nm(x.n):x.n)}</span></div><span class="g">${x.g?x.g+' '+esc(nm('г|г|g')):''}</span></div>`});
+  return h+`<div class="note" style="margin:4px 0 0">${esc(nm('Додано вручну — прийоми за планом перераховані.|Добавлено вручную — приёмы по плану пересчитаны.|Added manually — planned meals are recalculated.'))}</div><button type="button" class="again" data-fn="unsnack" data-m="${j}">↩ ${esc(nm('Прибрати перекус|Убрать перекус|Remove snack'))}</button></div>`;
+}
 function fixedHTML(i,e,N,m){
   let h=`<div class="meal fixedm"><div class="mh"><b>✅ ${esc(mealName(N,i,m.type))}</b><span>${Math.round(e.k)} ${esc(nm('ккал|ккал|kcal'))} · ${nm('Б|Б|P')} ${Math.round(e.P)} · ${nm('Ж|Ж|F')} ${Math.round(e.F)} · ${nm('В|У|C')} ${Math.round(e.C)}</span></div>`;
   e.items.forEach(x=>{h+=`<div class="ing"><div class="nm"><span class="n2">${esc(x.u?nm(x.n):x.n)}</span></div><span class="g">${x.g?x.g+' '+esc(nm('г|г|g')):''}</span></div>`});
@@ -429,7 +438,7 @@ function sheet(html){
 }
 function mealChips(sel,fn){
   const N=S.meals,pl=ensurePlan(N,calc()),ov=dayOv();
-  return `<div class="seg">`+pl.map((m,i)=>`<button type="button" data-sh="${fn}" data-v="${i}" class="${sel===i?'on':''}">${ov[i]?'✅ ':''}${esc(mealName(N,i,m.type))}</button>`).join('')+'</div>';
+  return `<div class="seg">`+pl.map((m,i)=>`<button type="button" data-sh="${fn}" data-v="${i}" class="${sel===i?'on':''}">${ov[i]?'✅ ':''}${esc(mealName(N,i,m.type))}</button>`).join('')+`<button type="button" data-sh="${fn}" data-v="s" class="${sel==='s'?'on':''}">🍎 ${esc(nm('Перекус|Перекус|Snack'))}</button></div>`;
 }
 const nG=x=>parseFloat(String(x).replace(',','.'))||0;
 function per100(id){const d=DISHES.find(x=>x[0]===id),it=dishItems(d,1),t=dishTot(it),G=it.reduce((q,x)=>q+x.g,0)||100;return{P:t.P/G*100,F:t.F/G*100,C:t.C/G*100,G,d}}
@@ -602,7 +611,7 @@ function shAct(b){
   const a=b.dataset.sh,v=b.dataset.v;
   if(a==='close')return sheet(null);
   if(a==='basis'){SH.f.basis=v;return formSheet()}
-  if(a==='fmeal'){SH.f.meal=+v;return formSheet()}
+  if(a==='fmeal'){SH.f.meal=v==='s'?'s':+v;return formSheet()}
   if(a==='bmanual')return openForm({code:SH&&SH.f?SH.f.code:''});
   if(a==='saveapi'){S.api=($('#apiu')||{}).value||'';save();return photoSheet()}
   if(a==='photofill'){PH_CODE=SH.f.code||'';return photoSheet()}
@@ -611,7 +620,7 @@ function shAct(b){
     const f=SH.f,t=fTot(f);
     if(f.meal==null||!(t.P+t.F+t.C>0)){const w=$('#prev');if(w)w.textContent=f.meal==null&&t.P+t.F+t.C>0?nm('Обери, замість якого прийому.|Выбери, вместо какого приёма.|Pick which meal it replaces.'):nm('Не вистачає даних: назва продукту або Б/Ж/В.|Не хватает данных: название продукта или Б/Ж/У.|Missing data: a product name or P/F/C.');return}
     const gg=f.mode==='auto'?(fGrams(f)||(f.m?per100(f.m).G:0)):(f.basis==='100'?fGrams(f):0);
-    dayOv()[f.meal]={P:t.P,F:t.F,C:t.C,k:kc(t.P,t.F,t.C),items:[{n:cleanName(f.n)||f.n||nm('Їжа|Еда|Food'),g:Math.round(gg)}]};
+    {const e={P:t.P,F:t.F,C:t.C,k:kc(t.P,t.F,t.C),items:[{n:cleanName(f.n)||f.n||nm('Їжа|Еда|Food'),g:Math.round(gg)}]};if(f.meal==='s')daySn().push(e);else dayOv()[f.meal]=e}
     if(f.code){S.codes=S.codes||{};
       if(f.mode==='auto'&&f.m){const p=per100(f.m);S.codes[f.code]={n:cleanName(f.n)||nm(p.d[1]),basis:'100',P:String(r1(p.P)),F:String(r1(p.F)),C:String(r1(p.C)),g:String(Math.round(gg)||p.G)}}
       else S.codes[f.code]={n:cleanName(f.n)||f.n,basis:f.basis,P:f.P,F:f.F,C:f.C,g:String(Math.round(gg)||'')}}
@@ -622,13 +631,13 @@ function shAct(b){
   if(a==='tocustom'){const f=SH.f;if(f.m){const p=per100(f.m);f.P=String(r1(p.P));f.F=String(r1(p.F));f.C=String(r1(p.C));f.basis='100';if(!f.g)f.g=String(nameGrams(f.n)||p.G)}f.mode='custom';return formSheet()}
   if(a==='toauto'){SH.f.mode='auto';return formSheet()}
   if(a==='dish'){const d=DISHES.find(x=>x[0]===v);SH={type:'dish',d,f:1,meal:null};return dishSheet()}
-  if(a==='dmeal'){SH.meal=+v;const t=dishTot(dishItems(SH.d,1)),k=kc(t.P,t.F,t.C),tk=mealTargetK(SH.meal);SH.f=Math.round(Math.max(.4,Math.min(1.6,tk/k))*10)/10;return dishSheet()}
+  if(a==='dmeal'){SH.meal=v==='s'?'s':+v;const t=dishTot(dishItems(SH.d,1)),k=kc(t.P,t.F,t.C),tk=SH.meal==='s'?k:mealTargetK(SH.meal);SH.f=Math.round(Math.max(.4,Math.min(1.6,tk/k))*10)/10;return dishSheet()}
   if(a==='pm'){SH.f=Math.max(.3,Math.round((SH.f-.1)*10)/10);return dishSheet()}
   if(a==='pp'){SH.f=Math.min(2.5,Math.round((SH.f+.1)*10)/10);return dishSheet()}
   if(a==='savedish'){
     if(SH.meal==null)return;
     const items=dishItems(SH.d,SH.f),t=dishTot(items);
-    dayOv()[SH.meal]={P:t.P,F:t.F,C:t.C,k:kc(t.P,t.F,t.C),items:items.map(x=>({n:nm(x.n),g:x.g}))};
+    {const e={P:t.P,F:t.F,C:t.C,k:kc(t.P,t.F,t.C),items:items.map(x=>({n:nm(x.n),g:x.g}))};if(SH.meal==='s')daySn().push(e);else dayOv()[SH.meal]=e}
     sheet(null);save();return render();
   }
 }
